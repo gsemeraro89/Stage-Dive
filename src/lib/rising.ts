@@ -39,9 +39,9 @@ export const MAX_RISING = 8;
 /** An entry is dropped this many days after it was added (the review re-adds it if it is still climbing). */
 export const RISING_MAX_DAYS = 28;
 
-/** Search Console, 18-27 Nov 2026 (reviewed 28 Nov). */
+/** Search Console, 18-28 Nov 2026 (reviewed 29 Nov). */
 export const RISING: RisingTarget[] = [
-  // "radiohead setlist": the band page at 16.75.
+  // "radiohead setlist": the band page at 11.8 (11 impressions; 16.75 on 26 Nov).
   { path: "/artists/radiohead", label: "Radiohead setlists", since: "2026-11-26" },
   // "limp bizkit": /venues/pinkpop at 10.
   { path: "/concerts/limp-bizkit-pinkpop-2001", label: "Limp Bizkit live at Pinkpop 2001", since: "2026-11-26" },
@@ -54,8 +54,8 @@ export const RISING: RisingTarget[] = [
   { path: "/concerts/the-national-ypsigrock-2019", label: "The National live at Ypsigrock 2019", since: "2026-11-26" },
   // "metallica setlist" / "metallica live setlist" / "setlists metallica": the band page at 6-10.
   { path: "/artists/metallica", label: "Metallica setlists", since: "2026-11-28" },
-  // "kings of leon pinkpop 2013 setlist": /venues/pinkpop at 10; that concert has no setlist (noindex), the band page is strong.
-  { path: "/artists/kings-of-leon", label: "Kings of Leon full concerts", since: "2026-11-28" },
+  // "hellfest setlist": the festival page at 8.8 (5 impressions). Replaced Kings of Leon (1 impression at 10).
+  { path: "/venues/hellfest", label: "Hellfest setlists", since: "2026-11-29" },
 ];
 
 /** Words the copy rules ban from visible text (CLAUDE.md). */

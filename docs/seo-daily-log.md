@@ -161,3 +161,42 @@ Outreach: docs/outreach/2026-11-28.md (5 Reddit drafts: Bloodstock, Slipknot Dow
 Plan row "bands with searches but thin pages": Philip Sayce, Yonderboi, Crippled Black Phoenix, Lucas Hamming,
 Teksuo, Grandbrothers, Blahalouisiana, Bagossy Brothers Company have searches and one concert, no bio. Proposed to the
 owner: a per-band dry run to find more official concerts (no bios, owner 26 Nov).
+
+## 29 Nov 2026 (week 1, day 5)
+
+| Measure | 28 Nov | 29 Nov |
+| --- | --- | --- |
+| Concerts live | 2,852 | 2,857 (+11 from the scheduled run, 6 hidden) |
+| Concerts with a setlist | 2,489 | 2,493 |
+| Bands with a live concert | 1,777 | 1,777 |
+| Google impressions / clicks / position (day) | 63 / 0 / 13.0 (27 Nov, early) | 27 Nov final 75 / 1 / 12.3; 28 Nov 92 / 2 / 14.4 (incomplete) |
+| Bing impressions / clicks | 0 / 0 | 0 / 0 (data to 27 Nov) |
+| GA sessions | 2 (27 Nov) | 27 Nov: 2 direct; 28 Nov not yet reported |
+| AI crawlers (28 Nov) | ClaudeBot 35,397 (27 Nov) | GPTBot 21,434 (back: 7,450 Markdown copies, 7,115 concerts, 6,296 songs), Meta 20,237, ClaudeBot 13,975, Applebot 1,901; Googlebot 606 already today (15 on 28 Nov) |
+| Key pages | 12 of 12 | 12 of 12; /stats indexed (Dataset "license" warning, waiting for the owner) |
+
+Collector: the schedule fired for the first time on 28 Nov at 13:26 UTC (cron 04:31, ~9 h late, as the other
+workflows), success; IndexNow "sent", 1,450 URLs, status 200. 11 concerts published; 6 hidden by Claude:
+- "tkillers music" (The Killers Germany 2022, Chicago 2024, "Pro-Shot" uploads): a fan channel the run took as the
+  band's own; channel 371 set not official, both hidden.
+- Front Row Music (Kings of Leon O2 2009): channel 92 is not official; hidden.
+- MIG Music "The Jimi Hendrix Concert 1991" (Uli Jon Roth + guests): multi-artist tribute, same show hidden 26 Nov; hidden.
+- IDLES on KEXP 2019 and at Studio Brussel 2024: radio studio sessions; hidden.
+Kept: The Offspring x2 (band channel), IDLES Hurricane 2024, Arcade Fire Lollapalooza Chile 2024, Arcade Fire Capitol
+Studios 2013 (band channel, live audience). New channels found by the run: HurricaneFstvl, KEXP, Lollapalooza Chile,
+MIG Music, Studio Brussel, The Offspring, reflektor, tkillers music. Note: KEXP keeps being crawled although its
+videos are studio sessions.
+Index check: Bloodstock venue page indexed (crawled today); Bloodstock concerts, Slipknot Download 2019, /genres/metal
+unknown to Google; /artists/kings-of-leon, /artists/the-hives, /best/most-watched-rock-concerts, /decades/2010s
+discovered not indexed; /artists/kvelertak crawled not indexed. /artists/radiohead last crawled 25 Nov (still shows
+the pre-fix VideoObject warnings; fixed live 28 Nov).
+Rising links: - /artists/kings-of-leon (1 impression), + /venues/hellfest ("hellfest setlist" at 8.8, 5 impressions).
+Bing, 20 URLs (monthly quota reported: 200): /concerts/linkin-park-hollywood-bowl-2017, 2cellos-arena-pula-2013,
+bon-iver-pioneer-works-2016, metallica-carlini-argentine-base-2013, the-warning-teatro-metropolitan-2022,
+metallica-foro-sol-2017, r-e-m-pyramid-stage-glastonbury-festival-1999, metallica-youtube-theater-2024,
+metallica-parque-do-tejo-2007, metallica-estadio-nacional-2014, metallica-forum-k-benhavn-2009,
+the-national-centquatre-2017, the-offspring-honda-center-2024, father-john-misty-capitol-theatre-2017,
+king-krule-primavera-sound-2017, fleshgod-apocalypse-wacken-open-air-2014, soulfly-polandrock-festival-2018,
+beyond-the-black-wacken-open-air-2016, frog-leap-wacken-open-air-2019, /artists/echo-and-the-bunnymen.
+Outreach: docs/outreach/2026-11-29.md (4 Reddit drafts: The Warning, Metallica Antarctica, R.E.M. Glastonbury 1999,
+The Offspring Smash).
