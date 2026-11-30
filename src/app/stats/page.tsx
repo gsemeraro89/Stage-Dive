@@ -26,7 +26,10 @@ import {
   RANKINGS,
   songRowPath,
   STATS_HEADING,
+  STATS_LICENSE_NAME,
+  STATS_LICENSE_URL,
   STATS_METHOD,
+  STATS_REUSE,
   STATS_PATH,
   STATS_TITLE,
   statsDate,
@@ -271,7 +274,7 @@ export default async function StatsPage() {
         <div className="pg-stats-sheet">
           <p>{STATS_METHOD}</p>
           <p>
-            You are welcome to quote these figures with a link to this page. Last updated <time dateTime={date}>{formatDate(st.updatedAt)}</time>; a plain-text copy is at{" "}
+            {STATS_REUSE} this page (<a href={STATS_LICENSE_URL} rel="license">{STATS_LICENSE_NAME}</a>). Last updated <time dateTime={date}>{formatDate(st.updatedAt)}</time>; a plain-text copy is at{" "}
             <a href={`${STATS_PATH}.md`}>{`${STATS_PATH}.md`}</a>.
           </p>
         </div>

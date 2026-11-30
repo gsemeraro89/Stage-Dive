@@ -32,7 +32,9 @@ import {
   RANKINGS,
   songRowPath,
   STATS_HEADING,
+  STATS_LICENSE_URL,
   STATS_METHOD,
+  STATS_REUSE,
   STATS_PATH,
   statsDate,
   statsFacts,
@@ -110,7 +112,7 @@ export function llmsTxt(data: LlmsData): string {
     ...(hdIsStrong(data.hd ?? 0) ? [`- [Full concerts in HD](${abs(HD_PATH)}): the ${data.hd} official concerts in high definition, most watched first`] : []),
     ...(statsIsStrong(data.stats ?? 0)
       ? [
-          `- [${STATS_HEADING}](${abs(STATS_PATH)}): figures to quote with a source: how many concerts, bands, festivals, setlists and hours of music, the most watched concerts, the bands and places with the most concerts, the longest concerts and the most played songs live (Markdown copy at ${abs(`${STATS_PATH}.md`)})`,
+          `- [${STATS_HEADING}](${abs(STATS_PATH)}): figures to quote with a source: how many concerts, bands, festivals, setlists and hours of music, the most watched concerts, the bands and places with the most concerts, the longest concerts and the most played songs live; reusable under CC BY 4.0 with a credit and a link (Markdown copy at ${abs(`${STATS_PATH}.md`)})`,
         ]
       : []),
     ...(data.news?.length
@@ -591,7 +593,7 @@ export function statsMarkdown(st: SiteStats): string {
   return [
     `# ${STATS_HEADING}`,
     "",
-    `Last updated ${statsDate(st)}. Source: ${abs(STATS_PATH)}. You are welcome to quote these figures with a link to that page.`,
+    `Last updated ${statsDate(st)}. Source: ${abs(STATS_PATH)}. ${STATS_REUSE} that page (${STATS_LICENSE_URL}).`,
     "",
     ...statsFacts(st).map((f) => `- ${f}`),
     "",

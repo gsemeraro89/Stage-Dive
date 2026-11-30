@@ -189,7 +189,7 @@ describe("stats: rankings", () => {
 
 describe("stats: structured data", () => {
   const [dataset, ...lists] = statsJsonLd(stats());
-  it("is a Dataset with its creator, date, method and Markdown copy, and no licence", () => {
+  it("is a Dataset with its creator, date, method, Markdown copy and CC BY 4.0 licence", () => {
     expect(dataset["@type"]).toBe("Dataset");
     expect(dataset.name).toBe("STAGEDIVE in Numbers");
     expect(dataset.url).toBe("https://stagedive.example/stats");
@@ -198,7 +198,7 @@ describe("stats: structured data", () => {
     expect(dataset.creator).toMatchObject({ "@type": "Organization", name: "STAGEDIVE", url: "https://stagedive.example/" });
     expect(dataset.distribution).toEqual({ "@type": "DataDownload", encodingFormat: "text/markdown", contentUrl: "https://stagedive.example/stats.md" });
     expect(String(dataset.description)).toContain("2,213 full rock concerts");
-    expect(dataset).not.toHaveProperty("license");
+    expect(dataset.license).toBe("https://creativecommons.org/licenses/by/4.0/");
   });
   it("has one ItemList per ranking, ranked except the decades", () => {
     expect(lists.map((l) => l.name)).toEqual(rankingItems(stats()).map(([name]) => name));
@@ -215,6 +215,11 @@ describe("stats: structured data", () => {
 
 describe("stats: Markdown copy and llms files", () => {
   const md = statsMarkdown(stats());
+  it("states the CC BY 4.0 licence with a credit and a link", () => {
+    expect(md).toContain("Creative Commons Attribution licence (CC BY 4.0)");
+    expect(md).toContain("https://creativecommons.org/licenses/by/4.0/");
+    expect(md).not.toMatch(/\bfree\b/i);
+  });
   it("gives the figures, every ranking with links, the method and questions", () => {
     expect(md.startsWith("# STAGEDIVE in Numbers\n\nLast updated 2026-11-23. Source: https://stagedive.example/stats.")).toBe(true);
     expect(md).toContain("- STAGEDIVE holds 2,213 full rock concerts");

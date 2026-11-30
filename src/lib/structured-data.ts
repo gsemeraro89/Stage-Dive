@@ -15,7 +15,7 @@ import { startAtPath, START_PARAM } from "./player/start-time";
 import type { SetlistView } from "./setlist/view";
 import { songPath, type Song } from "./songs";
 import { SITE_NAME } from "./site";
-import { RANKINGS, rankingItems, STATS_HEADING, STATS_METHOD, STATS_PATH, statsDate, statsFacts, type SiteStats } from "./stats";
+import { RANKINGS, rankingItems, STATS_HEADING, STATS_LICENSE_URL, STATS_METHOD, STATS_PATH, statsDate, statsFacts, type SiteStats } from "./stats";
 
 type Json = Record<string, unknown>;
 
@@ -454,7 +454,7 @@ export function homeRankingLists(
 
 /**
  * The /stats page: a schema.org Dataset (the figures, who made them, when, how, and the Markdown copy as
- * its download) and one ItemList per ranking shown. No licence is claimed: none is set.
+ * its download) and one ItemList per ranking shown. Licence: CC BY 4.0 (owner, 30 Nov 2026), stated on the page too.
  */
 export function statsJsonLd(st: SiteStats): Json[] {
   const facts = statsFacts(st);
@@ -471,6 +471,7 @@ export function statsJsonLd(st: SiteStats): Json[] {
       ...(range ? { temporalCoverage: range } : {}),
       measurementTechnique: STATS_METHOD,
       variableMeasured: ["Full concerts", "Official concerts", "Bootlegs", "Bands", "Festivals and venues", "Concerts with a setlist", "Timed songs", "Hours of music", "Countries", "Views on YouTube"],
+      license: STATS_LICENSE_URL,
       distribution: { "@type": "DataDownload", encodingFormat: "text/markdown", contentUrl: abs(`${STATS_PATH}.md`) },
     },
     // Every ranking is best first, except the decades (oldest first).

@@ -192,6 +192,12 @@ export function statsFacts(st: SiteStats): string[] {
   return facts;
 }
 
+/** The figures' licence (owner, 30 Nov 2026): CC BY 4.0, reuse with a credit and a link. Page, Markdown copy, Dataset. */
+export const STATS_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
+export const STATS_LICENSE_NAME = "CC BY 4.0";
+/** The reuse line, before the link to the page (which the caller adds). */
+export const STATS_REUSE = `These figures are shared under a Creative Commons Attribution licence (${STATS_LICENSE_NAME}): anyone may reuse them, with a credit to ${SITE_NAME} and a link to`;
+
 /** How the numbers are made (page paragraph and Markdown copy). */
 export const STATS_METHOD =
   `Every figure is counted from the concerts listed on ${SITE_NAME}, straight from our database, and recalculated at least every 10 minutes. ` +
