@@ -200,3 +200,59 @@ king-krule-primavera-sound-2017, fleshgod-apocalypse-wacken-open-air-2014, soulf
 beyond-the-black-wacken-open-air-2016, frog-leap-wacken-open-air-2019, /artists/echo-and-the-bunnymen.
 Outreach: docs/outreach/2026-11-29.md (4 Reddit drafts: The Warning, Metallica Antarctica, R.E.M. Glastonbury 1999,
 The Offspring Smash).
+
+## 30 Nov 2026 (week 1, day 6)
+
+| Measure | 29 Nov | 30 Nov |
+| --- | --- | --- |
+| Concerts live | 2,857 | 2,870 (+18 from the scheduled run, 5 hidden) |
+| Concerts with a setlist | 2,493 | 2,506 |
+| Bands with a live concert | 1,777 | 1,781 |
+| Google impressions / clicks / position (day) | 28 Nov 92 / 2 / 14.4 (early) | 28 Nov final 111 / 2 / 15.3; 29 Nov 148 / 0 / 17.6 (incomplete) |
+| Bing impressions / clicks | 0 / 0 | 0 / 0 (data to 28 Nov); Bingbot reads only the sitemaps |
+| GA sessions | 27 Nov: 2 direct | nothing since 27 Nov (the 2 Google clicks of 28 Nov came from visitors who did not accept cookies) |
+| AI crawlers (29 Nov) | GPTBot 21,434, Meta 20,237, ClaudeBot 13,975 (28 Nov) | Meta 5,298, Applebot 982, Googlebot 705 (302 song pages, 171 bands, 148 concerts), ClaudeBot 98, GPTBot 2; OAI-SearchBot reads robots.txt only |
+| Key pages | 12 of 12 | 12 of 12 |
+| GEO check (20 questions) | 0 of 20 (26 Nov) | 0 of 20 |
+
+Collector: the schedule fired on 29 Nov at 13:40 UTC (~9 h late, as every day), success; IndexNow "sent", 531 URLs,
+status 200. 18 concerts published; 5 hidden by Claude:
+- Front Row Music (Deep Purple, NEC 1993 "Come Hell or High Water"): a fan source of data/fan-channels.json, already
+  stored as not official, published as official because Haiku called the uploader official and the band is on the
+  owner's list. Same cause as Kings of Leon O2 2009 on 28 Nov.
+- "stonesourlive" (Stone Sour at Pinkpop 2007, Download 2006, Rock am Ring 2007, Club Nokia 2013): not the band's
+  channel (the band's is youtube.com/stonesour); channel 388 set not official, the 4 concerts hidden.
+Fix in the collector (scripts/collect.ts, src/lib/collector/rules.ts `uploaderCountsAsOfficial`, tests): a channel we
+already hold as not official stays not official whatever the classifier says. New channels Haiku takes for the band's
+own are still possible (tkillers music, stonesourlive): checked by hand every morning.
+Kept: Slowdive Rock en Seine 2026 (France tv culture), Supergrass Pinkpop 1997, Corey Taylor KOKO 2016 and Rock am Ring
+2024, Whitesnake Monsters of Rock 1990 (Whitesnake TV), Avenged Sevenfold Rock am Ring and Graspop 2018, Simply Red
+Shepherd's Bush 2023, Black Country New Road Bush Hall 2022, Sepultura EXIT 2022, Obituary Dynamo 2025, Papa Roach Rock
+am Ring 2023, The Hives at No Vacancy 2023 (The SoCal Sound, 88.5 FM's live sessions, audience show).
+Pages report (plan row of the day): the three reasons the owner sent on 29 Nov are explained and none needs a fix on
+our side. "Blocked by robots.txt" = /api/ and /map? addresses, blocked on purpose. "Discovered, not indexed" and
+"Crawled, not indexed" = a new site's crawl budget: Googlebot read 15 pages on 28 Nov, 705 on 29 Nov; the home page
+was last crawled 20 Nov, hubs 25 Nov. Sitemap has 8,601 URLs, all with lastmod, nothing noindex. The levers are the
+daily requests, Bing/IndexNow, links from other sites, and (proposed) the Render plan that never sleeps.
+Index check: 12 key pages indexed; /venues/hellfest, /venues/bloodstock-open-air, /concerts/gojira-hellfest-2019
+indexed; /artists/kvelertak crawled not indexed; Slipknot Download 2019, Megadeth and Gojira Bloodstock, /best/most-
+watched-rock-concerts, Linkin Park Hollywood Bowl unknown; /genres/metal, /artists/kings-of-leon, /artists/the-hives,
+/decades/2010s discovered not indexed. Metallica and Radiohead pages were last crawled 25 Nov: their VideoObject
+warnings (description, embedUrl) are fixed live since 28 Nov and clear on the next crawl.
+GEO check (Monday): 0 of 20. Questions: Metallica / Linkin Park / Green Day / Nirvana / Bon Jovi full concert; Radiohead
+Glastonbury 1997 full show; best live rock concerts on video; Pearl Jam setlist 1992; where to watch full rock concerts
+online; Metallica Slane Castle 2019 setlist; Pinkpop full concerts; website full concerts with setlist timestamps; most
+watched rock concerts on YouTube; fullconcert.live; Bloodstock full sets; Hellfest setlist full concert; Rockpalast full
+concerts online; pro shot full concert HD; Van Halen Montreal 1984 setlist; Slipknot Download 2019 setlist. Cited
+instead: Blabbermouth, Louder, Loudwire, JamBase, Metal Injection, Kerrang, Far Out, Guitar World, setlist.fm,
+concertarchives.org, Qello/Stingray, Wikipedia. Gaps we hold: Slipknot Download 2019 setlist (17 songs), Slane 2019
+(19), Van Halen Montreal 1984 (23), Bloodstock sets (156), Pinkpop, "site with setlist timestamps".
+Bing, 20 URLs (month quota reported: 100): /concerts/corey-taylor-koko-2016, the-offspring-sleep-train-amphitheater-2014,
+simply-red-o2-shepherds-bush-empire-2023, sepultura-exit-festival-main-stage-2022, papa-roach-rock-am-ring-2023,
+arcade-fire-lollapalooza-chile-2024, whitesnake-monsters-of-rock-festival-1990, corey-taylor-rock-am-ring-2024,
+the-hives-no-vacancy-2023, supergrass-pinkpop-1997, avenged-sevenfold-rock-am-ring-2018, arcade-fire-capitol-studios-2013,
+avenged-sevenfold-graspop-metal-meeting-2018, slowdive-rock-en-seine-2026, obituary-dynamo-metalfest-2025,
+black-country-new-road-bush-hall-2022, /artists/corey-taylor, /artists/avenged-sevenfold, /artists/slipknot,
+/venues/rock-am-ring.
+Outreach: docs/outreach/2026-11-30.md (4 Reddit drafts: Whitesnake Donington 1990, Black Country New Road Bush Hall,
+Sepultura EXIT 2022, Supergrass Pinkpop 1997; GEO gaps).

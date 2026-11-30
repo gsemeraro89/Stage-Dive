@@ -32,6 +32,7 @@ import {
   sourceRank,
   inReadingOrder,
   isYouTubeChannelId,
+  uploaderCountsAsOfficial,
   onlyChannelNames,
   type ArtistExclusion,
   genresForApprovedArtist,
@@ -353,10 +354,13 @@ try {
   const videos = await yt.videos(fresh);
   // Channel kind of every video: channels read this run, else our channels table, else UNKNOWN (search).
   const kindOfChannel = new Map<string, ChannelKindName>(sourceKind);
+  // Channels we hold as not official (fan sources, channels marked not official): never official again.
+  const heldAsNotOfficial = new Set<string>();
   const otherChannelIds = [...new Set([...videos.values()].map((v) => v.channelId))].filter((id) => !kindOfChannel.has(id));
   for (const slice of chunks(otherChannelIds)) {
     for (const ch of await db.channel.findMany({ where: { youtubeChannelId: { in: slice } }, select: { youtubeChannelId: true, kind: true, isOfficial: true } })) {
       kindOfChannel.set(ch.youtubeChannelId!, ch.isOfficial ? (ch.kind as ChannelKindName) : "UNKNOWN");
+      if (!ch.isOfficial) heldAsNotOfficial.add(ch.youtubeChannelId!);
     }
   }
   const kindOf = (v: { channelId: string }): ChannelKindName => kindOfChannel.get(v.channelId) ?? "UNKNOWN";
@@ -460,7 +464,7 @@ try {
       {
         channelKind: kind,
         // Official sources only (brief section 2): fan uploads go to the report.
-        official: kind !== "UNKNOWN" || classification.uploaderIsOfficial,
+        official: uploaderCountsAsOfficial(kind, classification.uploaderIsOfficial, heldAsNotOfficial.has(video.channelId)),
         ownerApproved: Boolean(rule || known),
         excluded: isExcludedArtist(classification.mainArtists, excludedArtists),
         classification: toDecisionInput(classification),
@@ -629,7 +633,7 @@ try {
         classification,
         // Channels found through search are fan uploads unless the classifier recognises the uploader
         // as the artist, festival, venue, label or music media (e.g. an artist's own channel).
-        channel: { youtubeChannelId: video.channelId, name: video.channelTitle, isOfficial: kind !== "UNKNOWN" || classification.uploaderIsOfficial },
+        channel: { youtubeChannelId: video.channelId, name: video.channelTitle, isOfficial: uploaderCountsAsOfficial(kind, classification.uploaderIsOfficial, heldAsNotOfficial.has(video.channelId)) },
         thumbnail,
       });
       if (saved.status === "duplicate") {

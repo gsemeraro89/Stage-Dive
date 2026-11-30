@@ -1,6 +1,7 @@
 // Ingestion rules: filters, classifier decision, de-duplication, refresh (CLAUDE.md asks for these tests).
 import { describe, expect, it } from "vitest";
 import {
+  uploaderCountsAsOfficial,
   checkRules,
   decide,
   DEFAULT_CONFIG,
@@ -590,5 +591,19 @@ describe("ONLY_CHANNEL with several channels", () => {
     expect(isYouTubeChannelId("UCi7TehIHH5f6DxS8UP6qPhA")).toBe(true);
     expect(isYouTubeChannelId("UCi7TehIHH5f6DxS8UP6qPh")).toBe(false);
     expect(isYouTubeChannelId("@Hellfest")).toBe(false);
+  });
+});
+
+describe("uploaderCountsAsOfficial", () => {
+  it("a channel of our list or an official channel is official", () => {
+    expect(uploaderCountsAsOfficial("ARCHIVE", false, false)).toBe(true);
+    expect(uploaderCountsAsOfficial("MIXED", false, false)).toBe(true);
+  });
+  it("an unknown channel is official only when the classifier says so", () => {
+    expect(uploaderCountsAsOfficial("UNKNOWN", true, false)).toBe(true);
+    expect(uploaderCountsAsOfficial("UNKNOWN", false, false)).toBe(false);
+  });
+  it("a channel held as not official (a fan source) stays not official, whatever the classifier says", () => {
+    expect(uploaderCountsAsOfficial("UNKNOWN", true, true)).toBe(false);
   });
 });

@@ -603,6 +603,17 @@ export function onlyChannelNames(value: string | undefined): Set<string> | null 
 }
 
 /** A YouTube channel ID as the API returns it ("UC" and 22 more characters). */
+/**
+ * Whether a video counts as coming from an official source. A channel we already hold as not official
+ * (a fan source of data/fan-channels.json, or one Claude or the owner marked not official) stays so,
+ * whatever the classifier thinks of the uploader: on 28-29 Nov 2026 Front Row Music concerts were
+ * published as official because Haiku took "| Full Concert" titles for the band's own uploads.
+ */
+export function uploaderCountsAsOfficial(kind: ChannelKindName, uploaderIsOfficial: boolean, heldAsNotOfficial: boolean): boolean {
+  if (kind !== "UNKNOWN") return true;
+  return uploaderIsOfficial && !heldAsNotOfficial;
+}
+
 export function isYouTubeChannelId(id: string): boolean {
   return /^UC[A-Za-z0-9_-]{22}$/.test(id);
 }
