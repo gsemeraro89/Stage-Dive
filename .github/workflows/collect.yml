@@ -1,5 +1,5 @@
 # Collector: a manual button ("Run workflow") with a dry-run option.
-# Runs every day at 08:47 UTC, just after YouTube's daily quota resets, and publishes (owner, 26 Nov 2026:
+# Runs every day at 04:31 UTC (GitHub starts it hours late; see the daily backup below) and publishes (owner, 26 Nov 2026:
 # "run the collection every day automatically"). To make the daily run a dry run again, set the repository
 # variable COLLECTOR_PUBLISH to "false".
 # Secrets (repository Settings -> Secrets and variables -> Actions):
@@ -14,7 +14,11 @@
 # writes articles about our bands and festivals with Claude Haiku, within NEWS_BUDGET_USD a month (repository
 # variable; default 5). It follows dry_run (on = list what would go to Claude, nothing written). NEWS_ENABLED=false
 # turns it off. Manual run of the news alone: admin_ops "news:dry" first, then "news".
+# Daily backup (owner, 30 Nov 2026): GitHub starts the schedule about 9 hours late, so the morning review starts
+# the run by hand with daily_backup=true (and dry_run=false) when today's scheduled run has not started yet.
+# The late scheduled run then sees the backup in the "gate" job and skips, so the day is collected once.
 name: Collect concerts
+run-name: ${{ inputs.daily_backup && 'Collect concerts (daily backup)' || 'Collect concerts' }}
 
 on:
   schedule:
@@ -25,6 +29,10 @@ on:
         description: "Dry run: classify and report, publish nothing"
         type: boolean
         default: true
+      daily_backup:
+        description: "This is the day's collection started by hand (use with dry_run off): today's late scheduled run then skips"
+        type: boolean
+        default: false
       limit:
         description: "Maximum videos to classify (Haiku: about $1.5-2 per 1,000)"
         default: "1500"
@@ -109,7 +117,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Scheduled runs only: skip when a daily backup run started today (UTC) and did not fail or get cancelled.
+  gate:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          skip=false
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            today=$(date -u +%Y-%m-%d)
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/collect.yml/runs?event=workflow_dispatch&created=%3E%3D${today}&per_page=50" \
+              --jq '[.workflow_runs[] | select(.display_title == "Collect concerts (daily backup)") | select(.conclusion != "failure" and .conclusion != "cancelled")] | length')
+            if [ "${n:-0}" -gt 0 ]; then skip=true; echo "Today's collection already ran as a daily backup: skipping."; fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
   collect:
+    needs: gate
+    if: ${{ needs.gate.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     # The per-artist lane and the collector may wait for up to three half-price batches (Haiku, Opus check, write-ups).
     timeout-minutes: 180
