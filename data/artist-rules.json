@@ -1,5 +1,5 @@
 {
-  "_note": "Bands the owner has confirmed (include) or keeps out (exclude). Included bands' official full concerts are accepted even when the classifier is unsure; their genres here are used when the classifier gives none of ours. allConcerts: true puts the band in the per-artist lane (scripts/artist-lane.ts). The 90 bands below were approved by the owner on 18 Nov 2026 (festival line-ups + the seed bands); The Rolling Stones moved from exclude to include the same day (owner). 100 more bands approved by the owner on 18 Nov 2026 (similar artists from ListenBrainz + festival regulars). Excluded bands are never published, whatever the source. Names are matched ignoring case, accents and symbols; add other spellings to 'aka'.",
+  "_note": "Bands the owner has confirmed (include) or keeps out (exclude). Included bands' official full concerts are accepted even when the classifier is unsure; their genres here are used when the classifier gives none of ours. allConcerts: true puts the band in the per-artist lane (scripts/artist-lane.ts). The 90 bands below were approved by the owner on 18 Nov 2026 (festival line-ups + the seed bands); The Rolling Stones moved from exclude to include the same day (owner). 100 more bands approved by the owner on 18 Nov 2026 (similar artists from ListenBrainz + festival regulars). Excluded bands are never published, whatever the source. Names are matched ignoring case, accents and symbols; add other spellings to 'aka'. Journey, Genesis, INXS, Yes, Rainbow and Mudvayne added by the owner on 1 Dec 2026 (most-searched bands missing from the site).",
   "include": [
     {
       "name": "Queen",
@@ -1425,6 +1425,53 @@
       "genres": [
         "punk",
         "emo / post-hardcore"
+      ],
+      "allConcerts": true
+    },
+    {
+      "name": "Journey",
+      "genres": [
+        "classic rock",
+        "hard rock"
+      ],
+      "allConcerts": true
+    },
+    {
+      "name": "Genesis",
+      "genres": [
+        "classic rock"
+      ],
+      "allConcerts": true
+    },
+    {
+      "name": "INXS",
+      "genres": [
+        "classic rock",
+        "new wave / synth"
+      ],
+      "allConcerts": true
+    },
+    {
+      "name": "Yes",
+      "genres": [
+        "classic rock"
+      ],
+      "allConcerts": true
+    },
+    {
+      "name": "Rainbow",
+      "aka": [
+        "Ritchie Blackmore's Rainbow"
+      ],
+      "genres": [
+        "hard rock"
+      ],
+      "allConcerts": true
+    },
+    {
+      "name": "Mudvayne",
+      "genres": [
+        "metal"
       ],
       "allConcerts": true
     }
