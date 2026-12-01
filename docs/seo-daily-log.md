@@ -256,3 +256,53 @@ black-country-new-road-bush-hall-2022, /artists/corey-taylor, /artists/avenged-s
 /venues/rock-am-ring.
 Outreach: docs/outreach/2026-11-30.md (4 Reddit drafts: Whitesnake Donington 1990, Black Country New Road Bush Hall,
 Sepultura EXIT 2022, Supergrass Pinkpop 1997; GEO gaps).
+
+## 1 Dec 2026 (week 1, day 7: week review)
+
+| Measure | 30 Nov | 1 Dec |
+| --- | --- | --- |
+| Concerts live | 2,870 | 2,883 (+7 from the 30 Nov run, 1 hidden; +10 from today's backup run, 3 hidden) |
+| Google impressions / clicks / position (day) | 29 Nov 148 / 0 / 17.6 (early) | 29 Nov final 178 / 0 / 19.4; 30 Nov 266 / 0 / 19.3 (incomplete) |
+| Bing impressions / clicks | 0 / 0 | 0 / 0 (data to 28 Nov); URL quota now 100/day, 3,100/month |
+| GA sessions | none since 27 Nov | none since 27 Nov (consent) |
+| AI crawlers (30 Nov) | Meta 5,298, Applebot 982, Googlebot 705 (29 Nov) | Applebot 8,025 (5,983 song pages), GPTBot 7,704 (2,641 Markdown, 2,515 concerts, 2,264 songs), Meta 2,554, ClaudeBot 366, Googlebot 14; OAI-SearchBot robots.txt only; PerplexityBot 3 today |
+| Key pages | 12 of 12 | 12 of 12 |
+| Sitemap | 8,601 URLs | 8,598 (2,660 concerts, 4,643 songs, 638 bands, 536 venues) |
+
+Collector: the 30 Nov scheduled run started 15:57 UTC (~11.5 h late), success, 1,044 YouTube units; IndexNow
+"sent", 481 URLs, status 200. 7 concerts published: Babymetal (with Electric Callboy), Tenacious D, Parkway Drive at
+Rock am Ring; Turnstile Hurricane 2024; Viagra Boys at EXIT (Gorki List main stage 2023) and Open'er 2026; Turnstile
+"hate5six drum cam" 2021. Hidden by Claude: the hate5six one (owner: hate5six is not official); channel 389 set not
+official. MusicBrainz answered 503 eight times (setlists still found for all 7). KEXP (377) and Studio Brussel (375)
+set not official on 30 Nov (owner). Daily backup (owner, 30 Nov): the first one ("Collect concerts (daily backup)", run 46603861688)
+was started by the review at 08:05 UTC, after the YouTube quota reset (the 30 Nov run had used the previous quota
+day); gate job passed, success in ~50 min, 1,049 YouTube units; IndexNow "sent", 366 URLs, status 200. Whether the
+late scheduled run of 1 Dec skips (gate) is checked on 2 Dec.
+Backup run: 10 concerts published; 3 hidden by Claude:
+- "ParamoreVEVOBrasil" (Paramore, Mexico City 2013): 10 videos, 8k subscribers, no description, not Paramore's
+  channel; channel 395 set not official.
+- "Within Temptation ADA" (Black Symphony, Ahoy 2008): handle @withintemptationist, 24k subscribers, not the band's
+  main channel; channel 391 set not official until shown otherwise.
+- CBC Music "City and Colour: Live Concert" at Hipposonic Recording Studios 2023: a broadcaster's studio session
+  (KEXP rule); the CBC Music channel stays official.
+Kept: 2CELLOS Arena di Verona 2016, Simply Red Sydney Opera House 2010, Evanescence Novarock 2022 (band channel),
+Dayseeker Albert Hall 2024 (band channel), Editors Hurricane 2024, Richard Ashcroft Isle of Wight 2019 (his channel),
+The Jesus and Mary Chain Burger Boogaloo 2019 (PressureDrop.tv, the festival's webcaster, real stage).
+Index check: 12 key pages indexed, last crawled 20-26 Nov (Metallica and Radiohead still show the pre-28 Nov VideoObject
+warnings); Metallica Slane 2019 and /artists/goat indexed; Slipknot Download 2019, Megadeth Bloodstock 2017, Linkin
+Park Hollywood Bowl 2017 unknown; Van Halen Montreal 1984, /best/most-watched-rock-concerts, /genres/metal,
+/artists/the-hives, /venues/rock-am-ring, /artists/slipknot, /decades/2010s discovered not indexed.
+Queries: /artists/radiohead 43 impressions ("radiohead setlist" 15 at 11.1, "average setlist"), /artists/metallica 41
+("how many songs does metallica play at a concert", "metallica setlist"): the band pages already answer both
+(songs per concert, most played songs) since 27-28 Nov; Google has not re-read them since 25 Nov.
+Week review and week 2 plan written into the plan doc (Week 1 review; Week 2, day by day).
+Bing, 20 URLs: /concerts/babymetal-rock-am-ring-2024, tenacious-d-rock-am-ring-2023, parkway-drive-rock-am-ring-2024,
+turnstile-hurricane-festival-2024, viagra-boys-gorki-list-main-stage-2023, viagra-boys-opener-festival-2026,
+van-halen-montreal-forum-1984, metallica-slane-castle-2019, /artists/babymetal, /artists/turnstile,
+/artists/parkway-drive, /venues/hurricane-festival, /venues/opener-festival, /venues/download-festival,
+/songs/metallica/master-of-puppets, /artists/whitesnake, /artists/slowdive, /artists/the-offspring,
+/artists/black-country-new-road, /artists/supergrass. Then 7 from the backup run: /concerts/2cellos-arena-di-verona-2016,
+simply-red-sydney-opera-house-2010, evanescence-novarock-2022, dayseeker-albert-hall-2024, editors-hurricane-festival-2024,
+richard-ashcroft-isle-of-wight-festival-2019, the-jesus-and-mary-chain-burger-boogaloo-2019.
+Outreach: docs/outreach/2026-12-01.md (4 Reddit drafts: Babymetal Rock am Ring 2024, Parkway Drive Rock am Ring 2024,
+Turnstile Hurricane 2024, Tenacious D Rock am Ring 2023).
