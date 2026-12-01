@@ -5,6 +5,22 @@
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
 
+/**
+ * Microsoft Clarity project ID (owner, 1 Dec 2026: heatmaps and session recordings). Clarity is loaded only
+ * after the visitor accepts analytics cookies in the banner, and never without GA (the banner needs it).
+ */
+export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID ?? "";
+
+/** The address of Clarity's tag for a project ID. Pure, for tests. */
+export function clarityUrl(id: string): string {
+  return `https://www.clarity.ms/tag/${encodeURIComponent(id)}`;
+}
+
+/** Whether Clarity may load: an ID, the cookie banner (GA) and the visitor's yes. Pure, for tests. */
+export function clarityAllowed(consent: string | null | undefined, ids: { ga: string; clarity: string } = { ga: GA_ID, clarity: CLARITY_ID }): boolean {
+  return Boolean(ids.ga && ids.clarity) && consent === "granted";
+}
+
 /** Where the visitor's cookie choice is kept in their browser (read by the tag in the page head too). */
 export const CONSENT_KEY = "sd-consent";
 

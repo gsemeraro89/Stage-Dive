@@ -7,7 +7,7 @@
 import type { Metadata } from "next";
 import { breadcrumbs } from "@/lib/structured-data";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { GA_ID } from "@/lib/analytics";
+import { CLARITY_ID, GA_ID } from "@/lib/analytics";
 import { robotsFor } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 
@@ -65,6 +65,23 @@ export default function PrivacyPage() {
             <p>
               Google Analytics is provided by Google Ireland Limited. Data is kept for the shortest period Google Analytics allows and is
               not shared with advertisers. {SITE_NAME} shows no ads.
+            </p>
+          </>
+        )}
+
+        {GA_ID && CLARITY_ID && (
+          <>
+            <h2>How pages are used (Microsoft Clarity)</h2>
+            <p>
+              To see how people use our pages (where they click and scroll, and where a page gets in their way), we use Microsoft
+              Clarity. It loads only if you accept cookies in the cookie banner. Text you type is masked, and nothing is used for ads.
+            </p>
+            <p>
+              Microsoft Clarity is provided by Microsoft Corporation, as described in the{" "}
+              <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">
+                Microsoft Privacy Statement
+              </a>
+              . If you later decline, Clarity stops and erases the cookies it set.
             </p>
           </>
         )}

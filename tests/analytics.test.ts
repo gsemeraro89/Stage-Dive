@@ -20,3 +20,16 @@ describe("AI assistant visits", () => {
     expect(new RegExp(AI_REFERRER_REGEX).test("google.com")).toBe(false);
   });
 });
+
+describe("Microsoft Clarity", () => {
+  it("loads only with both IDs and the visitor's yes", async () => {
+    const { clarityAllowed, clarityUrl } = await import("../src/lib/analytics");
+    const ids = { ga: "G-X", clarity: "abc123" };
+    expect(clarityAllowed("granted", ids)).toBe(true);
+    expect(clarityAllowed("denied", ids)).toBe(false);
+    expect(clarityAllowed(null, ids)).toBe(false);
+    expect(clarityAllowed("granted", { ga: "", clarity: "abc123" })).toBe(false);
+    expect(clarityAllowed("granted", { ga: "G-X", clarity: "" })).toBe(false);
+    expect(clarityUrl("abc123")).toBe("https://www.clarity.ms/tag/abc123");
+  });
+});
