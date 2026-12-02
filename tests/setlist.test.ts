@@ -480,3 +480,27 @@ describe("rock mode (the band's names given)", () => {
     expect(parseSetlist(late, 3600, { bands })).toEqual({ kind: "unclear", reason: "times run past the end of the concert" });
   });
 });
+
+describe("track numbers on numbered setlists (2 Dec 2026)", () => {
+  it("takes them off a numbered list", async () => {
+    const { stripTrackNumbers } = await import("../src/lib/setlist/parse");
+    const t = (titles: string[]) => titles.map((title) => ({ time: null, artist: null, title }));
+    const out = (titles: string[]) => stripTrackNumbers(t(titles)).map((x) => x.title);
+    expect(out(["01 Cinema", "02 Leave It", "03 Yours Is No Disgrace", "04 White Solo / Hold On"])).toEqual(["Cinema", "Leave It", "Yours Is No Disgrace", "White Solo / Hold On"]);
+    expect(out(["1- She", "2- Trash", "3- Filmstar"])).toEqual(["She", "Trash", "Filmstar"]);
+    expect(out(["1 - Blitzkrieg Bop", "0 - The Good, the Bad and the Ugly", "1 - 99 Revolutions", "2 - Know Your Enemy", "6 -Oh Love", "7 -Holiday"])).toEqual(["Blitzkrieg Bop", "The Good, the Bad and the Ugly", "99 Revolutions", "Know Your Enemy", "Oh Love", "Holiday"]);
+    expect(out(["01 | It's So Easy", "02 | Mr. Brownstone", "03 | Chinese Democracy"])).toEqual(["It's So Easy", "Mr. Brownstone", "Chinese Democracy"]);
+    expect(out(["2- These Days", "3-What's the Frequency, Kenneth?", "4- Drive"])).toEqual(["These Days", "What's the Frequency, Kenneth?", "Drive"]);
+    expect(out(["00 intro (Stars)", "01 Out On The Range", "show announcement", "02 Your Mirror", "03 Jericho"])).toEqual(["intro (Stars)", "Out On The Range", "show announcement", "Your Mirror", "Jericho"]);
+  });
+  it("leaves song names that start with a number alone", async () => {
+    const { stripTrackNumbers } = await import("../src/lib/setlist/parse");
+    const t = (titles: string[]) => titles.map((title) => ({ time: null, artist: null, title }));
+    const bonIver = ["10 d E A T h b R E a s T", "33 'GOD'", "Heavenly Father", "Beach Baby", "666 ʇ", "715 - CRΣΣKS", "22 (OVER S∞∞N)", "8 (circle)"];
+    expect(stripTrackNumbers(t(bonIver)).map((x) => x.title)).toEqual(bonIver);
+    const ijsland = ["HETE TAKE", "BOEKE", "2 Schorpioenen", "M/V/X"];
+    expect(stripTrackNumbers(t(ijsland)).map((x) => x.title)).toEqual(ijsland);
+    const plain = ["Escape", "Lights", "Open Arms"];
+    expect(stripTrackNumbers(t(plain)).map((x) => x.title)).toEqual(plain);
+  });
+});

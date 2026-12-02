@@ -248,6 +248,32 @@ export function validateTracks(tracks: Track[], durationSeconds?: number, option
   return null;
 }
 
+/** A leading track number: "01 Cinema", "1- She", "6 -Oh Love", "10 - Stray Heart", "3) Lights". */
+const TRACK_NUMBER = /^\s*(\d{1,2})\s*(?:[-–.):|]\s*|\s+)(?=\S)/;
+
+/**
+ * Takes track numbers off a setlist written as a numbered list ("01 Cinema", "02 Leave It"...; 2 Dec 2026:
+ * 27 concerts showed them on the page and on song pages). Only when the list as a whole is numbered: most lines
+ * start with a number, the numbers start at 0, 1 or 2 and mostly go up. Song names that start with a number
+ * ("22 (OVER S∞∞N)", "2 Schorpioenen" in an unnumbered list) stay as they are. Pure, for tests.
+ */
+export function stripTrackNumbers<T extends { title: string }>(tracks: T[]): T[] {
+  const nums = tracks.map((t) => {
+    const m = TRACK_NUMBER.exec(t.title);
+    return m ? Number(m[1]) : null;
+  });
+  const hits = nums.filter((n): n is number => n !== null);
+  if (hits.length < 3 || hits.length < tracks.length * 0.7 || Math.min(...hits) > 2) return tracks;
+  let up = 0;
+  for (let i = 1; i < hits.length; i++) if (hits[i] >= hits[i - 1]) up++;
+  if (up < (hits.length - 1) * 0.8) return tracks;
+  return tracks.map((t, i) => {
+    if (nums[i] === null) return t;
+    const title = t.title.replace(TRACK_NUMBER, "").trim();
+    return title ? { ...t, title } : t;
+  });
+}
+
 /** Find the setlist in a description or comment. */
 export function parseSetlist(text: string, durationSeconds?: number, options: ParseOptions = {}): ParseResult {
   const candidates = blocks(text, options).sort((a, b) => b.length - a.length);

@@ -6,7 +6,7 @@ import { Prisma } from "../../generated/prisma/client";
 import { QuotaBudgetExceeded, type YouTubeClient, type YouTubeVideo } from "../collector/youtube";
 import { fromComments, fromDescription, type SetlistSource } from "./choose";
 import type { SetlistExtractor } from "./extract";
-import type { Track } from "./parse";
+import { stripTrackNumbers, type Track } from "./parse";
 
 export type StoredSource = SetlistSource | "CLAUDE";
 
@@ -73,7 +73,7 @@ export async function lookUpSetlist(yt: YouTubeClient, video: YouTubeVideo, opti
 export function setlistFields(result: Lookup, now: Date) {
   return {
     // A JSON column is cleared with DbNull (a plain null would be rejected).
-    setlist: result.tracks ? (result.tracks as unknown as Prisma.InputJsonValue) : Prisma.DbNull,
+    setlist: result.tracks ? (stripTrackNumbers(result.tracks) as unknown as Prisma.InputJsonValue) : Prisma.DbNull,
     setlistSource: result.source,
     setlistCheckedAt: now,
   };
