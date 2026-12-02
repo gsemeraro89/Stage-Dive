@@ -306,3 +306,47 @@ simply-red-sydney-opera-house-2010, evanescence-novarock-2022, dayseeker-albert-
 richard-ashcroft-isle-of-wight-festival-2019, the-jesus-and-mary-chain-burger-boogaloo-2019.
 Outreach: docs/outreach/2026-12-01.md (4 Reddit drafts: Babymetal Rock am Ring 2024, Parkway Drive Rock am Ring 2024,
 Turnstile Hurricane 2024, Tenacious D Rock am Ring 2023).
+
+## 2 Dec 2026 (week 2, day 1; Wednesday)
+
+| Measure | 1 Dec | 2 Dec |
+| --- | --- | --- |
+| Concerts live | 2,883 | 2,906 (+13 bootlegs and Jason Isbell on 1 Dec afternoon; +10 from today's backup, 1 hidden) |
+| Google impressions / clicks / position (day) | 30 Nov 266 / 0 (early) | 30 Nov 342 / 1 / 19.1; 1 Dec 380 / 3 / 15.0 (early). Clicks since 25 Nov: 8 |
+| Bing impressions / clicks | 0 / 0 | 0 / 0 (data to 30 Nov) |
+| GA sessions | none since 27 Nov | 2 on 1 Dec (1 Google, 1 direct; consent needed) |
+| AI crawlers (1 Dec) | GPTBot 7,704, Applebot 8,025 (30 Nov) | Applebot 6,431, OAI-SearchBot 3,107 (first big ChatGPT-search crawl: 2,118 list pages), GPTBot 1,035, ClaudeBot 666, Meta 471, Yandex 163; ChatGPT-User 6 (people asking ChatGPT, which opened our pages); Googlebot 18 (12 of them robots.txt) |
+| Key pages | 12 of 12 | 12 of 12 |
+
+Gate check: the 1 Dec scheduled run (started 22:58 UTC) ran only its gate job; collect was skipped, as designed.
+Daily backup (run 46839464320) started 08:14 UTC, success, 1,041 YouTube units; IndexNow "sent", 713 URLs, status 200.
+10 concerts published: Korn Uno Lakefront Arena 1998 (Alternative Voltage, a Music Vault channel), Snow Patrol at
+Baloise Session 2019 (band channel) and Porchester Hall 2018 (Absolute Radio), Dropkick Murphys Rock am Ring 2024,
+Rise Against Warped Tour Long Beach 2025, Manic Street Preachers Shepherd's Bush Empire 2018, Big Country Rockpalast 1986
+(MIG Music), Iggy and the Stooges Le Poisson Rouge 2013 (NPR Music), Rancid It's Not Dead 2017 (Stage Dive Films).
+Hidden by Claude: Snow Patrol Rock in Rio Lisboa 2010 from "SnowPatrolPortugal" ("canal dos fans", 2 videos); channel
+415 set not official.
+Demand first (new step, owner 1 Dec): the missing-bands list (keyword_missing_bands) is mostly words, places and
+songs; real bands are picked by hand now. Checked today (dry run, 632 units): The Mothers, James, America, The Saints,
+Iron Lung, The Machine (+ Fear, The Testaments, The Losers, The Rose dropped by the identity check). Found: America,
+"Live From Mexico", Arena Monterrey, 77 min, 310k views, band channel: waits for the owner's yes. Nothing for James
+(channel, 1 long video), The Saints and The Mothers (no official channel; 18 and 5 fan videos), Iron Lung, The Machine.
+Search Console demand: every band with impressions is already on the site; the gaps are songs and future tours
+("foo fighters tour 2027", "megadeth a tout le monde live").
+Fixes: bootleg and concert addresses use the city, then band-year, when the venue is unknown (98956f3); setlists
+written as numbered lists ("01 Cinema", "1- She") lose the numbers when saved (ab7a9c6) and 24 published setlists
+were cleaned in the database (song pages had "01 Cinema"); write-ups fixed by hand: Journey at The Summit 1981 ("a
+club-sized room" -> the indoor arena), Yes 1984 (an unchecked "closing out the American leg" removed).
+Plan doc: the week 2 table had every weekday one day off (2 Dec is a Wednesday): labels fixed.
+Index check: the owner's 1 Dec requests worked for Megadeth Bloodstock 2017, /genres/metal, /venues/rock-am-ring,
+/artists/slipknot (indexed, crawled 1 Dec); Linkin Park Hollywood Bowl 2017 "crawled, not indexed"; Slipknot Download
+2019 still unknown. Crawled not indexed: /artists/pearl-jam, /artists/bon-jovi. Discovered not indexed: /artists/foo-fighters,
+/artists/u2, /artists/nirvana, /artists/ac-dc, /artists/eluveitie, /artists/the-hives, /best/most-watched-rock-concerts.
+Clarity: live since 1 Dec evening; the Composio Clarity connection reads the FullDJSet project, not STAGEDIVE.
+Bing, 40 URLs: the 13 bootlegs of 1 Dec, /concerts/jason-isbell-brooklyn-bowl-nashville-2020, /artists/genesis,
+/artists/journey, /venues/wembley-stadium, /concerts/green-day-pinkpop-2013, suede-royal-albert-hall-2010,
+the-police-markthalle-1980, /artists/eluveitie, /artists/foo-fighters, /artists/pearl-jam, /artists/bon-jovi; the 9
+concerts of today's backup and /artists/snow-patrol, iggy-and-the-stooges, rise-against, dropkick-murphys, korn, rancid,
+manic-street-preachers.
+Outreach: docs/outreach/2026-12-02.md (directory texts final with /stats figures, 2 "where to watch" lists and their
+email, 4 Reddit drafts: Journey Houston 1981, Genesis Wembley 1987, Yes 1984, INXS Buenos Aires 1991).
