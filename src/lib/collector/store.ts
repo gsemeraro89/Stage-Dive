@@ -64,6 +64,16 @@ export type SaveResult =
   | { status: "duplicate"; ofYoutubeId: string }
   | { status: "replaced"; concertId: number; slug: string; replacedYoutubeId: string; hiddenBootlegs?: string[] };
 
+/**
+ * A concert's address before the bootleg ending: band, venue, year ("metallica-the-metro-1983"); the city when the
+ * venue is unknown ("inxs-buenos-aires-1991"); band and year when both are (2 Dec 2026: never the video title,
+ * which gave addresses like "inxs-50-fps-inxs-live-buenos-aires-argen-1991"). Pure, for tests.
+ */
+export function concertSlugBase(artist: string, venue: string | null | undefined, city: string | null | undefined, year: number): string {
+  const place = (venue ?? "").trim() || (city ?? "").trim();
+  return slugify([artist, place, year].filter((x) => String(x).trim()).join(" "));
+}
+
 async function uniqueSlug(db: PrismaClient, base: string, youtubeId: string): Promise<string> {
   const taken = await db.concert.findUnique({ where: { slug: base }, select: { youtubeId: true } });
   if (!taken || taken.youtubeId === youtubeId) return base;
@@ -90,7 +100,7 @@ export async function saveConcert(db: PrismaClient, n: NewConcert): Promise<Save
   const v = n.video;
   // The year it was played, as on seed concerts ("metallica-the-metro-1983"); the upload year when unknown.
   const year = readPerformed(c.performed).performedYear ?? v.publishedAt.getUTCFullYear();
-  const plainSlug = slugify([c.mainArtists[0], c.venue || v.title.slice(0, 40), year].join(" "));
+  const plainSlug = concertSlugBase(c.mainArtists[0], c.venue, c.city, year);
   const baseSlug = n.bootleg ? bootlegSlug(plainSlug) : plainSlug;
   // A bootleg replaced by an official version is hidden (kept, so it can come back); anything else is deleted.
   const hideDup = Boolean(dup?.identity.isBootleg);
