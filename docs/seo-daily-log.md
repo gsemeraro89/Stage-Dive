@@ -350,3 +350,44 @@ concerts of today's backup and /artists/snow-patrol, iggy-and-the-stooges, rise-
 manic-street-preachers.
 Outreach: docs/outreach/2026-12-02.md (directory texts final with /stats figures, 2 "where to watch" lists and their
 email, 4 Reddit drafts: Journey Houston 1981, Genesis Wembley 1987, Yes 1984, INXS Buenos Aires 1991).
+
+## 3 Dec 2026 (week 2, day 2; Thursday)
+
+| Measure | 2 Dec | 3 Dec |
+| --- | --- | --- |
+| Concerts live | 2,906 | 2,919 (+America on 2 Dec afternoon, +12 from the 04:07 scheduled run; UDO Greece 2016 hidden) |
+| Google impressions / clicks / position (day) | 1 Dec 380 / 3 / 15.0 (early) | 1 Dec 464 / 3 / 14.8; 2 Dec 375 / 1 / 14.7 (early). Since 18 Nov: 1,651 / 9 |
+| Bing impressions / clicks | 0 / 0 | first impressions: 5 on 1 Dec, 0 clicks |
+| GA sessions | 2 on 1 Dec | chatgpt.com 3 on 2 Dec and 3 on 3 Dec (first visitors sent by ChatGPT), Google 1, other 2 |
+| AI crawlers (2 Dec) | OAI-SearchBot 3,107 | OAI-SearchBot 52,241, GPTBot 23,800, Meta 7,098, Applebot 2,003, Bingbot 201, ChatGPT-User 86; 3 Dec so far OAI-SearchBot 47,380, ChatGPT-User 30. Googlebot 15 (2 Dec), 7 (3 Dec so far) |
+| Key pages | 12 of 12 | 12 of 12 |
+
+Render on the paid Starter plan since 2 Dec 16:52 UTC: no change yet in Googlebot (15, then 7 by 09:00); watch from 4 Dec.
+Gate: no scheduled run on 2 Dec reached GitHub (no doubled collection). Today's scheduled run started on time, 04:07 UTC
+(run 47032895709, not skipped, no backup needed): 13 published, 1,047 units, IndexNow "sent", 598 URLs, status 200.
+Check of the additions: UDO "Full Concert w/ only ACCEPT songs - Greece 2016" came from "Industry Kills" (a Greek fan
+filmer): hidden, channel 424 set not official. Korn 1998 (Alternative Voltage) kept: a Music Vault channel.
+Setlists of the run: Feuerschwanz Wacken 2022 had the tour's dates as a setlist ("04. -sold out- Berlin, Huxleys"),
+Joe Bonamassa North Sea Jazz 2015 had "Song 1" to "Song 10", Amyl and the Sniffers Burger Boogaloo ended with "end
+concert.": cleared/cleaned in the database, and the setlist reader now refuses such lists (5489058).
+News: "March Tour 2027: Power Trip Dates Announced" (the month read as the Dutch band March) and a second Foo Fighters
+North American tour story (same news, another source) rejected; the matcher now ignores "March" next to a date (f13c0d9).
+SEO: "<band> setlist" is most of our Search Console demand (green lung 41, radiohead 27, uli jon roth 18, eluveitie 14,
+hellfest 13, obituary 10...), ranking 5 to 10 with no clicks; the band songs pages lead with it now ("Green Lung Setlist
+· Songs Played Live", description "Green Lung setlist: ...") (342b23e, live).
+Demand first: the ranked list has no real bands left after rank 180 except Lorde; real names were picked from its phrases
+and from famous bands not on the site, added to keyword_missing_bands (rank 5001-5019) and checked (dry run, 1,906
+units with Lorde). Found: Jethro Tull (Baloise Session 2008, 89 min; ICC Berlin 1985, 64 min) and John Fogerty
+(Stagecoach 2016, 87 min, 2.8M views; VH1 Legends, 44 min), all from the bands' own channels: wait for the owner's yes.
+Nothing: Kid Rock, Saxon, Skid Row, Toto, X Japan, Sammy Hagar, The Jesus Lizard, Lorde, Billy Idol, Circle Jerks,
+Five Finger Death Punch, Foreigner, Set It Off (own channel, no full concert); Beast in Black, Cheap Trick, Manowar (no
+official channel, fan videos only); Alice Cooper (no MusicBrainz identity); Johnny Hallyday (chanson, not our genres).
+Search Console demand: every band with impressions is on the site.
+Index check: the 2 Dec list is still not indexed (foo-fighters, u2, nirvana, ac-dc, iron-maiden discovered; pearl-jam
+crawled; eluveitie, genesis, journey, genesis wembley 1987 unknown); /artists/uli-jon-roth noindex by rule (1 concert,
+no bio). Bing URL inspection shows no data yet for the key pages (and throttles); Bingbot read 201 pages on 2 Dec.
+Bing, 31 URLs: 10 new concerts (America, Amyl Burger Boogaloo, Arch Enemy x2, Feuerschwanz, Fit For An Autopsy,
+Bonamassa NSJ 2015, PAS Band, Suicidal Tendencies, U.D.O. 2003), 6 band pages, 9 news, /songs/green-lung,
+/songs/eluveitie, /artists/obituary, municipal-waste, iceage, /venues/hellfest. Noindex pages left out.
+Outreach: docs/outreach/2026-12-03.md (4 Reddit drafts: America Monterrey, Arch Enemy Full Force, Amyl Burger Boogaloo,
+Fit For An Autopsy Bloodstock); /stats figures refreshed in docs/outreach/2026-12-02.md.
