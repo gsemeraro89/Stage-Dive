@@ -16,9 +16,13 @@ export const QUEUE_LENGTH = 20;
 export function bestConcertPerArtist<T extends QueueCandidate>(artistIds: number[], pool: T[], taken = new Set<number>()): T[] {
   const out: T[] = [];
   for (const artistId of artistIds) {
-    const best = pool
-      .filter((s) => !taken.has(s.id) && s.artistIds.includes(artistId))
-      .sort((a, b) => b.viewCount - a.viewCount || a.id - b.id)[0];
+    // One pass instead of filter + sort: this runs for every concert page and every queue, over the whole
+    // catalogue, and the copies were a large share of the server's garbage (3 Dec 2026).
+    let best: T | undefined;
+    for (const s of pool) {
+      if (taken.has(s.id) || !s.artistIds.includes(artistId)) continue;
+      if (!best || s.viewCount > best.viewCount || (s.viewCount === best.viewCount && s.id < best.id)) best = s;
+    }
     if (best) {
       out.push(best);
       taken.add(best.id);
@@ -48,9 +52,19 @@ export function buildQueue<T extends QueueCandidate>(
     taken,
   );
 
-  const shared = (s: T) => s.genreIds.filter((id) => currentGenres.has(id)).length;
+  // Shared genres counted once per concert, not twice per comparison inside the sort: the old comparator
+  // built two arrays per comparison over the whole catalogue, the biggest source of garbage on the server
+  // (3 Dec 2026, Render out of memory).
+  const sharedCount = new Map<number, number>();
+  for (const s of others) {
+    if (taken.has(s.id)) continue;
+    let n = 0;
+    for (const id of s.genreIds) if (currentGenres.has(id)) n++;
+    if (n > 0) sharedCount.set(s.id, n);
+  }
+  const shared = (s: T) => sharedCount.get(s.id) ?? 0;
   const related = others
-    .filter((s) => !taken.has(s.id) && shared(s) > 0)
+    .filter((s) => sharedCount.has(s.id))
     .sort((a, b) => shared(b) - shared(a) || b.viewCount - a.viewCount || a.id - b.id);
 
   return [...sameArtist, ...similar, ...related].slice(0, limit);

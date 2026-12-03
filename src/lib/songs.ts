@@ -135,10 +135,15 @@ export function canonicalSlugs(titles: string[]): Map<string, string> {
     if (plain) union(slug, plain);
   }
   const groups = new Map<string, string[]>();
-  for (const slug of counts.keys()) groups.set(find(slug), [...(groups.get(find(slug)) ?? []), slug]);
+  for (const slug of counts.keys()) {
+    const root = find(slug);
+    const members = groups.get(root);
+    if (members) members.push(slug);
+    else groups.set(root, [slug]);
+  }
   const out = new Map<string, string>();
   for (const members of groups.values()) {
-    const best = [...members].sort((a, b) => counts.get(b)! - counts.get(a)! || a.length - b.length || a.localeCompare(b))[0];
+    const best = members.length === 1 ? members[0] : [...members].sort((a, b) => counts.get(b)! - counts.get(a)! || a.length - b.length || a.localeCompare(b))[0];
     for (const m of members) out.set(m, best);
   }
   return out;
