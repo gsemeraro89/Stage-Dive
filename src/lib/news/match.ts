@@ -42,6 +42,9 @@ const BLOCKERS: Record<string, RegExp> = {
   Ghost: /\b(ghost of tsushima|ghost town|ghost story|ghost stories|ghostbusters)\b/i,
   Television: /\b(tv|television) (series|show|network|channel|station|drama|special)\b/i,
   Hole: /\b(black hole|plot hole|sinkhole|hole in)\b/i,
+  // The Dutch punk band, not the month: a date ("March 20", "20 March") or "in/from/until March" (3 Dec 2026, a Power
+  // Trip tour "from March 20 to April 24" went out as "March Tour 2027").
+  March: /\bmarch\s+\d{1,2}\b|\b\d{1,2}(st|nd|rd|th)?\s+march\b|\b(in|from|on|until|till|through|thru|since|by|early|late|mid|next|this|last|of|between)\s+march\b|\bmarch\s+(19|20)\d{2}\b/i,
 };
 
 /** Words that make a short or everyday band name count when close by (same sentence, about 80 characters). */
@@ -148,7 +151,7 @@ const EVERYDAY = new Set(
     "harmony outfit ever red fall seconds king black pink lost baby brothers freaks experience europe kansas eagles live outbreak warning " +
     "converge deafheaven envy mono boris sleep isis earth candlemass crowbar prong venom death possessed obituary sodom kreator destruction " +
     "overkill helmet quicksilver tribe family cars church bauhaus suicide ministry fear smiths beatles stones animals kinks byrds band " +
-    "yardsticks feeder keane oasis korn pixies interpol slowdive shellac slint low swans eels weezer staind"
+    "yardsticks feeder keane oasis korn pixies interpol slowdive shellac slint low swans eels weezer staind march"
   ).split(" "),
 );
 

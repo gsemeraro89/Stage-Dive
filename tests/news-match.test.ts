@@ -194,3 +194,16 @@ describe("matcher: a one-word band inside a longer name is not the band (23 Nov 
     expect(n("Santana 2027 Tour Adds North American Dates", "Carlos Santana and his band add dates.")).toEqual(["Santana"]);
   });
 });
+
+describe("matcher: March the band is not the month (3 Dec 2026: a Power Trip tour went out as \"March Tour 2027\")", () => {
+  const m = newsMatcher([band("March"), band("Converge")]);
+  const n = (title: string, summary = "") => m.find({ title, summary }).bands.map((e) => e.name);
+  it("drops March next to a date or a time word", () => {
+    expect(n("Power Trip Announce 2027 North American Tour", "The tour runs from March 20 to April 24, with Converge on select dates.")).toEqual(["Converge"]);
+    expect(n("Tour Dates Kick Off in March", "Tickets for the March tour go on sale Friday.")).toEqual([]);
+    expect(n("New Album Due 14 March", "The band release the album on 14 March 2027.")).toEqual([]);
+  });
+  it("keeps the band when nothing says month", () => {
+    expect(n("March Announce New Album", "Dutch punk band March share the first single.")).toEqual(["March"]);
+  });
+});
