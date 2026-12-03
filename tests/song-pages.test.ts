@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { bandSongsAnswers, concertAnswers, songAnswers } from "../src/lib/answers";
 import { concertNotes, noteText } from "../src/lib/concert-notes";
 import { bandMarkdown, bandSongsMarkdown, concertMarkdown, llmsFullTxt, llmsTxt, songMarkdown } from "../src/lib/llms";
-import { bandSongsSearchTitle, INDEX_ROBOTS, robotsFor, songIndexIsStrong, songIsStrong, songSearchTitle } from "../src/lib/seo";
+import { bandSongsDescription, bandSongsSearchTitle, INDEX_ROBOTS, robotsFor, songIndexIsStrong, songIsStrong, songSearchTitle } from "../src/lib/seo";
 import { buildSitemap } from "../src/lib/sitemap";
 import { bandSongs, songLinker, type SongConcert, type SongTrack } from "../src/lib/songs";
 import { bandSongsJsonLd, concertEventJsonLd, songJsonLd } from "../src/lib/structured-data";
@@ -76,7 +76,10 @@ describe("titles", () => {
   it("are written the way people search", () => {
     expect(songSearchTitle("Creep", "Radiohead", 4)).toBe("Creep Live · Radiohead · Every Live Version");
     expect(songSearchTitle("Lucky", "Radiohead", 1)).toBe("Lucky Live · Radiohead · Live Version");
-    expect(bandSongsSearchTitle("Radiohead")).toBe("Radiohead · Songs Played Live");
+    expect(bandSongsSearchTitle("Radiohead")).toBe("Radiohead Setlist · Songs Played Live");
+    expect(bandSongsDescription("Green Lung", "17 songs Green Lung played live in the 2 setlists on STAGEDIVE.")).toBe(
+      "Green Lung setlist: 17 songs Green Lung played live in the 2 setlists on STAGEDIVE.",
+    );
   });
 });
 

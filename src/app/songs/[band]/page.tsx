@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { bandSongsAnswers, positionLabel } from "@/lib/answers";
 import { formatDuration } from "@/lib/format";
 import { bandSongData } from "@/lib/queries";
-import { bandSongsSearchTitle, clip, robotsFor, shareImages, songIndexIsStrong } from "@/lib/seo";
+import { bandSongsDescription, bandSongsSearchTitle, robotsFor, shareImages, songIndexIsStrong } from "@/lib/seo";
 import { bandSongsPath, songPath, type Song } from "@/lib/songs";
 import { bandSongsJsonLd, breadcrumbs } from "@/lib/structured-data";
 import { thumbnailSources } from "@/lib/thumbnails";
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page || !page.songs.length) return {};
   const { band, songs, setlists } = page;
   const title = bandSongsSearchTitle(band.name);
-  const description = clip(bandSongsAnswers(band, tallies(songs), setlists).lead, 300);
+  const description = bandSongsDescription(band.name, bandSongsAnswers(band, tallies(songs), setlists).lead);
   const path = bandSongsPath(band.slug);
   const still = songs[0].newest?.concert ?? songs[0].versions[0].concert;
   return {

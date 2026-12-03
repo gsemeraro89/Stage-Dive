@@ -201,9 +201,18 @@ export function songSearchTitle(song: string, band: string, versions: number): s
   return `${song} Live · ${band} · ${versions > 1 ? "Every Live Version" : "Live Version"}`;
 }
 
-/** "Radiohead · Songs Played Live" */
+/**
+ * "Radiohead Setlist · Songs Played Live". People search "<band> setlist" and these pages rank 5 to 10 for it
+ * (Search Console, 26 Nov to 2 Dec 2026: "green lung setlist", "eluveitie setlist", "uli jon roth setlist"), so the
+ * word they type leads.
+ */
 export function bandSongsSearchTitle(band: string): string {
-  return `${band} · Songs Played Live`;
+  return `${band} Setlist · Songs Played Live`;
+}
+
+/** The search description of a band's songs page: the search words first, then the page's own lead. */
+export function bandSongsDescription(band: string, lead: string): string {
+  return clip(`${band} setlist: ${lead}`, 300);
 }
 
 /** A description cut to fit a search result (about 160 characters), at a word, with an ellipsis. */
