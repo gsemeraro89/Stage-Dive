@@ -1,12 +1,16 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+// Plain JavaScript, not next.config.ts: a TypeScript config makes `next start` load the SWC compiler
+// (about 24 MB of native code) on the 512 MB Render server just to read this file (3 Dec 2026).
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   images: {
     // YouTube thumbnails.
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
   },
   // The Render server has 512 MB: rendered pages are kept on disk, not in memory (lesson from OpenDecks).
   cacheMaxMemorySize: 0,
+  // Render's edge (Cloudflare) compresses every response with Brotli on the way out, so gzip here only
+  // costs memory and CPU on the 512 MB server (3 Dec 2026).
+  compress: false,
   // Markdown copies of concert, band and song pages for AI assistants (src/lib/llms.ts).
   async rewrites() {
     return [

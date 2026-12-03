@@ -1,4 +1,4 @@
-// /stats.md (rewritten here by next.config.ts): "STAGEDIVE in numbers" as Markdown for AI assistants.
+// /stats.md (rewritten here by next.config.mjs): "STAGEDIVE in numbers" as Markdown for AI assistants.
 // The HTML page stays the canonical one (Link header).
 import { statsMarkdown } from "@/lib/llms";
 import { abs, siteIsIndexable } from "@/lib/seo";

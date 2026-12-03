@@ -1,4 +1,4 @@
-// /hd.md (rewritten here by next.config.ts): the full concerts in HD as Markdown for AI assistants.
+// /hd.md (rewritten here by next.config.mjs): the full concerts in HD as Markdown for AI assistants.
 // The HTML page stays the canonical one (Link header).
 import { HD_PATH } from "@/lib/hd";
 import { hdMarkdown } from "@/lib/llms";

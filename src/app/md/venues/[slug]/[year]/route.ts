@@ -1,4 +1,4 @@
-// /venues/<slug>/<year>.md (rewritten here by next.config.ts): a festival-year or venue-year page as
+// /venues/<slug>/<year>.md (rewritten here by next.config.mjs): a festival-year or venue-year page as
 // Markdown for AI assistants. The HTML page stays the canonical one (Link header).
 import { venueYearMarkdown } from "@/lib/llms";
 import { getVenueYearPage, venueAliasTarget } from "@/lib/queries";

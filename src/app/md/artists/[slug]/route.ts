@@ -1,4 +1,4 @@
-// /artists/<slug>.md (rewritten here by next.config.ts): a band page as Markdown for AI assistants.
+// /artists/<slug>.md (rewritten here by next.config.mjs): a band page as Markdown for AI assistants.
 // The HTML page stays the canonical one (Link header).
 import { bandMarkdown } from "@/lib/llms";
 import { bandNewsBlock, bandNewsQuestions } from "@/lib/news/queries";

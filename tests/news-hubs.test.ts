@@ -103,7 +103,7 @@ describe("topic pages", () => {
   it("are never an article's address, and their Markdown copies are routed before the articles'", () => {
     for (const s of NEWS_HUB_SLUGS) expect(RESERVED_NEWS_SLUGS.has(s)).toBe(true);
     expect(RESERVED_NEWS_SLUGS.has("page")).toBe(true);
-    const config = readFileSync("next.config.ts", "utf8");
+    const config = readFileSync("next.config.mjs", "utf8");
     const hubRule = config.match(/\/news\/:hub\(([^)]+)\)/)?.[1].split("|") ?? [];
     expect(hubRule.sort()).toEqual([...NEWS_HUB_SLUGS].sort());
     expect(config.indexOf("/md/news-hubs/")).toBeLessThan(config.indexOf('destination: "/md/news/:slug"'));

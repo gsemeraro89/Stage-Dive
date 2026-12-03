@@ -1,4 +1,4 @@
-// /concerts/<slug>.md (rewritten here by next.config.ts): a concert page as Markdown for AI assistants.
+// /concerts/<slug>.md (rewritten here by next.config.mjs): a concert page as Markdown for AI assistants.
 // The HTML page stays the canonical one (Link header), so search engines do not see a duplicate.
 import { concertMarkdown } from "@/lib/llms";
 import { getConcertPage } from "@/lib/queries";

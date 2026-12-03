@@ -1,4 +1,4 @@
-// /best/<slug>.md (rewritten here by next.config.ts): a "best of" ranking as Markdown for AI assistants.
+// /best/<slug>.md (rewritten here by next.config.mjs): a "best of" ranking as Markdown for AI assistants.
 // The HTML page stays the canonical one (Link header).
 import { bestPath } from "@/lib/best";
 import { bestMarkdown } from "@/lib/llms";

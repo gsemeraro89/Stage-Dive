@@ -1,4 +1,4 @@
-// /songs/<band>/<song>.md (rewritten here by next.config.ts): a song page as Markdown for AI
+// /songs/<band>/<song>.md (rewritten here by next.config.mjs): a song page as Markdown for AI
 // assistants. The HTML page stays the canonical one (Link header).
 import { songMarkdown } from "@/lib/llms";
 import { bandSongData } from "@/lib/queries";

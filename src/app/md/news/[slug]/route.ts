@@ -1,4 +1,4 @@
-// /news/<slug>.md (rewritten here by next.config.ts): a news article as Markdown for AI assistants.
+// /news/<slug>.md (rewritten here by next.config.mjs): a news article as Markdown for AI assistants.
 // The HTML page stays the canonical one (Link header).
 import { getNewsArticle } from "@/lib/news/queries";
 import { newsMarkdown } from "@/lib/news/seo";
