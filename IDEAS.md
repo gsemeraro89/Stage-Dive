@@ -370,3 +370,26 @@ Nothing here is built. Owner approval first.
 **Why it fits.** The marker strike is already how the setlist says "done"; it shows the list is alive and hand-kept.
 
 **Effort.** Medium. The list needs a "made it" date (engineering); the strike exists in the kit.
+
+## 3 Dec 2026 · The concert page's player, now that it stands ready
+
+### 1. "Press play, it stays here" under the player
+**Idea.** While the player is only waiting, the typed note under it reads "Press play. It plays right here"; once the gig is on it goes back to "Plays right here".
+
+**Why it fits.** The waiting player carries its own way out of the page; one typed line, outside the video, tells the fan there is no need to leave. Slightly too loud, on the fan's side.
+
+**Effort.** Small. The slot already says which state it is in (`data-state`); two strings and one style rule.
+
+### 2. The play square gets stamped once
+**Idea.** On first paint the pink play square in the middle of the picture lands with the kit's stamp (once, nothing with reduced motion), so the eye goes to it in the second before the player takes over.
+
+**Why it fits.** Things get stamped, never faded; it is on the picture, never on the player, and it is gone when the player arrives.
+
+**Effort.** Small. The stamp motion exists in the kit.
+
+### 3. The same middle square on every picture that plays
+**Idea.** Lists and the home cover keep their play square bottom-left; move them to the middle too, so "pink square in the middle = plays here" is one habit across the zine.
+
+**Why it fits.** One live pink thing per view, always in the same place. To be weighed against crops: a middle square covers hands more often than a corner one.
+
+**Effort.** Medium. A pass over cards, rows and the cover, with a look at every crop.

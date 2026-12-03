@@ -659,7 +659,15 @@
   background: var(--toner);
 }
 
+/* The play square stands in the middle of the picture here, not bottom-left: once the page has
+   loaded, YouTube's own player takes this place, and its play button is in the middle too. The
+   thing to press stays where it was, and a press that lands just after the change never falls on
+   the player's bottom-left corner, where YouTube puts its own link. */
 .cp-player .od-poster-play {
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  translate: -50% -50%;
   border: var(--frame) solid var(--toner);
 }
 
