@@ -36,7 +36,7 @@ export interface ParseOptions {
 
 /** Chapter lines that are not songs, left out in rock mode. */
 const NOT_A_SONG =
-  /^(?:intro(?:duction)?|intro tape|outro|encore(?: break)?|break|interval|intermission|end credits|credits|crowd|crowd noise|soundcheck|tuning|band introductions?|speech|start|end|the end|pre-?show|post-?show)$/i;
+  /^(?:intro(?:duction)?|intro tape|outro|encore(?: break)?|break|interval|intermission|end credits|credits|crowd|crowd noise|soundcheck|tuning|band introductions?|speech|start|end|the end|end (?:of )?(?:the )?(?:concert|show|set)|(?:concert|show) end|pre-?show|post-?show)$/i;
 
 const loose = (s: string) =>
   s
@@ -232,6 +232,13 @@ function blocks(text: string, options: ParseOptions = {}): Track[][] {
  */
 export function validateTracks(tracks: Track[], durationSeconds?: number, options: ParseOptions = {}): string | null {
   if (tracks.length < MIN_TRACKS) return `only ${tracks.length} tracks`;
+  // Rock mode (DJ tracklists name the artist, so "Artist - Track 1" stays):
+  // chapters with no song names ("Song 1", "Song 2"... 3 Dec 2026, Joe Bonamassa at North Sea Jazz 2015)
+  // and a tour's dates ("04. -sold out- Berlin, Huxleys"... 3 Dec 2026, Feuerschwanz at Wacken 2022).
+  if (options.bands?.length) {
+    if (share(tracks, (t) => PLACEHOLDER.test(t.title.trim())) >= 0.5) return "placeholder titles (Song 1, Song 2...), not song names";
+    if (share(tracks, (t) => TOUR_DATE.test(t.title.trim())) >= 0.5) return "a list of tour dates, not a setlist";
+  }
   // DJ mode only: a rock setlist names songs, not artists.
   if (!options.bands?.length) {
     const named = tracks.filter((t) => t.artist || isUnidentified(t)).length;
@@ -247,6 +254,12 @@ export function validateTracks(tracks: Track[], durationSeconds?: number, option
   }
   return null;
 }
+
+/** "Song 1", "Track 12", "Part 3", "Chapter 2". */
+const PLACEHOLDER = /^(?:song|track|part|chapter|titre|lied)\s*#?\s*\d{1,3}$/i;
+/** A tour date line: "04. Hamburg, Große Freiheit 36", "12.05. - sold out - Berlin, Huxleys", or "sold out" anywhere. */
+const TOUR_DATE = /^\d{1,2}\.(?:\d{1,2}\.)?(?:\d{2,4})?\s*(?:-\s*)?(?:sold out\s*-?\s*)?\p{L}[^,]*,\s*\S|\bsold[ -]out\b/iu;
+const share = (tracks: Track[], test: (t: Track) => boolean) => tracks.filter(test).length / tracks.length;
 
 /** A leading track number: "01 Cinema", "1- She", "6 -Oh Love", "10 - Stray Heart", "3) Lights". */
 const TRACK_NUMBER = /^\s*(\d{1,2})\s*(?:[-–.):|]\s*|\s+)(?=\S)/;

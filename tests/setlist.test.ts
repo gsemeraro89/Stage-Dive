@@ -504,3 +504,21 @@ describe("track numbers on numbered setlists (2 Dec 2026)", () => {
     expect(stripTrackNumbers(t(plain)).map((x) => x.title)).toEqual(plain);
   });
 });
+
+describe("validateTracks: lists that are not setlists (3 Dec 2026)", () => {
+  const t = (titles: string[], timed = false) => titles.map((title, i) => ({ time: timed ? i * 300 : null, title, artist: null }));
+  it("refuses placeholder titles (Joe Bonamassa, North Sea Jazz 2015)", () => {
+    expect(validateTracks(t(["Song 1", "Song 2", "Song 3", "Song 4", "Song 5", "Song 6"], true), 3600, { bands: ["Joe Bonamassa"] })).toMatch(/placeholder/);
+  });
+  it("refuses a list of tour dates (Feuerschwanz, Wacken 2022)", () => {
+    const dates = ["04. Hamburg, Große Freiheit 36", "04. -sold out- Berlin, Huxleys", "04. Dresden, Alter Schlachthof", "04. Saarbrücken, Garage", "05. -sold out- Nürnberg, Löwensaal", "04. Hannover, Capitol"];
+    expect(validateTracks(t(dates), 3200, { bands: ["Feuerschwanz"] })).toMatch(/tour dates/);
+  });
+  it("keeps real songs, commas and numbers included", () => {
+    const songs = ["Deceiver, Deceiver", "War Eternal", "My Apocalypse", "22 (OVER S∞∞N)", "Song 2", "Nemesis"];
+    expect(validateTracks(t(songs, true), 3200, { bands: ["Arch Enemy"] })).toBeNull();
+  });
+  it("leaves out an 'end concert.' line", () => {
+    expect(parseLine("35:35 end concert.", { bands: ["Amyl and The Sniffers"] })).toBeNull();
+  });
+});
