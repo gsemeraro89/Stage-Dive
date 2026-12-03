@@ -285,19 +285,24 @@ export function bandJsonLd(
     ...(extra.genres?.length ? { genre: extra.genres } : {}),
     ...(band.origin ? { foundingLocation: { "@type": "Place", name: band.origin } } : {}),
     ...(extra.sameAs?.length ? { sameAs: extra.sameAs } : {}),
-    // Each concert's video, the same one its page describes (Google, 26 Nov 2026: band-page videos lacked
-    // "description" and "embedUrl"); the description is a plain fact line built from our data.
-    subjectOf: concerts.slice(0, 20).map((c) => ({
-      "@type": "VideoObject",
-      "@id": `${concertUrl(c.slug)}#video`,
-      name: c.title,
-      description: videoFacts(band.name, c),
-      url: concertUrl(c.slug),
-      embedUrl: embedUrl(c.youtubeId),
-      thumbnailUrl: c.thumbnail.src,
-      uploadDate: c.publishedAt.toISOString(),
-      duration: isoDuration(c.durationSeconds),
-    })),
+    // The band's concerts as a list of their pages. Not VideoObjects: a band page is not a watch page, and
+    // Google reported every band-page video as "Video isn't on a watch page" (Search Console, 3 Dec 2026).
+    // Each video is described once, on its own concert page.
+    ...(concerts.length
+      ? {
+          subjectOf: {
+            "@type": "ItemList",
+            name: `${band.name} full concerts`,
+            numberOfItems: Math.min(concerts.length, 20),
+            itemListElement: concerts.slice(0, 20).map((c, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              url: concertUrl(c.slug),
+              name: c.title,
+            })),
+          },
+        }
+      : {}),
   };
 }
 

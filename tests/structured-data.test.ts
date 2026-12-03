@@ -1,6 +1,7 @@
 // Structured data (schema.org) for search engines and AI assistants.
 import { describe, expect, it } from "vitest";
 import {
+  videoFacts,
   bandJsonLd,
   bandSameAs,
   breadcrumbs,
@@ -119,7 +120,6 @@ describe("structured data", () => {
     const videos = [
       concertJsonLd(concert, setlist as never),
       concertJsonLd(concertView({ writeUp: null }), null),
-      ...(bandJsonLd({ slug: "metallica", name: "Metallica" }, [concert, concertView({ slug: "b", venue: null, city: null, performedYear: null })]).subjectOf as Record<string, unknown>[]),
     ];
     for (const v of videos) {
       expect(v["@type"]).toBe("VideoObject");
@@ -127,9 +127,7 @@ describe("structured data", () => {
       expect(String(v.description).length).toBeGreaterThan(10);
       expect(String(v.description)).not.toMatch(BANNED);
     }
-    expect((bandJsonLd({ slug: "metallica", name: "Metallica" }, [concert]).subjectOf as Record<string, string>[])[0].description).toBe(
-      "Metallica · full concert · L.C. Walker Arena 1991 · 142 minutes",
-    );
+    expect(videoFacts("Metallica", concert)).toBe("Metallica · full concert · L.C. Walker Arena 1991 · 142 minutes");
   });
 
   it("gives no MusicEvent without a date or a place", () => {
@@ -150,11 +148,13 @@ describe("structured data", () => {
       genre: ["metal"],
       image: "https://stagedive.example/photos/bands/metallica?v=1",
     });
-    expect((ld.subjectOf as unknown[]).length).toBe(1);
-    // Google wants a description and an embed URL on every video (26 Nov 2026).
-    const v = (ld.subjectOf as Record<string, string>[])[0];
-    expect(v.description).toBeTruthy();
-    expect(v.embedUrl).toMatch(/^https:\/\/www\.youtube\.com\/embed\//);
+    // A band page is not a watch page: its concerts are a list of links, never VideoObjects (Search Console, 3 Dec 2026).
+    expect(JSON.stringify(ld)).not.toContain("VideoObject");
+    const list = ld.subjectOf as { "@type": string; itemListElement: { position: number; url: string }[] };
+    expect(list["@type"]).toBe("ItemList");
+    expect(list.itemListElement).toHaveLength(1);
+    expect(list.itemListElement[0]).toMatchObject({ position: 1, url: expect.stringContaining("/concerts/") });
+    expect(bandJsonLd({ slug: "x", name: "X" }, [])).not.toHaveProperty("subjectOf");
     expect(bandJsonLd({ slug: "x", name: "X" }, [])).not.toHaveProperty("sameAs");
   });
 
