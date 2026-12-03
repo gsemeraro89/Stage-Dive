@@ -12,8 +12,11 @@ export type FramePlacement = "hide" | "keep" | "place";
 /**
  * @param playing true while a concert is current (playing, paused or loading)
  * @param hasTarget true when the slot or the dock's video box is there to put the player over
+ * @param cued true while the concert page's own video stands ready in its slot, not started
+ *   (src/lib/player/standby.ts): shown over the slot, and simply hidden when the slot goes, since
+ *   nothing is playing
  */
-export function framePlacement(playing: boolean, hasTarget: boolean): FramePlacement {
-  if (!playing) return "hide"; // closed or nothing started: nothing to show
+export function framePlacement(playing: boolean, hasTarget: boolean, cued = false): FramePlacement {
+  if (!playing) return cued && hasTarget ? "place" : "hide"; // closed or nothing started: nothing to show
   return hasTarget ? "place" : "keep";
 }

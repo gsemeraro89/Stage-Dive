@@ -11,6 +11,7 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { fixedAnchor } from "@/lib/player/anchor";
 import { framePlacement } from "@/lib/player/placement";
+import { adoptsStandby, shouldOffer, standbyShown, type Standby } from "@/lib/player/standby";
 import { browserStore, clearResume, readResume, RESUME_SAVE_EVERY_MS, serializeResume, writeResume } from "@/lib/player/resume";
 import { DOCK_PLAYER, type RecommendedArtist, type Track } from "@/lib/player-types";
 
@@ -35,6 +36,8 @@ interface PlayerState {
   resumed: boolean;
   /** The visitor collapsed the bar into the mini-player (kept across page loads). */
   minimised: boolean;
+  /** The concert whose video stands ready (cued, not started) in its page's player area, once shown. */
+  standbyId: string | null;
 }
 
 interface PlayerActions {
@@ -50,6 +53,11 @@ interface PlayerActions {
   close: () => void;
   /** A concert page offers its player area; the player moves there if that concert is playing. */
   registerSlot: (youtubeId: string, element: HTMLElement | null) => void;
+  /**
+   * A concert page, once loaded, asks for its concert to stand ready in its player area: cued in
+   * YouTube's own player, not started, not current (src/lib/player/standby.ts).
+   */
+  offer: (track: Track) => void;
   /** The bottom bar offers the place where the docked video sits. */
   registerDock: (element: HTMLElement | null) => void;
   setMinimised: (minimised: boolean) => void;
@@ -133,6 +141,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const [dock, setDock] = useState<HTMLElement | null>(null);
   const [resumed, setResumed] = useState(false);
   const [minimised, setMinimised] = useState(false);
+  const [standby, setStandby] = useState<Standby | null>(null);
 
   const frameRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -153,9 +162,19 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const playedRef = useRef(false);
   const minimisedRef = useRef(false);
   minimisedRef.current = minimised;
+  /** The concert cued in its page's player area, not yet started (src/lib/player/standby.ts). */
+  const standbyRef = useRef<Track | null>(null);
+  const clearStandby = useCallback(() => {
+    standbyRef.current = null;
+    setStandby(null);
+  }, []);
 
-  const start = useCallback((track: Track, at = 0, options: { paused?: boolean; queue?: Track[] } = {}) => {
+  const start = useCallback((track: Track, at = 0, options: { paused?: boolean; queue?: Track[]; adopt?: boolean } = {}) => {
     const paused = Boolean(options.paused);
+    // From here on the concert is current: whatever stood ready in a page is either this one
+    // (adopted as it is, already in the player) or replaced by it.
+    standbyRef.current = null;
+    setStandby(null);
     startAtRef.current = at;
     autoplayRef.current = !paused;
     resumeAtRef.current = paused ? at : null;
@@ -188,18 +207,26 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       })
       .catch(() => {});
 
+    if (options.adopt) return; // the cued video is this one: the caller plays it where it is
     if (playerRef.current) {
       if (paused) playerRef.current.cueVideoById(track.youtubeId, at);
       else playerRef.current.loadVideoById(track.youtubeId, at);
       return;
     }
+    createPlayer(track);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- createPlayer is stable (defined below, refs only)
+  }, []);
+
+  // Creates the site's one player, once. It loads currentRef's concert when ready, or only cues the
+  // concert standing ready in a page (standbyRef) when nothing is current.
+  const createPlayer = useCallback((track: Track) => {
     if (creatingRef.current) return; // being created; it will load currentRef when ready
     creatingRef.current = true;
     loadYouTubeApi()
       .then((YT) => {
         const host = hostRef.current;
         if (!host) return;
-        const first = currentRef.current ?? track;
+        const first = currentRef.current ?? standbyRef.current ?? track;
         const player = new YT.Player(host, {
           width: "100%",
           height: "100%",
@@ -209,6 +236,14 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
           events: {
             onReady: () => {
               playerRef.current = player;
+              if (!currentRef.current) {
+                // Only standing ready in a concert page: cued, shown once ready, never started here.
+                const ready = standbyRef.current;
+                if (!ready) return;
+                if (ready.youtubeId !== first.youtubeId) player.cueVideoById(ready.youtubeId, 0);
+                setStandby({ youtubeId: ready.youtubeId, ready: true });
+                return;
+              }
               // The visitor may have picked another concert while the player was loading.
               const wanted = currentRef.current;
               if (wanted && wanted.youtubeId !== first.youtubeId) {
@@ -221,7 +256,13 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
               }
             },
             onStateChange: ({ data }) => {
-              if (!currentRef.current) return; // closed by the visitor
+              if (!currentRef.current) {
+                // The cued video of a concert page started from YouTube's own play button: from now on
+                // it is the current concert, with its bar, queue and resume, like any other.
+                const ready = standbyRef.current;
+                if (data !== YT_STATE.PLAYING || !ready) return; // closed by the visitor, or only cued
+                startRef.current(ready, 0, { adopt: true });
+              }
               if (data === YT_STATE.PLAYING) {
                 // A brought-back concert is playing again: from now on it is like any other.
                 resumeAtRef.current = null;
@@ -245,9 +286,12 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       })
       .catch(() => {
         creatingRef.current = false;
-        setStatus("error");
+        if (currentRef.current) setStatus("error");
+        else clearStandby();
       });
-  }, []);
+  }, [clearStandby]);
+  const startRef = useRef(start);
+  startRef.current = start;
 
   const remember = useCallback((track: Track) => {
     historyRef.current = [...historyRef.current.slice(-49), track];
@@ -257,6 +301,11 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const play = useCallback(
     (track: Track) => {
       const playing = currentRef.current;
+      if (adoptsStandby(playing?.youtubeId ?? null, standbyRef.current?.youtubeId ?? null, track.youtubeId, Boolean(playerRef.current))) {
+        start(track, 0, { adopt: true });
+        playerRef.current!.playVideo();
+        return;
+      }
       if (playing?.youtubeId === track.youtubeId) {
         if (playerRef.current) playerRef.current.playVideo();
         else autoplayRef.current = true; // still being created (a brought-back concert): it plays when ready
@@ -271,6 +320,12 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const playFrom = useCallback(
     (track: Track, seconds: number) => {
       const playing = currentRef.current;
+      if (adoptsStandby(playing?.youtubeId ?? null, standbyRef.current?.youtubeId ?? null, track.youtubeId, Boolean(playerRef.current))) {
+        start(track, seconds, { adopt: true });
+        playerRef.current!.seekTo(seconds, true);
+        playerRef.current!.playVideo();
+        return;
+      }
       if (playing?.youtubeId === track.youtubeId) {
         const player = playerRef.current;
         if (player) {
@@ -438,16 +493,44 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     };
   }, [start]);
 
-  const registerSlot = useCallback((youtubeId: string, element: HTMLElement | null) => {
-    setSlot((prev) => {
-      if (element) return { youtubeId, element };
-      return prev?.youtubeId === youtubeId ? null : prev;
-    });
-  }, []);
+  const registerSlot = useCallback(
+    (youtubeId: string, element: HTMLElement | null) => {
+      setSlot((prev) => {
+        if (element) return { youtubeId, element };
+        return prev?.youtubeId === youtubeId ? null : prev;
+      });
+      // Leaving the page of a concert that only stood ready: nothing plays, it simply goes.
+      if (!element && !currentRef.current && standbyRef.current?.youtubeId === youtubeId) clearStandby();
+    },
+    [clearStandby],
+  );
+
+  const offer = useCallback(
+    (track: Track) => {
+      if (!shouldOffer(currentRef.current?.youtubeId ?? null, standbyRef.current?.youtubeId ?? null, track.youtubeId)) return;
+      // A concert is being brought back after this page load (below): it takes the player, not this one.
+      if (!currentRef.current && readResume(browserStore(), Date.now())) return;
+      standbyRef.current = track;
+      // Cued only: whatever creates or reuses the player must not start it (YouTube rule 5).
+      autoplayRef.current = false;
+      startAtRef.current = 0;
+      resumeAtRef.current = null;
+      const player = playerRef.current;
+      if (player) {
+        player.cueVideoById(track.youtubeId, 0);
+        setStandby({ youtubeId: track.youtubeId, ready: true });
+        return;
+      }
+      setStandby({ youtubeId: track.youtubeId, ready: false });
+      createPlayer(track);
+    },
+    [createPlayer],
+  );
   const registerDock = useCallback((element: HTMLElement | null) => setDock(element), []);
 
-  const inPage = Boolean(current && slot && slot.youtubeId === current.youtubeId);
-  const target = inPage ? slot!.element : dock;
+  const cued = standbyShown(current?.youtubeId ?? null, standby, slot?.youtubeId ?? null);
+  const inPage = Boolean(current && slot && slot.youtubeId === current.youtubeId) || cued;
+  const target = inPage ? slot!.element : current ? dock : null;
 
   // Keep the player exactly over its target: the concert page's player area, or the bottom bar.
   // The iframe itself is never moved in the page (that would restart the video), and it is never
@@ -457,7 +540,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => {
     const frame = frameRef.current;
     if (!frame) return;
-    const action = framePlacement(Boolean(current), Boolean(target));
+    const action = framePlacement(Boolean(current), Boolean(target), cued);
     if (action === "hide") {
       frame.style.display = "none";
       return;
@@ -509,7 +592,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       window.removeEventListener("resize", schedule);
     };
     // queue and status are listed because the bar's text changes with them.
-  }, [current, target, inPage, queue, status]);
+  }, [current, target, inPage, cued, queue, status]);
 
   const value = useMemo(
     () => ({
@@ -523,6 +606,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       inPage,
       resumed,
       minimised,
+      standbyId: cued ? standby!.youtubeId : null,
       setMinimised,
       play,
       playFrom,
@@ -532,9 +616,10 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       previous,
       close,
       registerSlot,
+      offer,
       registerDock,
     }),
-    [current, queue, suggestions, history.length, status, time, duration, inPage, resumed, minimised, play, playFrom, playNext, toggle, next, previous, close, registerSlot, registerDock],
+    [current, queue, suggestions, history.length, status, time, duration, inPage, resumed, minimised, cued, standby, play, playFrom, playNext, toggle, next, previous, close, registerSlot, offer, registerDock],
   );
 
   return (
