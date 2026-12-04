@@ -1,12 +1,12 @@
 // The list of pages search engines should index. sitemapEntries is the full list, used by IndexNow
-// (scripts/indexnow.ts: Bing crawls much more); googleSitemapEntries is the shorter list in sitemap.xml
+// (scripts/indexnow.ts: Bing crawls much more); the shorter Google list (sitemap.xml and the files of src/lib/sitemap-files.ts) is selectForGoogle's
 // (owner, 4 Dec 2026), see SITEMAP_STAGES below. Only pages worth indexing are listed, by the same rules as the pages' own
 // robots tags (src/lib/seo.ts), so Google is never sent to a page that then says "noindex".
 // Everything comes from the database: a new concert, a new setlist or a new bio puts its page (and
 // the band, venue, venue-year, genre, decade, tour, song and "best of" pages it strengthens) in the
 // sitemap by itself.
 // buildSitemap and buildGoogleSitemap are pure (tests/sitemap.test.ts); sitemapEntries and
-// googleSitemapEntries read the database.
+// src/lib/sitemap-files.ts read the database.
 import { decadeOf, parseDecade } from "./catalogue";
 import { getDb } from "./db";
 import { VISIBLE } from "./filters";
@@ -179,7 +179,7 @@ export function buildSitemap(concerts: SitemapConcert[], bands: SitemapBand[], s
 export const WRITE_UP_DECIDES = { setlistSource: null, curated: false } as const;
 
 /** The database rows both lists are built from. writeUpSlugs: whose write-up to read (all by default). */
-async function readSitemapData(writeUpSlugs?: string[]) {
+export async function readSitemapData(writeUpSlugs?: string[]) {
   const db = getDb();
   const [concerts, writeUps, bands, songBands, news] = await Promise.all([
     db.concert.findMany({
@@ -405,14 +405,3 @@ export const googleWriteUpSlugs = (demand: Readonly<Record<string, number>>) =>
   Object.entries(demand)
     .filter(([p, n]) => n >= ALWAYS_FROM_IMPRESSIONS && sitemapKind(p) === "concerts")
     .map(([p]) => p.slice("/concerts/".length));
-
-/**
- * The pages of sitemap.xml (Google). Lighter than the full list: while concerts need a setlist, those
- * without one are listed only when much searched, so only their write-ups are read (3 Dec 2026: sitemap
- * rebuilds gave 502s).
- */
-export async function googleSitemapEntries(): Promise<SitemapEntry[]> {
-  const writeUps = SITEMAP_LIMITS.preferredOnly.includes("concerts") ? googleWriteUpSlugs(SITEMAP_DEMAND) : undefined;
-  const { concerts, bands, songBands, news } = await readSitemapData(writeUps);
-  return buildGoogleSitemap(concerts, bands, songBands, news);
-}
