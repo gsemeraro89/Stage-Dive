@@ -66,7 +66,9 @@ export interface NewsForJsonLd {
 
 /**
  * schema.org NewsArticle: written and published by STAGEDIVE, based on the press item it links to,
- * about our bands (MusicGroup) and festival (Festival) with their pages. Only facts on the page.
+ * about our bands (MusicGroup) and festival with their pages. Only facts on the page. The festival is a
+ * Place (its grounds, our venue page), never an Event type: Google reads any Event as an event listing and
+ * flagged "Missing field startDate / location" as errors on news pages (Search Console, 4 Dec 2026).
  */
 export function newsArticleJsonLd(
   a: NewsForJsonLd,
@@ -76,7 +78,7 @@ export function newsArticleJsonLd(
   const org = { "@type": "Organization", "@id": `${abs("/")}#organization`, name: SITE_NAME, url: abs("/"), logo: { "@type": "ImageObject", url: abs(SHARE_FALLBACK_IMAGE) } };
   const about = [
     ...(opts.bands ?? []).map((b) => ({ "@type": "MusicGroup", name: b.name, url: abs(`/artists/${b.slug}`) })),
-    ...(opts.festival ? [{ "@type": "Festival", name: opts.festival.name, url: abs(`/venues/${opts.festival.slug}`) }] : []),
+    ...(opts.festival ? [{ "@type": "Place", name: opts.festival.name, url: abs(`/venues/${opts.festival.slug}`) }] : []),
   ];
   return {
     "@context": "https://schema.org",

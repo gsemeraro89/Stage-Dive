@@ -443,10 +443,12 @@ describe("news SEO", () => {
       isBasedOn: { url: "https://press.example/muse-tour" },
       about: [
         { "@type": "MusicGroup", url: "https://stagedive.example/artists/muse" },
-        { "@type": "Festival", url: "https://stagedive.example/venues/hellfest" },
+        { "@type": "Place", url: "https://stagedive.example/venues/hellfest" },
       ],
     });
     expect(newsArticleJsonLd(article).image).toEqual(["https://stagedive.example/share-card.png"]);
+    // No Event type inside a news article: Google would read it as an event listing without a date or place.
+    expect(JSON.stringify(j)).not.toMatch(/"@type":"(Festival|Event|MusicEvent|EventSeries)"/);
   });
 
   it("the Markdown copy carries the text, the source and the links, within the copy rules", () => {
