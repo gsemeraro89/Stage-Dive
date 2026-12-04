@@ -7,6 +7,7 @@ import { ConsentBanner, CookieSettingsButton } from "@/components/ui/ConsentBann
 import { MiniRoom } from "@/components/ui/MiniRoom";
 import { PlayerDock } from "@/components/player/PlayerDock";
 import { PlayerProvider } from "@/components/player/PlayerProvider";
+import { SisterSites } from "@/components/zine/SisterSites";
 import { SiteHeader } from "@/components/zine/SiteHeader";
 import { Wordmark } from "@/components/zine/Wordmark";
 import { issueLabel } from "@/lib/home";
@@ -90,6 +91,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </Link>
             {/* Brings the cookie bar back. */}
             <CookieSettingsButton />
+            <SisterSites />
           </footer>
           <PlayerDock />
           <MiniRoom />

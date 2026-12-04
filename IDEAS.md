@@ -393,3 +393,28 @@ Nothing here is built. Owner approval first.
 **Why it fits.** One live pink thing per view, always in the same place. To be weighed against crops: a middle square covers hands more often than a corner one.
 
 **Effort.** Medium. A pass over cards, rows and the cover, with a look at every crop.
+
+---
+
+## 2026-12-04 · after the sister sites line
+
+### 1. "Other zines from the same copier"
+**Idea.** A short About page (there is none yet): who glues this together, where the gigs come from, how to report a wrong setlist, and the two sister sites as two flyers taped side by side, each with one typed line.
+
+**Why it fits.** A zine has a page with the makers' names and their friends' zines on it. It also gives the sister links a proper home with real text around them, which is worth more to search engines than a footer line.
+
+**Effort.** Small. One page from existing pieces (strips, sheet, tape). The words need the owner's eye.
+
+### 2. The "also tonight" sticker
+**Idea.** On genre pages where the music overlaps (electronic rock, industrial, big beat), one small typed line under the list: "more of this, with decks: FullDJSet". Only there, never on concert pages.
+
+**Why it fits.** A fan who came for The Prodigy may want a DJ set next; pointing them there is on the fan's side. One line, no pink, no picture.
+
+**Effort.** Small. A list of genres that qualify, chosen by the owner.
+
+### 3. One shared flyer for the three sites
+**Idea.** A single cut-and-paste flyer (board 04 templates) for Instagram: three torn strips, "gigs / decks / films", one per site, each in its own site's hand.
+
+**Why it fits.** Flyers are how zines found readers. It shows the family without changing any page.
+
+**Effort.** Small. A static image from the social templates; no site work.
