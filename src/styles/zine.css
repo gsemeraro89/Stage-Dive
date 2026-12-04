@@ -1589,6 +1589,29 @@ button.zn-cutout {
   color: var(--paper);
 }
 
+/* The sister sites: the last typed line of the footer, under a "cut here" line. Full width, so the
+   links above keep their row. Each site and its few words stay together when the line wraps. */
+.zn-foot p.zn-foot-sisters {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 22px;
+  max-width: none;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: var(--cut);
+}
+
+.zn-foot-sisters-label {
+  letter-spacing: var(--track-data);
+  text-transform: uppercase;
+}
+
+.zn-foot-sister a {
+  min-width: var(--touch);
+}
+
 /* 404: "Page torn out." */
 .zn-404 {
   display: flex;
