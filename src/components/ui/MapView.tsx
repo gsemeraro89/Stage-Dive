@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { ArtistLine, type ArtistLineData } from "./ArtistLine";
 
 export type MapArtistLine = ArtistLineData & { x: number; y: number };

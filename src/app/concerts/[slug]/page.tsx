@@ -3,7 +3,7 @@
 // what to play next. Styles: src/styles/pages.css (cp-). Data: getConcertPage.
 import type { Metadata } from "next";
 import { cache } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { notFound, redirect } from "next/navigation";
 import { GigCard } from "@/components/gig/GigCard";
 import { GigRows } from "@/components/gig/GigRows";

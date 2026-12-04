@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import type { Track } from "@/lib/player-types";
 import { usePlayer } from "./PlayerProvider";
 

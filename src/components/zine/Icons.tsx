@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import type { MouseEventHandler, ReactNode } from "react";
 import { cx, tiltStyle, type Tilt } from "./tilt";
 

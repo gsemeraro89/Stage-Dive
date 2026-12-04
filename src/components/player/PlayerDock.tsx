@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { usePathname } from "next/navigation";
 import { ArtistLine, lineFromSuggestion } from "@/components/ui/ArtistLine";
 import { CloseIcon, ExpandIcon, GripIcon, MinimiseIcon, NextIcon, PauseIcon, PlayIcon, PreviousIcon } from "@/components/ui/Icons";

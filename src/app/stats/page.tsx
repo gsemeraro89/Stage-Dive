@@ -5,7 +5,7 @@
 // Look (design/DESIGN.md section 14, "In numbers"): class names pg-stats-*, styles at the end of pages.css.
 import type { Metadata } from "next";
 import { cache, type CSSProperties, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { YouTubePicture } from "@/components/gig/GigPicture";
 import { EmptyNote, PageHead, SectionTitle } from "@/components/gig/PageHead";
 import { PaperStrip } from "@/components/zine";

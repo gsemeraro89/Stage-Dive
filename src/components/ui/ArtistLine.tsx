@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { PlayButton } from "@/components/player/PlayButton";
 import { PlayLink } from "@/components/player/PlayLink";
 import { formatDuration } from "@/lib/format";

@@ -9,7 +9,7 @@
 // - with the mini-player up, or on a concert page where the video could ever scroll under it,
 //   it leaves the screen edge and lies in the page instead (`data-place="flow"`), above the top strip.
 "use client";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, type RefObject } from "react";
 import { GA_ID } from "@/lib/analytics";

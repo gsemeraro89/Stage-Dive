@@ -25,6 +25,7 @@ export const CRAWLERS: [string, RegExp][] = [
   ["CCBot", /CCBot/i],
   ["cohere-ai", /cohere-ai|cohere-training/i],
   ["YouBot", /YouBot/i],
+  ["ExaBot", /ExaBot/i],
   ["Googlebot", /Googlebot/i],
   ["Bingbot", /bingbot/i],
   ["DuckDuckBot", /DuckDuckBot/i],
@@ -77,8 +78,13 @@ export type PendingHit = {
   lastAt: Date;
 };
 
+/** One row of crawler_hits_15m waiting to be written: a bot's hits in one 15-minute slot. */
+export type PendingBucket = { bucket: string; bot: string; hits: number };
+
 export type HitCounter = {
   pending: Map<string, PendingHit>;
+  /** Hits per 15-minute slot and bot (owner's audit, 4 Dec 2026), written with the daily rows. */
+  buckets: Map<string, PendingBucket>;
   /** When the counts were last taken for writing (ms since epoch). */
   lastFlushAt: number;
   /** Hits not counted because the map was full (should stay 0: there are ~25 bots). */
@@ -89,11 +95,20 @@ export type HitCounter = {
 export const FLUSH_INTERVAL_MS = 5 * 60 * 1000;
 /** Cap on (day, bot) rows held in memory between writes. */
 export const MAX_PENDING = 200;
+/** Cap on (slot, bot) rows held in memory between writes (~2 slots x ~25 bots in 5 minutes). */
+export const MAX_BUCKETS = 400;
+/** Length of a slot in crawler_hits_15m. */
+export const BUCKET_MS = 15 * 60 * 1000;
 /** Paths are cut to this length. */
 const MAX_PATH = 300;
 
 export function newHitCounter(now = Date.now()): HitCounter {
-  return { pending: new Map(), lastFlushAt: now, dropped: 0 };
+  return { pending: new Map(), buckets: new Map(), lastFlushAt: now, dropped: 0 };
+}
+
+/** Start of the 15-minute slot (UTC, ISO) a moment falls in. */
+export function bucketOf(now: Date): string {
+  return new Date(Math.floor(now.getTime() / BUCKET_MS) * BUCKET_MS).toISOString();
 }
 
 /** Counts one hit in memory. Returns false when it was dropped because the map is full. */
@@ -109,6 +124,11 @@ export function addHit(counter: HitCounter, bot: string, pathname: string, now: 
     row = { day, bot, hits: 0, kinds: {}, lastPath: "", lastAt: now };
     counter.pending.set(key, row);
   }
+  const bucket = bucketOf(now);
+  const bkey = `${bucket}|${bot}`;
+  const b = counter.buckets.get(bkey);
+  if (b) b.hits++;
+  else if (counter.buckets.size < MAX_BUCKETS) counter.buckets.set(bkey, { bucket, bot, hits: 1 });
   const kind = pageKindOf(pathname);
   row.hits++;
   row.kinds[kind] = (row.kinds[kind] ?? 0) + 1;
@@ -127,6 +147,13 @@ export function flushDue(counter: HitCounter, now: number, interval = FLUSH_INTE
 /** Milliseconds until the next write may happen. */
 export function msUntilFlush(counter: HitCounter, now: number, interval = FLUSH_INTERVAL_MS): number {
   return Math.max(0, counter.lastFlushAt + interval - now);
+}
+
+/** Takes the 15-minute rows waiting to be written (call with takeBatch). */
+export function takeBuckets(counter: HitCounter): PendingBucket[] {
+  const rows = [...counter.buckets.values()];
+  counter.buckets.clear();
+  return rows;
 }
 
 /** Takes everything waiting to be written and empties the counter. */

@@ -5,7 +5,7 @@
 // play control on it. A band or festival photo (licensed, already photocopied) may be cropped and always
 // carries its credit, linked to the original. A bootleg always says "Bootleg" and "From <channel>".
 import Form from "next/form";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import type { CSSProperties, ReactNode } from "react";
 import { PlayOnPicture } from "@/components/gig/GigPicture";
 import { placeYear } from "@/components/gig/words";

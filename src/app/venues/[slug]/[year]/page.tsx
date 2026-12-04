@@ -3,7 +3,7 @@
 // noindex,follow, like every thin hub.
 import type { Metadata } from "next";
 import { cache } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Collection, pileData } from "@/components/gig/Collection";
 import { Faq } from "@/components/gig/Faq";

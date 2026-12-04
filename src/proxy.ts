@@ -5,10 +5,17 @@
 //   Without ADMIN_PASSWORD set, the admin pages do not exist (404).
 // - Versioned band and festival photos (/photos/bands/<slug>?v=...) are sent with a one-year immutable cache.
 // - AI and search crawlers are counted (src/lib/crawler-hits.ts): in memory, written at most every 5 minutes.
+// - Too many requests from one address (or from Meta's crawler as a whole) get 429 + Retry-After
+//   (src/lib/rate-limit.ts, limits in RATE_LIMITS).
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { countCrawlerHit } from "@/lib/crawler-hits";
 import { crawlerOf } from "@/lib/crawlers";
 import { photoCacheControl } from "@/lib/photos/cache";
+import { clientIp, exempt, hit, newRateLimiter, type RateLimiter } from "@/lib/rate-limit";
+
+// One limiter per server process (kept on globalThis so dev reloads do not reset it).
+const g = globalThis as unknown as { sdRateLimiter?: RateLimiter };
+const limiter = (g.sdRateLimiter ??= newRateLimiter());
 
 function safeEqual(a: string, b: string): boolean {
   // Compare in constant time so the password cannot be guessed from response times.
@@ -26,9 +33,21 @@ const BAND_SORTS = ["length", "watched"];
 
 export function proxy(request: NextRequest, event?: NextFetchEvent) {
   const url = request.nextUrl;
+  const userAgent = request.headers.get("user-agent");
+  // Rate limit first: a request over the limit costs the server nothing more.
+  const ip = clientIp(request.headers);
+  if (ip && !exempt(url.pathname, userAgent)) {
+    const wait = hit(limiter, ip, userAgent, Date.now());
+    if (wait !== null) {
+      return new NextResponse("Too many requests. Please slow down.", {
+        status: 429,
+        headers: { "Retry-After": String(wait), "Cache-Control": "no-store" },
+      });
+    }
+  }
   // Which pages AI and search crawlers read (owner, 24 Nov 2026). Counted in memory; a due write runs
   // after the response (waitUntil), never delaying it.
-  const bot = crawlerOf(request.headers.get("user-agent"));
+  const bot = crawlerOf(userAgent);
   if (bot) {
     const write = countCrawlerHit(bot, url.pathname);
     if (write) event?.waitUntil(write);

@@ -1,7 +1,7 @@
 // "Searched this week": plain links to the pages climbing in search (src/lib/rising.ts), rendered on the
 // server so crawlers read them. Look: a typed slip between two cut lines (.zn-rising, src/styles/zine.css).
 // data-od="rising-links". Nothing when empty.
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { risingLinks } from "@/lib/rising";
 
 export async function RisingLinks() {

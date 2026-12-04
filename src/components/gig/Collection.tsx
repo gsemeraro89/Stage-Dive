@@ -1,6 +1,6 @@
 // The body shared by every "pile of gigs" page (a field or room, a decade, a genre, a tour): the gigs
 // as rows, and a clean sheet with who is in the pile. Styles: src/styles/pages.css.
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import type { ReactNode } from "react";
 import { Sheet } from "@/components/zine";
 import type { ConcertView } from "@/lib/queries";

@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { cache } from "react";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { Collection, pileData } from "@/components/gig/Collection";
 import { EmptyNote, PageHead, TagLinks } from "@/components/gig/PageHead";
 import { cutName } from "@/components/gig/words";

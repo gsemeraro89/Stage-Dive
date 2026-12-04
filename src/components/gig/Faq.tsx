@@ -1,7 +1,7 @@
 // The questions at the bottom of a venue or band-like page (src/lib/answers.ts): closed by default
 // (owner choice), a native <details>, readable without JavaScript. Only these visible questions become
 // FAQPage structured data. An answer from a news article links to it (data-od="faq-news-link").
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 
 export function Faq({ title, questions }: { title: string; questions: { question: string; answer: string; link?: { href: string; text: string } }[] }) {
   if (!questions.length) return null;

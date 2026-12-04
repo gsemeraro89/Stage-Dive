@@ -3,7 +3,7 @@
 // collector run (new concerts). Indexed from ten concerts.
 import type { Metadata } from "next";
 import { cache } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { notFound } from "next/navigation";
 import { Collection, pileData } from "@/components/gig/Collection";
 import { PageHead, TagLinks } from "@/components/gig/PageHead";

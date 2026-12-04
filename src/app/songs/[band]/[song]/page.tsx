@@ -5,7 +5,7 @@
 // Built on its first visit, then served ready-made and rebuilt at most every 10 minutes.
 import type { Metadata } from "next";
 import { cache, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { BOOTLEG_LABEL } from "@/lib/bootlegs";
 import { notFound, permanentRedirect } from "next/navigation";
 import { PageHead, SectionTitle } from "@/components/gig/PageHead";

@@ -23,6 +23,9 @@ export const AI_CRAWLERS = [
   "MistralAI-User", "cohere-ai", "cohere-training-data-crawler", "Bytespider", "YouBot",
   // Common Crawl: the open archive most models are trained on
   "CCBot",
+  // Exa (the search engine behind several AI tools), and the main search engines by name (owner's
+  // audit, 4 Dec 2026: they were only covered by the general rule)
+  "ExaBot", "Googlebot", "DuckDuckBot",
 ];
 
 /**

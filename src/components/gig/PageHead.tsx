@@ -1,6 +1,6 @@
 // The top of every page that is not the homepage (boards 05 and 06): the typed trail back up
 // ("BANDS / N / NIRVANA"), the name on cut strips, and one typed line of data.
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import type { ReactNode } from "react";
 import { CutOut, PaperStrip, StripHeading } from "@/components/zine";
 

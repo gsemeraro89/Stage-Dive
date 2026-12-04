@@ -1,7 +1,7 @@
 // Map page (phase 4, step 2): type an artist, similar artists placed around it, closer = more alike.
 // /map?artist=<slug> or /map?q=<text>; without either it starts from today's featured artist.
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { EmptyNote } from "@/components/gig/PageHead";
 import { lineFromCard } from "@/components/ui/ArtistLine";
 import { MapGenres } from "@/components/ui/MapGenres";

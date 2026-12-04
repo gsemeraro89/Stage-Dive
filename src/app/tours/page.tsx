@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs, itemList } from "@/lib/structured-data";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { PageHead, TagLinks } from "@/components/gig/PageHead";
 import { gigs } from "@/components/gig/words";
 import { Sheet } from "@/components/zine";

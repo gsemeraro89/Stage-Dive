@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 
 /**
  * The genre switches of the map ("Only Techno, House…"). On a desktop they are one open row.

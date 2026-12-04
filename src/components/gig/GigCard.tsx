@@ -1,6 +1,6 @@
 // One gig as a small paste-up: picture, name strip biting into it, typed data (boards 04 and 05).
 // Put the cards in <ul className="hm-cards">. Styles: src/styles/home.css (.hm-card).
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import type { CSSProperties } from "react";
 import { PaperStrip, PhotoFrame } from "@/components/zine";
 import { BOOTLEG_LABEL } from "@/lib/bootlegs";

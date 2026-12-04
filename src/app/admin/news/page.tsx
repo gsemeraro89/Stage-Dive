@@ -2,7 +2,7 @@
 // check was unsure about (or on a sensitive subject, or with a banned word) wait here for the owner.
 // Published articles can be taken off the site from here too. Plain admin page, like /admin.
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { getDb } from "@/lib/db";
 import { newsBudgetFromEnv } from "@/lib/news/job";
 import { hideNews, publishNews, rejectNews } from "./actions";

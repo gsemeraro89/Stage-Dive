@@ -2,7 +2,7 @@
 // watched first. Grows and re-ranks by itself after every collector and refresh run. Indexed from ten.
 import type { Metadata } from "next";
 import { cache } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { Collection, pileData } from "@/components/gig/Collection";
 import { EmptyNote, PageHead } from "@/components/gig/PageHead";
 import { JsonLd } from "@/components/seo/JsonLd";

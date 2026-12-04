@@ -6,7 +6,7 @@
 // story with a picture carries data-lead="true" (its picture loads first); each item has "news-item-picture",
 // "news-topic" and, for a Commons photo, "news-item-credit" (src/components/news/NewsList.tsx).
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { PageHead } from "@/components/gig/PageHead";
 import { NewsList } from "@/components/news/NewsList";
 import { JsonLd } from "@/components/seo/JsonLd";

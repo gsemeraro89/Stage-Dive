@@ -1,6 +1,6 @@
 // Every gig: the full list, with search, filters and sorting. The header's "find a gig:" lands here.
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { GigFilters } from "@/components/gig/GigFilters";
 import { GigRows } from "@/components/gig/GigRows";
 import { EmptyNote, PageHead } from "@/components/gig/PageHead";

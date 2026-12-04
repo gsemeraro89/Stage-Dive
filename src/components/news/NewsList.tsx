@@ -5,7 +5,7 @@
 // data-topic = tour | festival | live-release | ...), a Commons photo its credit (data-od="news-item-credit"), and the
 // list's lead story carries data-lead="true".
 // Used on /news, at the foot of an article ("More news") and on band and festival pages ("Latest news").
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import type { NewsListItem } from "@/lib/news/queries";
 
 export function newsDate(d: Date): string {

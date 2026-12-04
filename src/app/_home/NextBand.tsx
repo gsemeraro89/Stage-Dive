@@ -5,7 +5,7 @@
 // louder/softer comes from our own genre order, older/newer from the year of each band's most
 // watched gig. Names and genres only: no picture is used, so none can be altered.
 // Styles: src/styles/home.css (hm-next, hm-cross, hm-sign).
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import type { CSSProperties } from "react";
 import { PaperStrip } from "@/components/zine";
 import type { ArtistCard, MapArtist } from "@/lib/queries";

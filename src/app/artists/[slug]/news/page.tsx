@@ -6,7 +6,7 @@
 // Look: src/styles/pages.css "News by topic and by band". Hooks: data-od="band-news", "page-lead", "band-news-touring", "news-list",
 // "news-item", "band-news-watch".
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/gig/PageHead";

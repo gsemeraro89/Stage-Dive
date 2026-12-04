@@ -7,7 +7,7 @@
 // "news-figure" (data-kind = band-photo | festival-photo | band-concert | festival-concert) and
 // "news-picture-credit" (a Commons photo's author, licence and link, required next to the photo).
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { Crumbs } from "@/components/gig/PageHead";

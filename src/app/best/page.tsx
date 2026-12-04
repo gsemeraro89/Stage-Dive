@@ -1,7 +1,7 @@
 // "Most watched": every "best of" ranking with ten concerts or more (src/lib/best.ts), overall, by
 // decade, by genre and by kind of place. Grows by itself as the catalogue grows.
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { EmptyNote, PageHead } from "@/components/gig/PageHead";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { bestHeading, bestIsStrong, bestPath, shownIn, type BestKind } from "@/lib/best";

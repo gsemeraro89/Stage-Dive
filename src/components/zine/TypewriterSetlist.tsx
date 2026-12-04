@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { useState } from "react";
 import { cx } from "./tilt";
 

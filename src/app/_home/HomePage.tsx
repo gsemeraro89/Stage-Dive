@@ -3,7 +3,7 @@
 // Order: cover (gig of the week, setlist, find a gig, the figures) · the legends · the charts ·
 // fresh off the copier · rock news · where it happened · the shelves · the back pages · next band.
 // Data: homepageData(). Styles: src/styles/home.css (hm-, hx-, ha-). An empty section is left out.
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { YouTubePicture } from "@/components/gig/GigPicture";
 import { bandName, cutName, placeYear, playedOn } from "@/components/gig/words";
 import { NewsList } from "@/components/news/NewsList";

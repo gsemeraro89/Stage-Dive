@@ -28,7 +28,7 @@ describe("robots.txt", () => {
     expect(r.sitemap).toEqual(["https://stagedive.example/sitemap.xml", "https://stagedive.example/news-sitemap.xml"]);
   });
   it("names the main assistants' crawlers", () => {
-    for (const bot of ["GPTBot", "OAI-SearchBot", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot", "bingbot"]) {
+    for (const bot of ["GPTBot", "OAI-SearchBot", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot", "bingbot", "ExaBot", "Googlebot", "DuckDuckBot"]) {
       expect(AI_CRAWLERS).toContain(bot);
     }
   });

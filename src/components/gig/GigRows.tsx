@@ -1,6 +1,6 @@
 // A list of gigs as rows (board 06, "4 full gigs"): the YouTube picture (whole, a play button), a big
 // year or rank, the name, typed data, and the length on a play label. Styles: src/styles/pages.css.
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { PlayButton } from "@/components/player/PlayButton";
 import { PlayLink } from "@/components/player/PlayLink";
 import { PlayGlyph } from "@/components/zine";

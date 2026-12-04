@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo_Black, Permanent_Marker, Special_Elite } from "next/font/google";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { Analytics } from "@/components/analytics/Analytics";
 import { GoogleTag } from "@/components/analytics/GoogleTag";
 import { ConsentBanner, CookieSettingsButton } from "@/components/ui/ConsentBanner";

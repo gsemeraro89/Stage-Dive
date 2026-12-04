@@ -5,11 +5,28 @@
 // a response; database errors are swallowed (the counts of that batch are lost, nothing else).
 // Counts not yet written are lost when the server restarts (at most 5 minutes' worth).
 import { Prisma } from "../generated/prisma/client";
-import { addHit, flushDue, msUntilFlush, newHitCounter, takeBatch, type HitCounter, type PendingHit } from "./crawlers";
+import { addHit, flushDue, msUntilFlush, newHitCounter, takeBatch, takeBuckets, type HitCounter, type PendingBucket, type PendingHit } from "./crawlers";
 
 // One counter per server process (kept on globalThis so dev reloads do not reset it).
-const g = globalThis as unknown as { sdCrawlerHits?: { counter: HitCounter; timer: ReturnType<typeof setTimeout> | null; writing: boolean } };
+const g = globalThis as unknown as {
+  sdCrawlerHits?: { counter: HitCounter; timer: ReturnType<typeof setTimeout> | null; writing: boolean; prunedAt?: number };
+};
 const state = (g.sdCrawlerHits ??= { counter: newHitCounter(), timer: null, writing: false });
+// A counter kept from before the 15-minute slots existed (dev reload) gets its map.
+state.counter.buckets ??= new Map();
+
+/** 15-minute rows are kept this long (owner's audit, 4 Dec 2026: read by the daily review). */
+export const BUCKET_KEEP_DAYS = 30;
+/** Old 15-minute rows are deleted at most this often. */
+const PRUNE_EVERY_MS = 6 * 60 * 60 * 1000;
+
+/** One statement for the 15-minute rows: adds the hits. */
+export function bucketSql(rows: PendingBucket[]): Prisma.Sql {
+  const values = rows.map((r) => Prisma.sql`(${r.bucket}::timestamp, ${r.bot}, ${r.hits})`);
+  return Prisma.sql`
+    INSERT INTO crawler_hits_15m (bucket, bot, hits) VALUES ${Prisma.join(values)}
+    ON CONFLICT (bucket, bot) DO UPDATE SET hits = crawler_hits_15m.hits + EXCLUDED.hits`;
+}
 
 /** One statement for the whole batch: adds the hits, adds the page-type counts key by key, keeps the newest path. */
 export function upsertSql(rows: PendingHit[]): Prisma.Sql {
@@ -43,12 +60,19 @@ export async function flushCrawlerHits(now = Date.now()): Promise<void> {
     clearTimeout(state.timer);
     state.timer = null;
   }
+  const buckets = takeBuckets(state.counter);
   const rows = takeBatch(state.counter, now);
   state.writing = true;
   try {
     // Loaded only when there is something to write, so the proxy stays light.
     const { getDb } = await import("./db");
-    await getDb().$executeRaw(upsertSql(rows));
+    const db = getDb();
+    await db.$executeRaw(upsertSql(rows));
+    if (buckets.length) await db.$executeRaw(bucketSql(buckets));
+    if (now - (state.prunedAt ?? 0) >= PRUNE_EVERY_MS) {
+      state.prunedAt = now;
+      await db.$executeRaw`DELETE FROM crawler_hits_15m WHERE bucket < now() - make_interval(days => ${BUCKET_KEEP_DAYS})`;
+    }
   } catch (error) {
     console.warn(`crawler_hits: ${rows.length} rows not written:`, error instanceof Error ? error.message : error);
   } finally {

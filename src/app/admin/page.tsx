@@ -1,7 +1,7 @@
 // Admin: what the collector did, videos it was unsure about, and recently added concerts.
 // Optional for the owner: nothing waits here for approval to keep the site running.
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { getDb } from "@/lib/db";
 import { formatDate, formatDuration } from "@/lib/format";
 import { compactNumber } from "@/lib/site";

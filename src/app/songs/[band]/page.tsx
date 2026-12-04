@@ -4,7 +4,7 @@
 // rebuilt at most every 10 minutes.
 import type { Metadata } from "next";
 import { cache } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/gig/PageHead";
 import { cutName } from "@/components/gig/words";

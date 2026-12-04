@@ -1,5 +1,5 @@
 import Form from "next/form";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { SOURCE_FILTER_LABELS, SOURCE_FILTERS } from "@/lib/bootlegs";
 import { SORT_LABELS, SORTS, type ConcertFilters } from "@/lib/filters";
 

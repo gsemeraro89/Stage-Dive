@@ -698,3 +698,16 @@ model CrawlerHit {
   @@id([day, bot])
   @@map("crawler_hits")
 }
+
+/// Crawler visits per 15-minute slot and bot (owner's audit, 4 Dec 2026): shows bursts the daily rows
+/// hide. Written with crawler_hits (src/lib/crawler-hits.ts); rows older than 30 days are deleted.
+model CrawlerHit15m {
+  /// Start of the slot, UTC.
+  bucket DateTime
+  bot    String
+  hits   Int      @default(0)
+
+  @@id([bucket, bot])
+  @@index([bucket])
+  @@map("crawler_hits_15m")
+}

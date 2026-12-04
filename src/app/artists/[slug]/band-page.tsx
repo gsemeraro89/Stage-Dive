@@ -5,7 +5,7 @@
 // rewritten by src/proxy.ts to ./sorted/[sort], which are noindex and canonical to the main page).
 import type { Metadata } from "next";
 import { cache } from "react";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { YouTubePicture } from "@/components/gig/GigPicture";

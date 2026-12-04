@@ -138,3 +138,38 @@ describe("counting in memory, written in batches", () => {
     expect(c.pending.get("2026-11-24|GPTBot")!.lastPath.length).toBe(300);
   });
 });
+
+describe("15-minute slots (crawler_hits_15m)", () => {
+  it("counts hits per slot and bot, and takes them once", async () => {
+    const { addHit, bucketOf, newHitCounter, takeBuckets } = await import("../src/lib/crawlers");
+    const c = newHitCounter(0);
+    addHit(c, "GPTBot", "/concerts/a", new Date("2026-12-04T10:01:00Z"));
+    addHit(c, "GPTBot", "/concerts/b", new Date("2026-12-04T10:14:59Z"));
+    addHit(c, "GPTBot", "/concerts/c", new Date("2026-12-04T10:15:00Z"));
+    addHit(c, "ClaudeBot", "/llms.txt", new Date("2026-12-04T10:02:00Z"));
+    expect(bucketOf(new Date("2026-12-04T10:29:59Z"))).toBe("2026-12-04T10:15:00.000Z");
+    const rows = takeBuckets(c).sort((a, b) => (a.bucket + a.bot).localeCompare(b.bucket + b.bot));
+    expect(rows).toEqual([
+      { bucket: "2026-12-04T10:00:00.000Z", bot: "ClaudeBot", hits: 1 },
+      { bucket: "2026-12-04T10:00:00.000Z", bot: "GPTBot", hits: 2 },
+      { bucket: "2026-12-04T10:15:00.000Z", bot: "GPTBot", hits: 1 },
+    ]);
+    expect(takeBuckets(c)).toEqual([]);
+  });
+  it("never holds more than MAX_BUCKETS slot rows", async () => {
+    const { addHit, newHitCounter, MAX_BUCKETS } = await import("../src/lib/crawlers");
+    const c = newHitCounter(0);
+    for (let i = 0; i < MAX_BUCKETS + 50; i++) addHit(c, "GPTBot", "/", new Date(i * 15 * 60 * 1000), 10_000);
+    expect(c.buckets.size).toBe(MAX_BUCKETS);
+  });
+});
+
+describe("bucketSql", () => {
+  it("adds hits on conflict", async () => {
+    const { bucketSql } = await import("../src/lib/crawler-hits");
+    const sql = bucketSql([{ bucket: "2026-12-04T10:00:00.000Z", bot: "GPTBot", hits: 2 }]);
+    expect(sql.sql).toContain("INSERT INTO crawler_hits_15m");
+    expect(sql.sql).toContain("crawler_hits_15m.hits + EXCLUDED.hits");
+    expect(sql.values).toEqual(["2026-12-04T10:00:00.000Z", "GPTBot", 2]);
+  });
+});

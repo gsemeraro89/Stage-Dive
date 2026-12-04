@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RisingLinks } from "@/components/seo/RisingLinks";
 import { breadcrumbs, itemList } from "@/lib/structured-data";
-import Link from "next/link";
+import Link from "@/components/nav/IntentLink";
 import { EmptyNote, PageHead } from "@/components/gig/PageHead";
 import { gigs } from "@/components/gig/words";
 import { listPlaces } from "@/lib/home";
