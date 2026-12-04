@@ -32,7 +32,8 @@
     "indexnow": "tsx scripts/indexnow.ts",
     "keywords": "tsx scripts/keywords.ts",
     "news": "tsx scripts/news.ts",
-    "db-usage": "tsx scripts/db-usage.ts"
+    "db-usage": "tsx scripts/db-usage.ts",
+    "sitemap-demand": "tsx scripts/sitemap-demand.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
