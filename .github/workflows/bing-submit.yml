@@ -1,0 +1,38 @@
+# Submit to Bing, each day, the strongest pages it has not been sent yet (owner, 4 Dec 2026), up to the
+# day's quota (100). IndexNow (indexnow.yml and the collector) keeps announcing changed pages as before.
+# Needs the repository secret BING_WEBMASTER_API_KEY (Bing Webmaster Tools > Settings > API access);
+# without it the job only says it was skipped.
+name: Submit pages to Bing
+
+on:
+  schedule:
+    - cron: "43 4 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list the pages that would be sent"
+        type: boolean
+        default: false
+
+concurrency:
+  group: database-jobs
+  cancel-in-progress: false
+
+jobs:
+  bing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+      LIVE_SITE_URL: ${{ vars.LIVE_SITE_URL || 'https://fullconcert.live' }}
+      PAGE_CACHE_SECONDS: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run bing-submit -- ${{ inputs.dry_run && '--dry' || '' }}

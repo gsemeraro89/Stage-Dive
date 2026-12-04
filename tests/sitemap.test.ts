@@ -207,8 +207,8 @@ describe("Google sitemap", async () => {
     const { readFileSync } = await import("node:fs");
     const script = readFileSync("scripts/indexnow.ts", "utf8");
     expect(script).toContain("pagesToAnnounce(await sitemapEntries(), since)");
-    expect(script).not.toContain("googleSitemapEntries");
-    expect(readFileSync("src/app/sitemap.ts", "utf8")).toContain("googleSitemapEntries()");
+    expect(script).not.toContain("googleSitemapFiles");
+    expect(readFileSync("src/app/sitemap.xml/route.ts", "utf8")).toContain("(await googleSitemapFiles()).google");
     // The full list is unchanged by the Google selection (same pages as before for the fixture above).
     expect(buildSitemap(concerts, bands).map((e) => e.path)).toEqual(paths0);
   });

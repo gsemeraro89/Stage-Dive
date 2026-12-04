@@ -1,4 +1,4 @@
-// Real search demand for the Google sitemap (src/lib/sitemap.ts googleSitemapEntries): Search Console
+// Real search demand for the Google sitemap (src/lib/sitemap.ts selectForGoogle): Search Console
 // impressions per page, kept in data/sitemap-demand.json. The daily review refreshes the file weekly
 // (scripts/sitemap-demand.ts reads a Search Console page report and writes it).
 import demandFile from "../../data/sitemap-demand.json";
