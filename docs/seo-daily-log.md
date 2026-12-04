@@ -391,3 +391,37 @@ Bonamassa NSJ 2015, PAS Band, Suicidal Tendencies, U.D.O. 2003), 6 band pages, 9
 /songs/eluveitie, /artists/obituary, municipal-waste, iceage, /venues/hellfest. Noindex pages left out.
 Outreach: docs/outreach/2026-12-03.md (4 Reddit drafts: America Monterrey, Arch Enemy Full Force, Amyl Burger Boogaloo,
 Fit For An Autopsy Bloodstock); /stats figures refreshed in docs/outreach/2026-12-02.md.
+
+## 4 Dec 2026 (week 2, day 3; Friday)
+
+| Measure | 3 Dec | 4 Dec |
+| --- | --- | --- |
+| Concerts live | 2,919 | 2,926 (+7 from the 05:27 scheduled run) |
+| Google impressions / clicks / position (day) | 2 Dec 375 / 1 / 14.7 (early) | 1 Dec 464 / 3; 2 Dec 432 / 2 / 14.8; 3 Dec 288 / 2 / 9.1 (early). Since 18 Nov: 1,996 / 12 |
+| Bing impressions / clicks | 5 on 1 Dec | 7 on 2 Dec, 0 clicks; Bingbot read 37 pages on 3 Dec (22 on 2 Dec) |
+| GA sessions | chatgpt.com 3 + 3 | chatgpt.com 5 on 3 Dec, 3 on 4 Dec so far; reddit.com 2 on 3 Dec (first) |
+| AI crawlers (3 Dec) | OAI-SearchBot 52,241 (2 Dec) | OAI-SearchBot 120,992, Meta 16,616, GPTBot 10,681, Applebot 9,167, Bingbot 265, ChatGPT-User 94. Googlebot 28 (15 on 2 Dec) |
+| Key pages | 12 of 12 | 12 of 12 |
+
+Server: no failure or restart since the 3 Dec memory settings; 0 errors 5xx since 3 Dec 20:00 UTC; memory 360-445 MB of 512.
+Collection: scheduled run 47273983112 started 05:27 UTC, no backup needed; 7 published, 1,046 units, IndexNow "sent" 226
+URLs status 200. Additions: Blackberry Smoke (Levitate 2019, Capitol Theatre 2018/Relix), Sabaton (Gamescom 2019; Event
+Arena 2025 from the World of Warships channel, a real stage show), Kenny Wayne Shepherd (Megève Blues 2026), Laura Cox x2
+(no setlist, noindex). Sabaton 2025 setlist had the singer's talks ("Joakim & Noch Ein Bier", "Pär & the lights") and notes
+in brackets: cleaned in the database (18 songs). News: 9 new items, band matches right.
+ERRORS: URL inspection of every page type. One error: the Hyde Park news page showed under Events with "Missing field
+startDate / location", because the NewsArticle named its festival as a Festival event. Fixed (5117291, live): the festival
+is a Place; a test keeps Event types out of news. Other warnings are old crawls of fixed items (Metallica band page
+VideoObjects of 25 Nov, /stats license of 27 Nov) or optional Event fields (offers, organizer). Sitemaps: 0 errors, 0
+warnings. Bing: no crawl issues. Year-only event dates pass (Radiohead Hospital Club 2008).
+Demand first: keyword_missing_bands has no real bands left in its ranked rows; 18 famous names added by hand (rank 5020-5037)
+and checked (1,173 units). Found: Santana, North Sea Jazz 2004 (77 min, 4.5M views, festival channel): waits for the
+owner's yes. Already watched (LISTED, no concert yet): Alice in Chains, Bring Me the Horizon, Fall Out Boy, Tame Impala,
+Pulp. Nothing: Elton John, Greta Van Fleet, Nick Cave & the Bad Seeds, Peter Gabriel, Porcupine Tree, Portishead (no full
+concert on the official channel); Eric Clapton, Måneskin, Lacuna Coil, Marillion (9 videos, none a full concert); Steven
+Wilson (genre check said not ours); Ramones (name clash).
+Site check: 20 pages x desktop and phone (Pixel 7): all 200, no overflow, no script errors, play button on concert pages.
+Bing, 17 URLs: 5 new concerts, 4 band pages, 7 news, /venues/hyde-park.
+Not indexed (for the owner's requests): rammstein, linkin-park, red-hot-chili-peppers, sabaton, the-cure discovered;
+muse, blackberry-smoke, glastonbury-festival unknown; /decades/1990s and /venues/hellfest/2026 discovered.
+Outreach: docs/outreach/2026-12-04.md (3 Reddit drafts: Blackberry Smoke Capitol 2018, Sabaton Gamescom 2019, KWS Megève).
