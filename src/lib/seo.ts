@@ -202,17 +202,18 @@ export function songSearchTitle(song: string, band: string, versions: number): s
 }
 
 /**
- * "Radiohead Setlist · Songs Played Live". People search "<band> setlist" and these pages rank 5 to 10 for it
- * (Search Console, 26 Nov to 2 Dec 2026: "green lung setlist", "eluveitie setlist", "uli jon roth setlist"), so the
- * word they type leads.
+ * "Radiohead Songs Played Live · Every Live Version". Until 5 Dec 2026 it led with "Setlist", and the songs
+ * page and the band page both ranked for "<band> setlist" (Search Console, 18 Nov to 5 Dec: 590 impressions,
+ * 1 click). The band page now answers that search with its latest setlist (src/lib/latest-setlist.ts); this
+ * page answers "<band> songs live" and links to it.
  */
 export function bandSongsSearchTitle(band: string): string {
-  return `${band} Setlist · Songs Played Live`;
+  return `${band} Songs Played Live · Every Live Version`;
 }
 
-/** The search description of a band's songs page: the search words first, then the page's own lead. */
-export function bandSongsDescription(band: string, lead: string): string {
-  return clip(`${band} setlist: ${lead}`, 300);
+/** The search description of a band's songs page: its own lead (songs, not setlists). */
+export function bandSongsDescription(_band: string, lead: string): string {
+  return clip(lead, 300);
 }
 
 /** A description cut to fit a search result (about 160 characters), at a word, with an ellipsis. */

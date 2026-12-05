@@ -7,6 +7,7 @@
 // - Lists: ItemList. /stats: Dataset + a ranked ItemList per ranking. Home: WebSite (with its search) + Organization, + ItemLists for its bands, places and rankings.
 // Only facts that are visible on the page or held in the database; nothing is invented.
 // Tested in tests/structured-data.test.ts.
+import { latestSetlistSentence, type LatestSetlist } from "./latest-setlist";
 import { concertAnswers } from "./answers";
 import { rankedName } from "./best";
 import type { ConcertView } from "./queries";
@@ -165,6 +166,22 @@ export function concertEventJsonLd(
       : {}),
     recordedIn: { "@id": `${url}#video` },
   };
+}
+
+/**
+ * The MusicEvent of the band page's "latest setlist" block (owner, 5 Dec 2026): the same event as on its
+ * concert page (same @id), with the songs listed in the block and the block's own sentence as its
+ * description, so it says only what the band page shows. Null when the concert has no date or place.
+ */
+export function latestSetlistEventJsonLd(band: string, c: ConcertView, latest: LatestSetlist): Json | null {
+  const setlist: SetlistView = {
+    tracks: latest.songs.map((s) => ({ time: s.time, artist: null, title: s.title, unidentified: false, artistSlug: null })),
+    source: null,
+  };
+  const event = concertEventJsonLd(c, setlist);
+  if (!event) return null;
+  const { recordedIn: _video, ...rest } = event as Record<string, unknown>;
+  return { ...rest, description: latestSetlistSentence(band, latest) } as Json;
 }
 
 // ---- Festival and venue years (src/lib/venue-years.ts) ----

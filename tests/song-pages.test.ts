@@ -76,9 +76,11 @@ describe("titles", () => {
   it("are written the way people search", () => {
     expect(songSearchTitle("Creep", "Radiohead", 4)).toBe("Creep Live · Radiohead · Every Live Version");
     expect(songSearchTitle("Lucky", "Radiohead", 1)).toBe("Lucky Live · Radiohead · Live Version");
-    expect(bandSongsSearchTitle("Radiohead")).toBe("Radiohead Setlist · Songs Played Live");
-    expect(bandSongsDescription("Green Lung", "17 songs Green Lung played live in the 2 setlists on STAGEDIVE.")).toBe(
-      "Green Lung setlist: 17 songs Green Lung played live in the 2 setlists on STAGEDIVE.",
+    // "Setlist" is the band page's search now (5 Dec 2026): the songs page no longer competes for it.
+    expect(bandSongsSearchTitle("Radiohead")).toBe("Radiohead Songs Played Live · Every Live Version");
+    expect(bandSongsSearchTitle("Radiohead")).not.toMatch(/setlist/i);
+    expect(bandSongsDescription("Green Lung", "17 songs Green Lung played live, across 2 concerts on STAGEDIVE.")).toBe(
+      "17 songs Green Lung played live, across 2 concerts on STAGEDIVE.",
     );
   });
 });
@@ -103,7 +105,7 @@ describe("answers", () => {
   });
   it("leads a band's songs page with its most played songs", () => {
     const a = bandSongsAnswers(band, songs.map((s) => ({ title: s.title, count: s.versions.length })), 2);
-    expect(a.lead).toBe("5 songs Radiohead played live in the 2 setlists on STAGEDIVE. Most played: “Creep” (2). Each song has its own page with every live version.");
+    expect(a.lead).toBe("5 songs Radiohead played live, across 2 concerts on STAGEDIVE. Most played: “Creep” (2). Each song has its own page with every live version.");
   });
 });
 

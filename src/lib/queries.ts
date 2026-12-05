@@ -17,6 +17,7 @@ import { MIN_SONG_VERSIONS, venueYearName } from "./seo";
 import { countryName } from "./places";
 import { venueYearPath, type VenueYear, type VenueYearLink } from "./venue-years";
 import { liveAlbumViews } from "./live-albums";
+import { latestSetlistFrom, pickLatestSetlistConcert, type LatestSetlist } from "./latest-setlist";
 import { HD_SIZE, HD_WHERE } from "./hd";
 import { BEST_SIZE, bestHeading, bestIsStrong, bestLists, shownIn, type BestList } from "./best";
 
@@ -692,6 +693,15 @@ async function bandIds(artist: {
   };
 }
 
+/** The band's newest concert with a setlist, for its page's title, lead and top block (src/lib/latest-setlist.ts). */
+async function latestSetlistOf(concerts: ConcertView[], songs: SiblingConcert[]): Promise<LatestSetlist | null> {
+  const pick = pickLatestSetlistConcert(concerts, new Map(songs.map((s) => [s.id, s.songs?.length ?? 0])));
+  if (!pick) return null;
+  const row = await getDb().concert.findUnique({ where: { id: pick.id }, select: { setlist: true, setlistSource: true } });
+  const view = row ? readSetlist(row.setlist, row.setlistSource) : null;
+  return view ? latestSetlistFrom(pick, view.tracks, concerts.length) : null;
+}
+
 export async function getArtistPage(slug: string) {
   const db = getDb();
   const artist = await db.artist.findFirst({ where: { slug, ...PAGE_ARTIST } });
@@ -709,12 +719,14 @@ export async function getArtistPage(slug: string) {
   const liveAlbums = liveAlbumViews(albumRows, rows.map((r) => ({ slug: r.slug, venue: r.venue, performedYear: r.performedYear })));
   /** Song titles of each of the band's setlists (answers: "most played live"). */
   const setlists = songs.map((s) => s.songs).filter((x): x is string[] => Boolean(x?.length));
+  const views = rows.map(toConcertView);
+  const latest = await latestSetlistOf(views, songs);
   // Similar artists: from the similarity job; the profile's hand-written list only when the job has none yet.
   const computed = await similarArtistIds([artist.id]);
   if (computed.length) {
     const cards = (await artistCards(computed.slice(0, 16), [artist.id])).slice(0, 8);
     const similar = cards.map((c) => ({ slug: c.slug, name: c.name, concerts: c.concerts, cover: c.cover }));
-    return { artist, concerts: rows.map(toConcertView), raw: rows, similar, similarCards: cards, setlists, ids, liveAlbums };
+    return { artist, concerts: views, raw: rows, similar, similarCards: cards, setlists, ids, liveAlbums, latest };
   }
   // Only names we actually have a page (and concerts) for.
   const similarRows = artist.similarNames.length
@@ -727,7 +739,7 @@ export async function getArtistPage(slug: string) {
     .map((name) => similarRows.find((a) => a.name === name))
     .filter((a) => a !== undefined)
     .map((a) => ({ slug: a.slug, name: a.name, concerts: a._count.credits, cover: artistCover(a, a.credits.map((c) => c.concert)) }));
-  return { artist, concerts: rows.map(toConcertView), raw: rows, similar, similarCards: [] as ArtistCard[], setlists, ids, liveAlbums };
+  return { artist, concerts: views, raw: rows, similar, similarCards: [] as ArtistCard[], setlists, ids, liveAlbums, latest };
 }
 
 export async function getVenuePage(slug: string) {

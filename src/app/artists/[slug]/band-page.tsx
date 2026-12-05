@@ -17,7 +17,9 @@ import { PlayButton } from "@/components/player/PlayButton";
 import { PaperStrip, PhotoFrame, PlayGlyph, Sheet, Staple, StripHeading, Tape } from "@/components/zine";
 import { bootlegNote, FAN_SECTION_TITLE, splitBootlegs, startHere } from "@/lib/bootlegs";
 import { decadeOf } from "@/lib/catalogue";
-import { formatDuration } from "@/lib/format";
+import { formatDate, formatDuration } from "@/lib/format";
+import { bandSetlistDescription, bandSetlistTitle, bandTitleMetadata } from "@/lib/latest-setlist";
+import { startAtPath } from "@/lib/player/start-time";
 import { bandNewsPath } from "@/lib/news/hubs";
 import { bandNewsBlock, bandNewsQuestions } from "@/lib/news/queries";
 import { bandPhotoFor } from "@/lib/photos/view";
@@ -28,7 +30,7 @@ import { bandAnswers, bandStatLines, bandStatsFor } from "@/lib/answers";
 import { bandSongsPath, songPath, songTally } from "@/lib/songs";
 import { artistUrl, LIVE_ALBUMS_SHOWN } from "@/lib/live-albums";
 import { bandIsStrong, bandSearchDescription, bandSearchTitle, robotsFor, shareImages } from "@/lib/seo";
-import { bandJsonLd, bandSameAs, breadcrumbs, elsewhereLinks, faqPage } from "@/lib/structured-data";
+import { bandJsonLd, bandSameAs, breadcrumbs, elsewhereLinks, faqPage, latestSetlistEventJsonLd } from "@/lib/structured-data";
 
 // One database read per request, shared by the page and its title/description.
 const load = cache(getArtistPage);
@@ -45,14 +47,17 @@ export function isSort(s: string | undefined): s is Sort {
 export async function bandMetadata(slug: string, sort: Sort): Promise<Metadata> {
   const [page, photo] = await Promise.all([load(slug), loadPhoto(slug)]);
   if (!page) return {};
-  const { artist, concerts, setlists, liveAlbums } = page;
-  const answers = bandAnswers(artist, concerts, setlists, liveAlbums);
-  const description = bandSearchDescription(artist, { concerts: concerts.length, setlists: concerts.filter((c) => c.hasSetlist).length }, answers.lead);
-  const title = bandSearchTitle(artist.name, concerts.some((c) => c.hasSetlist));
+  const { artist, concerts, setlists, liveAlbums, latest } = page;
+  const answers = bandAnswers(artist, concerts, setlists, liveAlbums, latest);
+  // "<band> setlist" searches (owner, 5 Dec 2026): the newest show we hold a setlist for, named in the result.
+  const description = latest
+    ? bandSetlistDescription(artist.name, latest)
+    : bandSearchDescription(artist, { concerts: concerts.length, setlists: concerts.filter((c) => c.hasSetlist).length }, answers.lead);
+  const title = latest ? bandSetlistTitle(artist.name, latest) : bandSearchTitle(artist.name, concerts.some((c) => c.hasSetlist));
   const path = `/artists/${artist.slug}`;
   const still = concerts.find((c) => c.youtubeId === artist.coverYoutubeId) ?? concerts[0];
   return {
-    title,
+    title: latest ? bandTitleMetadata(title) : title,
     description,
     alternates: { canonical: path, types: { "text/markdown": `${path}.md` } },
     robots: robotsFor(sort === "year" && bandIsStrong({ concerts: concerts.length, bio: artist.bio })),
@@ -82,10 +87,12 @@ const NOISE_TILTS = [-2, 1.5, -1, 2, -1.5, 1];
 export async function BandPage({ slug, sort }: { slug: string; sort: Sort }) {
   const [page, photo, news] = await Promise.all([load(slug), loadPhoto(slug), bandNewsBlock(slug)]);
   if (!page) notFound();
-  const { artist, concerts, similar, setlists, ids, liveAlbums } = page;
+  const { artist, concerts, similar, setlists, ids, liveAlbums, latest } = page;
   // AEO: the answer-first lead under the name, and the questions in a closed FAQ at the bottom (owner
   // choice); FAQPage structured data carries exactly the questions shown.
-  const answers = bandAnswers(artist, concerts, setlists, liveAlbums);
+  const answers = bandAnswers(artist, concerts, setlists, liveAlbums, latest);
+  // The newest concert with a setlist (owner, 5 Dec 2026): its setlist, then its player, at the top.
+  const latestConcert = latest ? concerts.find((c) => c.slug === latest.slug) ?? null : null;
   // "Is <band> touring?" from our newest tour article of the last six months, only when there is one.
   const questions = [...answers.questions, ...bandNewsQuestions(artist.name, news)];
   // Live statistics and songs played live, from the band's own setlists (src/lib/band-stats.ts, src/lib/songs.ts).
@@ -148,6 +155,7 @@ export async function BandPage({ slug, sort }: { slug: string; sort: Sort }) {
             [artist.name, `/artists/${artist.slug}`],
           ]),
           questions.length ? faqPage(questions) : null,
+          latest && latestConcert ? latestSetlistEventJsonLd(artist.name, latestConcert, latest) : null,
         ]}
       />
       <Crumbs trail={[{ label: "Bands", href: "/artists" }, { label: artist.name.replace(/^the /i, "").charAt(0).toUpperCase() }, { label: artist.name }]} />
@@ -242,10 +250,55 @@ export async function BandPage({ slug, sort }: { slug: string; sort: Sort }) {
           )}
         </div>
 
+        {/* The lead and the latest setlist are laid straight on the page's grid, so the setlist can sit right
+            under the band's name on a phone and at the head of the right column on a desktop (pages.css, bp-set). */}
+        <p className="bp-lead" data-od="band-lead">
+          {answers.lead}
+        </p>
+        {latest && latestConcert && (
+          // The newest setlist we hold, on a clean sheet: its name on a cut strip, the typed date line, the
+          // button that plays the whole show, then every song (a timed one opens the gig at that second).
+          <section className="zn-sheet bp-set" aria-labelledby="latest-setlist" data-od="latest-setlist">
+            <h2 id="latest-setlist" className="bp-set-title" data-od="latest-setlist-title">
+              <PaperStrip tone="black" tilt={-1}>
+                {artist.name} setlist: {latest.event}
+              </PaperStrip>
+            </h2>
+            <div className="bp-set-head">
+              <p className="zn-data bp-set-when" data-od="latest-setlist-when">
+                {latest.date ? <time dateTime={latest.date}>{formatDate(new Date(latest.date))}</time> : <time dateTime={String(latest.year)}>{latest.year}</time>}
+                {" /// "}
+                <Link href={`/concerts/${latest.slug}`}>{latest.event}</Link>
+                {" /// "}
+                {latest.songs.length} songs
+              </p>
+              <PlayButton
+                track={toTrack(latestConcert)}
+                className="zn-btn bp-play bp-set-play"
+                visibleText={`Play the full show /// ${formatDuration(latestConcert.durationSeconds)}`}
+              >
+                <PlayGlyph />
+                Play the full show /// {formatDuration(latestConcert.durationSeconds)}
+              </PlayButton>
+            </div>
+            <ol className="bp-set-songs" data-od="latest-setlist-songs">
+              {latest.songs.map((s, i) => (
+                <li key={i} data-od="latest-setlist-song">
+                  {/* A timed song starts the concert at that second (src/components/player/StartFromUrl.tsx). */}
+                  {s.time !== null ? (
+                    <Link href={s.time ? startAtPath(latest.slug, s.time) : `/concerts/${latest.slug}`}>{s.title}</Link>
+                  ) : (
+                    <span>{s.title}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+            {/* The one handwritten line, only when a song really is a way in. */}
+            {latest.songs.some((s) => s.time !== null) && <p className="zn-marker bp-set-hint">pick a song, start there.</p>}
+          </section>
+        )}
+
         <div className="bp-main">
-          <p className="bp-lead" data-od="band-lead">
-            {answers.lead}
-          </p>
           {concerts.length === 0 ? (
             <EmptyNote lines={["Nothing.", "Not even a bootleg."]}>
               <p>Every gig by {artist.name} is off the wall right now. They come back when the videos do.</p>
