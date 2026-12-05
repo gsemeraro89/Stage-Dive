@@ -14,8 +14,10 @@ on:
         type: boolean
         default: false
 
+# Its own group (5 Dec 2026): in the shared "database-jobs" group a waiting run is replaced by any newer
+# waiting collector run, and the day's Bing submission was cancelled. It only writes one job_runs row.
 concurrency:
-  group: database-jobs
+  group: bing-submit
   cancel-in-progress: false
 
 jobs:
