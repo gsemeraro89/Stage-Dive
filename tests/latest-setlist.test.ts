@@ -127,6 +127,11 @@ describe("setlist titles and descriptions", () => {
     expect(bandSetlistDescription("Green Lung", latest({ others: 0 }))).toMatch(/Watch the full show\.$/);
   });
 
+  it("skips a recorded intro or outro when naming the opener and closer", () => {
+    const withIntro = latest({ songs: [{ title: "Prologue", time: 0 }, { title: "Old Gods", time: 60 }, { title: "Lady Lucifer", time: 300 }, { title: "Outro", time: 600 }] });
+    expect(bandSetlistDescription("Green Lung", withIntro)).toContain("opening with “Old Gods” and closing with “Lady Lucifer”");
+  });
+
   it("drops the opener and closer when the description gets too long", () => {
     const long = latest({ songs: [{ title: "A".repeat(60), time: null }, { title: "B", time: null }, { title: "C".repeat(60), time: null }] });
     const d = bandSetlistDescription("Green Lung", long);

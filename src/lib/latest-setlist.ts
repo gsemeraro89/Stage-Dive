@@ -105,9 +105,14 @@ const q = (s: string) => `“${s}”`;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /** "opening with “X” and closing with “Y”", or "" when the setlist opens and closes on the same song. */
+// Recorded intros and outros ("Prologue", "Intro", "Epilogue") are not the song a band opens or closes with.
+const NOT_AN_END = /^(?:prologue|epilogue|intro(?:duction)?|outro|intro tape)$/i;
+
 function ends(latest: LatestSetlist): string {
-  const first = latest.songs[0].title;
-  const last = latest.songs[latest.songs.length - 1].title;
+  const songs = latest.songs.filter((s) => !NOT_AN_END.test(s.title.trim()));
+  if (songs.length < 2) return "";
+  const first = songs[0].title;
+  const last = songs[songs.length - 1].title;
   return first.toLowerCase() === last.toLowerCase() ? "" : `, opening with ${q(first)} and closing with ${q(last)}`;
 }
 
