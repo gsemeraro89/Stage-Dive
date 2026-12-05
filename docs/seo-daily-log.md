@@ -425,3 +425,40 @@ Bing, 17 URLs: 5 new concerts, 4 band pages, 7 news, /venues/hyde-park.
 Not indexed (for the owner's requests): rammstein, linkin-park, red-hot-chili-peppers, sabaton, the-cure discovered;
 muse, blackberry-smoke, glastonbury-festival unknown; /decades/1990s and /venues/hellfest/2026 discovered.
 Outreach: docs/outreach/2026-12-04.md (3 Reddit drafts: Blackberry Smoke Capitol 2018, Sabaton Gamescom 2019, KWS Megève).
+
+## 5 Dec 2026 (Saturday)
+
+| | Before | Today |
+| --- | --- | --- |
+| Concerts live | 2,926 | 2,939 (+10 from the backup run, Santana after the owner's yes, FEVER 333 studio stream hidden) |
+| Google impressions / clicks / position (day) | 3 Dec 368 / - / 9.2 | 4 Dec 414 / 2 / 9.0. Since 18 Nov: 2,490 / 14 / 13.9 |
+| Bing | 7 impressions on 2 Dec | sitemap-full.xml read: 9,026 URLs, Success; crawl stats only to 3 Dec |
+| AI crawlers (4 Dec) | OAI-SearchBot 120,992, Meta 16,616 (3 Dec) | OAI-SearchBot 61,868, Meta 774 (20 on 5 Dec: rate limit works), Bingbot 122, ChatGPT-User 112, Googlebot 45 |
+| Key pages | 12 of 12 | 12 of 12 |
+
+Server: peak 475 MB of 512 at 5 Dec 00:00 UTC, 430-450 MB in the morning; no restart or failure since the 4 Dec deploy.
+Last 24 h: 1 x 503, 171 x 429 (rate limit), 651 x 404, 0 x 502 (231 the day before). Deep health 200.
+Collection: no scheduled GitHub run fired today (collect 04:31 nor bing-submit) on any of the three repos. Backup run
+47496870800 dispatched 08:00 UTC: 10 accepted, IndexNow "sent" 284 URLs status 200. Additions: Bullet For My Valentine
+(Rock am Ring 2023), Mayhem (Brutal Assault 2017), Johnny Winter (Rockpalast 1979, MIG Music), Fever 333 x3, Soziedad
+Alkoholika, Stratovarius (Leyendas del Rock 2024), Sodom (Keep It True 2023), Cane Hill (In The Pit Films: a film crew's
+channel, flagged to the owner). Hidden: fever-333-mixone-sound-2020 (2020 online stream from a studio: no online
+livestream shows). Still hidden: john-fogerty-vh1-legends-1998. Setlists cleaned: Santana NSJ 2004 (stray quote marks),
+Mayhem ("TIme").
+ERRORS: none new. Metallica VideoObject and /stats license warnings are crawls of 25/27 Nov, before the fixes. Live
+JSON-LD right on every page type; 65 sitemap URLs sampled, all 200 and indexable. Bing: no crawl issues.
+Sitemaps: Google read sitemap-index.xml (1,108 + 11 news), 0 errors. 20 priority URLs inspected: 8 indexed, 1 crawled
+not indexed (bon-jovi), 10 discovered, 1 unknown: about 45% read, too early for stage 2.
+Bing jobs: Stage-Dive's first run was cancelled by a newer waiting run in the shared "database-jobs" queue; the workflow
+now has its own group (63e63de); rerun sent 100 URLs, status 200. FullDJSet: quota 0 at 08:00 (used earlier). TheFullMovies:
+URLs sent but the record failed (Prisma 5 s transaction limit): fix in gsemeraro89/Changeover#5.
+Demand first: the keyword table has no real bands left; 20 famous names added by hand and checked. Found, waiting for the
+owner's yes: Spiritbox (Rock am Ring 2025, 61 min), King Crimson x3 (Fréjus 1982, Tokyo 1984, Concertgebouw 1973 audio
+with a still image), Feeder (Reading 2001), Hollywood Undead (Rock am Ring 2023), In This Moment (Ace of Spades 2011,
+Rock Hard Live). Nothing: Breaking Benjamin, Dimmu Borgir, Gary Moore, Jack White, Katatonia, Nick Cave, Primal Scream,
+Shinedown, Sleep Token, The Darkness.
+Search demand seen: "cult of luna hellfest 2026", "czaplinek festival", "alabama shakes montreux 2012", "coma setlist".
+Owner requests proposed: deftones, jimi-hendrix, scorpions, queens-of-the-stone-age, suede, megadeth, janes-addiction,
+kadavar, machine-head (artists), /genres/punk.
+Outreach: docs/outreach/2026-12-05.md (3 Reddit drafts: Johnny Winter Rockpalast 1979, Mayhem Brutal Assault 2017, BFMV
+Rock am Ring 2023).
