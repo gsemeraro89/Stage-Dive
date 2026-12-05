@@ -4268,3 +4268,301 @@
     box-shadow: var(--shadow-rest);
   }
 }
+
+/* ================= Band page: the latest setlist (owner, 5 Dec 2026) =================
+   "<band> setlist" is what people type, so the newest setlist we hold is the first sheet on the page: its name
+   on a black cut strip that bites over the top edge, the typed date line, the button that plays the whole show,
+   then every song. On a desktop it heads the right column, beside the band's photo; on a phone it comes right
+   under the band's name, before the second picture and "Start here". Rows lie straight (they are pressed);
+   only the strip, the tape and the marker line tilt. No pink at rest: "Bands" in the header is the pink thing
+   here, so the button is black until its show is the one playing. */
+
+.bp-top {
+  row-gap: 0;
+  grid-template-rows: auto auto 1fr;
+}
+
+.bp-side {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+
+.bp-set {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  margin: 16px 0 38px;
+  padding: 0 22px 16px;
+  scroll-margin-top: 30px;
+}
+
+.bp-top > .bp-lead {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.bp-main {
+  grid-column: 2;
+  grid-row: 3;
+  min-width: 0;
+}
+
+.bp-set-title {
+  margin: -16px 0 0 -34px;
+  scroll-margin-top: 24px;
+  font-weight: 400;
+}
+
+.bp-set-title .zn-strip {
+  line-height: 1.08;
+}
+
+.bp-set-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 8px;
+  padding-bottom: 18px;
+  border-bottom: 3px solid var(--toner);
+}
+
+.bp-set-when {
+  flex: 1 1 250px;
+  margin: 0;
+  padding: 12px 0 8px;
+  font-size: 15px;
+}
+
+/* The gig's link sits in a running line: its padding makes it a finger tall without spreading the lines. */
+.bp-set-when a {
+  padding: 18px 0 16px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.bp-set-when a:hover {
+  background: var(--toner);
+  color: var(--paper);
+}
+
+.bp-set-when a:focus-visible,
+.bp-set-songs a:focus-visible {
+  outline: 3px dashed var(--toner);
+  outline-offset: -2px;
+}
+
+.bp-set-play {
+  flex: none;
+  margin-top: 0;
+}
+
+/* The songs, typed and numbered. Three columns where there is room, cut apart by dashed lines; one on a phone. */
+.pg .bp-set-songs {
+  counter-reset: set-song;
+  margin: 10px 0 0;
+  columns: 3 210px;
+  column-gap: 30px;
+  column-rule: 2px dashed var(--toner);
+}
+
+.bp-set-songs li {
+  counter-increment: set-song;
+  break-inside: avoid;
+  margin: 0;
+}
+
+.bp-set-songs li > * {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--touch);
+  padding: 8px 6px 4px;
+  color: var(--toner);
+  font-size: clamp(15.5px, 1.2vw, 17px);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.bp-set-songs li > *::before {
+  content: counter(set-song, decimal-leading-zero) ".";
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.bp-set-songs a:hover {
+  background: var(--tape);
+}
+
+.bp-set-hint {
+  display: table;
+  margin: 10px 4px 0 auto;
+  font-size: 18px;
+}
+
+@media (max-width: 900px) {
+  /* One column: the photo's own pieces are laid on the page's grid, so the setlist can go between them. */
+  .bp-top {
+    grid-template-rows: none;
+  }
+
+  .bp-side {
+    display: contents;
+  }
+
+  /* In one column the band's own photo is cut shorter (crop hard), so the setlist and its button are on the
+     first screen. A YouTube picture is never cropped: it stays whole. */
+  .bp-photo[data-kind="treated"] {
+    --photo-ratio: 2 / 1 !important;
+  }
+
+  .bp-side > *,
+  .bp-set,
+  .bp-top > .bp-lead,
+  .bp-main {
+    grid-column: 1;
+    grid-row: auto;
+    min-width: 0;
+  }
+
+  .bp-photo {
+    order: 1;
+  }
+
+  .bp-set {
+    order: 2;
+    margin: 40px 0 8px;
+  }
+
+  .bp-second,
+  .bp-start {
+    order: 3;
+  }
+
+  .bp-top > .bp-lead {
+    order: 4;
+    margin-top: 36px;
+  }
+
+  .bp-main {
+    order: 5;
+  }
+}
+
+@media (max-width: 760px) {
+  .bp-set {
+    margin-top: 24px;
+    padding: 0 14px 14px;
+  }
+
+  /* Type keeps inside the page margin on a phone: the strip bites over the top edge only. */
+  .bp-set-title {
+    margin-left: -6px;
+  }
+
+  .bp-set-title .zn-strip {
+    font-size: 18px;
+  }
+
+  .bp-set-head {
+    gap: 0 16px;
+    margin-top: 2px;
+    padding-bottom: 18px;
+  }
+
+  .bp-set-when {
+    flex-basis: 100%;
+    padding-top: 10px;
+  }
+
+  .bp-set-play {
+    flex: 1 1 auto;
+    margin-top: 2px;
+    padding-inline: 12px;
+    font-size: 15px;
+  }
+
+  .bp-set-songs li > * {
+    font-size: 16px;
+  }
+}
+
+/* ================= Band's songs page: the way to the latest setlist =================
+   A paper label you can pick up: the setlist icon on its black square, the words typed in caps. It lifts on
+   hover and sinks when pressed, like every sheet that leads somewhere. No pink. */
+
+.sgi-setlist {
+  margin: 22px 0 0;
+}
+
+.sgi-setlist-link {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: min(100%, 760px);
+  min-height: 56px;
+  background: var(--sheet);
+  color: var(--toner);
+  outline: var(--keyline) solid var(--toner);
+  outline-offset: calc(-1 * var(--keyline));
+  box-shadow: var(--shadow-rest);
+  text-decoration: none;
+  rotate: -1deg;
+  transition:
+    translate var(--lift-time) var(--lift-ease),
+    box-shadow var(--lift-time) var(--lift-ease);
+}
+
+.sgi-setlist-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  background: var(--toner);
+  color: var(--sheet);
+}
+
+.sgi-setlist-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+.sgi-setlist-words {
+  align-self: center;
+  padding: 11px 16px 7px 14px;
+  font-size: 15.5px;
+  line-height: 1.3;
+  letter-spacing: var(--track-data);
+  text-transform: uppercase;
+}
+
+.sgi-setlist-words::after {
+  content: " >>";
+  white-space: nowrap;
+}
+
+.sgi-setlist-link:hover {
+  translate: -3px -3px;
+  box-shadow: var(--shadow-lift);
+}
+
+.sgi-setlist-link:active {
+  translate: 3px 3px;
+  box-shadow: var(--shadow-press);
+}
+
+.sgi-setlist-link:focus-visible {
+  outline: 4px dashed var(--toner);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sgi-setlist-link {
+    transition: none;
+  }
+}

@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import { PageHead } from "@/components/gig/PageHead";
 import { cutName } from "@/components/gig/words";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SetlistGlyph } from "@/components/zine";
 import { bandSongsAnswers, positionLabel } from "@/lib/answers";
 import { formatDuration } from "@/lib/format";
 import { bandSongData } from "@/lib/queries";
@@ -86,9 +87,15 @@ export default async function BandSongsPage({ params }: Props) {
         <p className="pg-lead" data-od="band-songs-lead">
           {answers.lead}
         </p>
-        {/* "<band> setlist" is the band page's search (owner, 5 Dec 2026): plain link, the designer styles it. */}
-        <p data-od="band-songs-setlist-link">
-          <Link href={`/artists/${band.slug}#latest-setlist`}>The latest {band.name} setlist, with the full concert</Link>
+        {/* "<band> setlist" is the band page's search (owner, 5 Dec 2026). A paper label you can pick up: the
+            setlist icon on its black square, the words typed beside it (pages.css, sgi-setlist). */}
+        <p className="sgi-setlist" data-od="band-songs-setlist-link">
+          <Link href={`/artists/${band.slug}#latest-setlist`} className="sgi-setlist-link">
+            <span className="sgi-setlist-icon" aria-hidden="true">
+              <SetlistGlyph />
+            </span>
+            <span className="sgi-setlist-words">The latest {band.name} setlist, with the full concert</span>
+          </Link>
         </p>
       </PageHead>
 

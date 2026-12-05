@@ -418,3 +418,29 @@ Nothing here is built. Owner approval first.
 **Why it fits.** Flyers are how zines found readers. It shows the family without changing any page.
 
 **Effort.** Small. A static image from the social templates; no site work.
+
+---
+
+## 2026-12-05 · after the latest setlist on band pages
+
+### 1. The setlist that plays where it is
+**Idea.** On the band page, a song in the latest setlist starts the gig right there in the docked player instead of opening the concert page; the song on now sits on pink and the played ones get the marker strike, as on the concert page. The song's time is typed at the end of its row.
+
+**Why it fits.** "Every picture is a full gig one click away" becomes "every song is". The kit already has the piece (`PlayableSetlist`); the band page would be the second place the marker strikes.
+
+**Effort.** Medium. Engineering wires the list to the player and keeps the `?t=` links for search engines; design is a small pass (pink row, strike, times).
+
+### 2. "The night before": the last three setlists, stacked
+**Idea.** Behind the latest setlist sheet, the corners of the two before it stick out, stapled, each with its place and year typed on the edge. Pull one and it comes to the front.
+
+**Why it fits.** Stacked sheets and a staple are straight from the brand book, and fans compare setlists night by night. It also answers "<band> setlist 2019" style searches on the same page.
+
+**Effort.** Medium. Data exists (every setlist is held); needs a small client piece and care on phones (the stack becomes three typed tabs).
+
+### 3. Fold a long night on phones
+**Idea.** On a phone, a setlist longer than 12 songs shows the first 10 and a torn edge: "THE OTHER 16 >>". One press unfolds the rest (a native `<details>`, so every song stays in the page for search engines).
+
+**Why it fits.** A 26-song Radiohead night is three screens of thumb on a phone before "Start here" and the gigs. A torn edge is honest about there being more, and nothing scrolls inside anything.
+
+**Effort.** Small. Markup and CSS only; worth a look at whether search snippets still pick up the closing songs.
+

@@ -250,37 +250,55 @@ export async function BandPage({ slug, sort }: { slug: string; sort: Sort }) {
           )}
         </div>
 
-        <div className="bp-main">
-          <p className="bp-lead" data-od="band-lead">
-            {answers.lead}
-          </p>
-          {latest && latestConcert && (
-            // Unstyled for now: the designer styles it (data-od="latest-setlist" and its parts).
-            <section aria-labelledby="latest-setlist" data-od="latest-setlist">
-              <h2 id="latest-setlist" data-od="latest-setlist-title">
+        {/* The lead and the latest setlist are laid straight on the page's grid, so the setlist can sit right
+            under the band's name on a phone and at the head of the right column on a desktop (pages.css, bp-set). */}
+        <p className="bp-lead" data-od="band-lead">
+          {answers.lead}
+        </p>
+        {latest && latestConcert && (
+          // The newest setlist we hold, on a clean sheet: its name on a cut strip, the typed date line, the
+          // button that plays the whole show, then every song (a timed one opens the gig at that second).
+          <section className="zn-sheet bp-set" aria-labelledby="latest-setlist" data-od="latest-setlist">
+            <h2 id="latest-setlist" className="bp-set-title" data-od="latest-setlist-title">
+              <PaperStrip tone="black" tilt={-1}>
                 {artist.name} setlist: {latest.event}
-              </h2>
-              <p data-od="latest-setlist-when">
+              </PaperStrip>
+            </h2>
+            <div className="bp-set-head">
+              <p className="zn-data bp-set-when" data-od="latest-setlist-when">
                 {latest.date ? <time dateTime={latest.date}>{formatDate(new Date(latest.date))}</time> : <time dateTime={String(latest.year)}>{latest.year}</time>}
                 {" /// "}
                 <Link href={`/concerts/${latest.slug}`}>{latest.event}</Link>
                 {" /// "}
                 {latest.songs.length} songs
               </p>
-              <ol data-od="latest-setlist-songs">
-                {latest.songs.map((s, i) => (
-                  <li key={i} data-od="latest-setlist-song">
-                    {/* A timed song starts the concert at that second (src/components/player/StartFromUrl.tsx). */}
-                    {s.time !== null ? <Link href={s.time ? startAtPath(latest.slug, s.time) : `/concerts/${latest.slug}`}>{s.title}</Link> : s.title}
-                  </li>
-                ))}
-              </ol>
-              <PlayButton track={toTrack(latestConcert)} visibleText={`Play the full show /// ${formatDuration(latestConcert.durationSeconds)}`}>
+              <PlayButton
+                track={toTrack(latestConcert)}
+                className="zn-btn bp-play bp-set-play"
+                visibleText={`Play the full show /// ${formatDuration(latestConcert.durationSeconds)}`}
+              >
                 <PlayGlyph />
                 Play the full show /// {formatDuration(latestConcert.durationSeconds)}
               </PlayButton>
-            </section>
-          )}
+            </div>
+            <ol className="bp-set-songs" data-od="latest-setlist-songs">
+              {latest.songs.map((s, i) => (
+                <li key={i} data-od="latest-setlist-song">
+                  {/* A timed song starts the concert at that second (src/components/player/StartFromUrl.tsx). */}
+                  {s.time !== null ? (
+                    <Link href={s.time ? startAtPath(latest.slug, s.time) : `/concerts/${latest.slug}`}>{s.title}</Link>
+                  ) : (
+                    <span>{s.title}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+            {/* The one handwritten line, only when a song really is a way in. */}
+            {latest.songs.some((s) => s.time !== null) && <p className="zn-marker bp-set-hint">pick a song, start there.</p>}
+          </section>
+        )}
+
+        <div className="bp-main">
           {concerts.length === 0 ? (
             <EmptyNote lines={["Nothing.", "Not even a bootleg."]}>
               <p>Every gig by {artist.name} is off the wall right now. They come back when the videos do.</p>
