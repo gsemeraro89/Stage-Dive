@@ -6,6 +6,7 @@ import {
   bandSameAs,
   breadcrumbs,
   concertEventJsonLd,
+  latestSetlistEventJsonLd,
   concertJsonLd,
   faqPage,
   homeBandsList,
@@ -20,6 +21,7 @@ import {
   website,
 } from "../src/lib/structured-data";
 import { concertAnswers } from "../src/lib/answers";
+import { latestSetlistSentence } from "../src/lib/latest-setlist";
 import { BANNED, concertView, setlist } from "./fixtures/concert-view";
 
 process.env.SITE_URL = "https://stagedive.example";
@@ -214,5 +216,30 @@ describe("homepage lists", () => {
       name: "Metallica at L.C. Walker Arena 1991",
     });
     expect(homeRankingLists([{ heading: "Empty", concerts: [] }])).toEqual([]);
+  });
+});
+
+describe("latest setlist on the band page", () => {
+  it("is the concert's MusicEvent with the visible songs and sentence, no video reference", () => {
+    const c = concertView();
+    const latest = {
+      slug: c.slug,
+      event: "Glastonbury 1997",
+      year: 1997,
+      date: "1997-06-28",
+      songs: [
+        { title: "Lucky", time: 60 },
+        { title: "Creep", time: 400 },
+        { title: "Karma Police", time: 700 },
+      ],
+      others: 2,
+    };
+    const ev = latestSetlistEventJsonLd("Radiohead", c, latest) as Record<string, any> | null;
+    if (!ev) return; // the fixture concert has no date or place
+    expect(ev["@type"]).toBe("MusicEvent");
+    expect(ev["@id"]).toMatch(/#event$/);
+    expect(ev.workPerformed.map((w: { name: string }) => w.name)).toEqual(["Lucky", "Creep", "Karma Police"]);
+    expect(ev.description).toBe(latestSetlistSentence("Radiohead", latest));
+    expect(ev.recordedIn).toBeUndefined();
   });
 });

@@ -86,6 +86,10 @@ export default async function BandSongsPage({ params }: Props) {
         <p className="pg-lead" data-od="band-songs-lead">
           {answers.lead}
         </p>
+        {/* "<band> setlist" is the band page's search (owner, 5 Dec 2026): plain link, the designer styles it. */}
+        <p data-od="band-songs-setlist-link">
+          <Link href={`/artists/${band.slug}#latest-setlist`}>The latest {band.name} setlist, with the full concert</Link>
+        </p>
       </PageHead>
 
       <ol className="sgi-list" data-od="band-songs-list" aria-label={`Songs ${band.name} played live, most played first`}>

@@ -8,6 +8,7 @@
 // Dates are when the concert was played (performedOn / performedYear), never when the video went
 // online. Copy rules (owner): never "free", "archive", "upload", "full-length"; "YouTube" only next to
 // a view count. Pure functions, tested in tests/answers.test.ts.
+import { latestSetlistQuestion, latestSetlistSentence, type LatestSetlist } from "./latest-setlist";
 import { formatDuration } from "./format";
 import { genreSearchName } from "./keyword-targets";
 import { placeLine, SITE_NAME } from "./site";
@@ -162,6 +163,8 @@ export function bandAnswers(
   setlists: string[][] = [],
   /** The band's live albums from MusicBrainz (src/lib/live-albums.ts). */
   liveAlbums: LiveAlbumView[] = [],
+  /** The band's newest concert with a setlist (src/lib/latest-setlist.ts): it opens the lead when there is one. */
+  latest: LatestSetlist | null = null,
 ): Answers {
   if (!concerts.length) return { lead: `${band.name} has no concert on ${SITE_NAME} right now.`, questions: [] };
   const genres = topCounts(concerts.flatMap((c) => c.genres.map((g) => g.name.toLowerCase())), 3);
@@ -172,6 +175,7 @@ export function bandAnswers(
   const official = concerts.filter((c) => !c.bootleg);
 
   const lead =
+    (latest ? `${latestSetlistSentence(band.name, latest)} ` : "") +
     `${SITE_NAME} has ${plural(concerts.length, "full concert")} by ${band.name}${band.origin ? `, from ${band.origin}` : ""}: ` +
     `${totalTime(concerts)} of ${genres.length ? listWords(genres) : "live rock"}` +
     `${years.length ? `, played ${spanWords(years)}` : ""}${places.length ? `, at places such as ${listWords(places)}` : ""}. ` +
@@ -184,6 +188,7 @@ export function bandAnswers(
       answer: `On ${SITE_NAME}: ${plural(concerts.length, "full concert")} by ${band.name}, each played in full on its own page${setlistCount ? `, ${setlistCount === 1 ? "one" : setlistCount} with the setlist` : ""}.`,
     },
   ];
+  if (latest) questions.push(latestSetlistQuestion(band.name, latest));
   const festivals = [
     ...new Set(concerts.filter((c) => c.venueKind?.slug === "festival" && c.venue).map((c) => [c.venue!.name, c.performedYear].filter(Boolean).join(" "))),
   ];
@@ -431,7 +436,7 @@ export function bandSongsAnswers(band: { name: string }, songs: { title: string;
   if (!songs.length) return { lead: `No ${band.name} setlist is on ${SITE_NAME} right now.`, questions: [] };
   const top = songs.filter((s) => s.count >= 2).slice(0, 5);
   const most = top.length ? ` Most played: ${listWords(top.map((s) => `${quoted(s.title)} (${s.count})`))}.` : "";
-  const lead = `${plural(songs.length, "song")} ${band.name} played live in the ${plural(setlists, "setlist")} on ${SITE_NAME}.${most} Each song has its own page with every live version.`;
+  const lead = `${plural(songs.length, "song")} ${band.name} played live, across ${plural(setlists, "concert")} on ${SITE_NAME}.${most} Each song has its own page with every live version.`;
   const questions: QA[] = [
     { question: `How many different songs has ${band.name} played live here?`, answer: `${songs.length}, across ${plural(setlists, "setlist")}.` },
   ];

@@ -7,6 +7,7 @@
 // All built from the database at request time (cached for a while), so new concerts, setlists and
 // bios show up here by themselves. Copy rules as everywhere (src/lib/answers.ts).
 // Pure functions, tested in tests/llms.test.ts.
+import type { LatestSetlist } from "./latest-setlist";
 import { bandAnswers, bandSongsAnswers, bandStatLines, bandStatsFor, concertAnswers, positionLabel, songAnswers, venueYearAnswers, type QA } from "./answers";
 import { bandSongsPath, songPath, songTally, type Song } from "./songs";
 import { noteText, type ConcertNote, type NotePart } from "./concert-notes";
@@ -357,8 +358,10 @@ export function bandMarkdown(
   liveAlbums: LiveAlbumView[] = [],
   /** The band's news (src/lib/news): latest articles and the touring answer. */
   news: BandNewsForMd = { latest: [], total: 0, questions: [] },
+  /** The band's newest concert with a setlist (src/lib/latest-setlist.ts). */
+  latest: LatestSetlist | null = null,
 ): string {
-  const answers = bandAnswers(band, concerts, setlists, liveAlbums);
+  const answers = bandAnswers(band, concerts, setlists, liveAlbums, latest);
   const stats = bandStatLines(bandStatsFor(band.name, concerts, setlists));
   const songs = songTally(setlists);
   const facts: [string, string | null][] = [
@@ -376,6 +379,16 @@ export function bandMarkdown(
     "",
     ...facts.filter(([, v]) => v).map(([k, v]) => `- **${k}:** ${v}`),
     "",
+    ...(latest
+      ? [
+          `## Latest setlist: ${latest.event}`,
+          "",
+          `${latest.date ? `Played ${latest.date}. ` : ""}Full concert: ${abs(`/concerts/${latest.slug}`)}`,
+          "",
+          ...latest.songs.map((s, i) => `${i + 1}. ${s.time !== null ? `[${s.title}](${abs(s.time ? startAtPath(latest.slug, s.time) : `/concerts/${latest.slug}`)})` : s.title}`),
+          "",
+        ]
+      : []),
     ...(band.bio ? ["## About", "", band.bio, ""] : []),
     ...(band.sameAs?.length ? ["## Elsewhere", "", ...band.sameAs.map((u) => `- ${u}`), ""] : []),
     "## Concerts",

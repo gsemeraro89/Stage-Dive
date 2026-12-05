@@ -15,12 +15,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const [page, news] = await Promise.all([getArtistPage(slug), bandNewsBlock(slug, 5)]);
   if (!page) return new Response("Not found", { status: 404 });
-  const { artist, concerts, setlists, ids, liveAlbums } = page;
+  const { artist, concerts, setlists, ids, liveAlbums, latest } = page;
   const md = bandMarkdown({ ...artist, sameAs: bandSameAs({ ...ids, youtubeChannelId: null }) }, concerts, setlists, liveAlbums, {
     latest: news.latest,
     total: news.total,
     questions: bandNewsQuestions(artist.name, news),
-  });
+  }, latest);
   return new Response(md, {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
