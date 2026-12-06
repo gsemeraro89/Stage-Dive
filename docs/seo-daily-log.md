@@ -462,3 +462,33 @@ Owner requests proposed: deftones, jimi-hendrix, scorpions, queens-of-the-stone-
 kadavar, machine-head (artists), /genres/punk.
 Outreach: docs/outreach/2026-12-05.md (3 Reddit drafts: Johnny Winter Rockpalast 1979, Mayhem Brutal Assault 2017, BFMV
 Rock am Ring 2023).
+
+## 6 Dec 2026 (Sunday)
+
+| | Before | Today |
+| --- | --- | --- |
+| Concerts live | 2,939 (+7 after the owner's yes, Cane Hill hidden) | 2,950 (+6 from the backup run, Noel Gallagher radio session hidden) |
+| Google impressions / clicks / position (day) | 4 Dec 465 / 2 / 9.4 | 5 Dec 391 / 1 / 15.1 (incomplete). Since 18 Nov: 2,932 / 15 / 14.0 |
+| Bing | sitemap-full.xml 9,026 Success | same; impressions only to 2 Dec (7) |
+| AI crawlers (last 24 h, crawler_hits_15m) | OAI-SearchBot 61,868 (4 Dec) | Applebot 4,066, OAI-SearchBot 2,098, Meta 701, GPTBot 459, ChatGPT-User 122, Bingbot 71, Googlebot 16 |
+| GA4 sessions | 4 Dec 8 (6 AI Assistant) | 5 Dec 8 (2 AI Assistant); chatgpt.com 16 sessions since 25 Nov |
+
+Server: peak 515 MB at 01:00 UTC 6 Dec (over the 512 MB plan, no restart), otherwise 360-485 MB; only event the 13:10 UTC
+deploy of 5 Dec. 5-6 Dec: 1 x 503, 171 x 429, 651 x 404, 0 x 502. Deep health: 503 in 3.7 s once, then 200 in 1.1 s.
+Scheduled GitHub runs: Stage-Dive's fire many hours late (5 Dec: collect 13:37, Bing 13:42; 6 Dec: none by 08:00 UTC);
+opendecks and Changeover (private repos) fail at once since 5 Dec 14:27 UTC: "recent account payments have failed or your
+spending limit needs to be increased" (GitHub Billing): their collectors, refresh, news and Bing jobs do not run.
+Collection: backup run 47625700836 at 08:01 UTC, 6 accepted, IndexNow "sent" 261 URLs status 200: Papa Roach (Pinkpop
+2001), Jamiroquai (North Sea Jazz 1995), UFO (Rockpalast 1980), Michael Schenker Group (Rockpalast 1981), Noel Gallagher's
+HFB (O2 Ritz 2018, Absolute Radio). Hidden: noel-gallaghers-high-flying-birds-london-2015 ("Live for Absolute Radio",
+no venue, a radio livestream). The 5 new bands of 5 Dec (Spiritbox, King Crimson, Feeder, Hollywood Undead, In This
+Moment) have no bio yet: their band pages stay noindex until one is written (their concert pages are indexable).
+ERRORS: none new. Radiohead/Metallica VideoObject warnings and /stats "license" are Google's crawls of 25/27 Nov, before
+the fixes. Live JSON-LD: band pages MusicGroup + BreadcrumbList + FAQPage + the new MusicEvent (26 and 9 songs,
+performer, location, startDate); songs page ItemList; concert page VideoObject + MusicEvent. Sitemaps: 0 errors (Google
+read sitemap-index.xml 6 Dec 07:08). 14 page types inspected: 5 indexed, 8 discovered not indexed, 1 unknown (bootleg).
+Demand first: 19 bands checked. Found: Thrice (Warped Tour Long Beach 2026, 40 min), Polyphia (The Factory in Deep Ellum,
+66 min, 2.5M views), Lorna Shore (House of Independents, 47 min). Nothing: Anathema, Asking Alexandria, Bad Omens, Black
+Midi, Caliban, Haken, Periphery, Riverside, Thursday; Godspeed You! Black Emperor and Halestorm have no official channel
+with a full show. Already on the owner's lists: Alice in Chains, Tame Impala, Sonic Youth, The Mars Volta.
+Outreach: docs/outreach/2026-12-06.md (3 Reddit drafts: Spiritbox RaR 2025, King Crimson Fréjus 1982, Feeder Reading 2001).
