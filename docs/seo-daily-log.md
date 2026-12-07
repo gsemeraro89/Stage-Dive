@@ -492,3 +492,38 @@ Demand first: 19 bands checked. Found: Thrice (Warped Tour Long Beach 2026, 40 m
 Midi, Caliban, Haken, Periphery, Riverside, Thursday; Godspeed You! Black Emperor and Halestorm have no official channel
 with a full show. Already on the owner's lists: Alice in Chains, Tame Impala, Sonic Youth, The Mars Volta.
 Outreach: docs/outreach/2026-12-06.md (3 Reddit drafts: Spiritbox RaR 2025, King Crimson Fréjus 1982, Feeder Reading 2001).
+
+## 7 Dec 2026 (Monday; week 3 starts tomorrow)
+
+| | Before | Today |
+| --- | --- | --- |
+| Concerts live | 2,950 | 2,957 (+8 from the backup run, 1 hidden) |
+| Google impressions / clicks / position (day) | 5 Dec 462 / 1 / 15.3 | 6 Dec 320 / 2 / 18.2 (incomplete). Since 18 Nov: 3,385 / 17 |
+| Bing | impressions 23 (5 Dec), 1 click | crawled 95, 159 pages in the index (6 Dec); 0 errors 6 Dec (2 x 5xx on 5 Dec) |
+| AI crawlers (last 24 h) | Applebot 4,066, OAI-SearchBot 2,098 | Applebot 2,627, OAI-SearchBot 588, Meta 136, ChatGPT-User 127, GPTBot 88, Yandex 68, Bingbot 34, Googlebot 24, PerplexityBot 2 |
+| GA4 sessions | 5 Dec 8 (2 AI Assistant) | 6 Dec 7 (3 chatgpt.com); chatgpt.com 19 sessions 2-6 Dec |
+
+Server: peak 498 MB (6 Dec 23:00 UTC; 493-498 MB four times in the evening), no restart, no deploy. 6-7 Dec: 1 x 503,
+579 x 429, 489 x 404, 0 x 502. Deep health 200 (3.0 s, then 0.65 s).
+Scheduled GitHub runs: none of today's Stage-Dive schedules had started by 08:00 UTC; opendecks and Changeover still fail
+at once on GitHub billing ("recent account payments have failed").
+Collection: backup run 47776606826 at 08:01 UTC, 8 accepted, 1,041 YouTube units, IndexNow "sent" 188 URLs status 200:
+Northlane x2 (UNSW Roundhouse 2019; Mr. Fox Live House, Bangkok 2025, venue channel), Robin Trower (Winterland 1975),
+Dissection (Trädgår'n 2004), The Dead Daisies (Pol'and'Rock 2017, no setlist), Royal Republic x2 (O Son do Camiño 2019;
+KB Malmö 2020), Fear Factory (Whisky a Go Go 2023, venue channel). Hidden: royal-republic-kulturbolaget-2020 ("Live
+Stream from KB, #StayHome", an online livestream show with an after-show Q&A).
+ERRORS: none new. 13 page types inspected: 6 indexed (home, 2 band pages, venue, genre, stats), 3 discovered not indexed
+(lowlands/2024, decades/2010s, news), 3 unknown (concert, songs, tour). Radiohead/Metallica VideoObject warnings and the
+/stats "license" warning are Google's crawls of 25/27 Nov, before the fixes. Sitemaps: 0 errors, 0 warnings.
+Sitemap demand refreshed (03b9e59): 454 pages, 3,385 impressions 18 Nov-7 Dec.
+GEO check (Monday): 0 of 20 (only the query "fullconcert.live" finds us). Cited instead: Louder, Blabbermouth, Loudwire,
+Metal Injection, JamBase, Kerrang, NME, Far Out, Guitar World, Ultimate Classic Rock, setlist.fm, concertarchives.org.
+Week 2 review and week 3 plan written into the plan doc.
+Demand first: 18 bands checked (As I Lay Dying with the morning run, 17 added to keyword_missing_bands and checked in run
+47780213706, 1,702 units). Found: Coheed and Cambria (Stone Pony Summer Stage, 93 min, 593k views), Seether ("One Cold
+Night", Grape Street Club, 61 min, 120k views), both from the band's channel. Nothing official and complete: As I Lay
+Dying, Band of Horses, Cage the Elephant, Creed, Foals, Good Charlotte, Hoobastank, My Morning Jacket, Nothing But
+Thieves, Taking Back Sunday, The Kooks, The War on Drugs, Two Door Cinema Club, Vampire Weekend, Yellowcard. Modest Mouse
+is already on an owner's list.
+Outreach: docs/outreach/2026-12-07.md (year-end data story "most watched rock concerts of 2026", press contact routes,
+festival notes).
