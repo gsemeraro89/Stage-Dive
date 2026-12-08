@@ -556,7 +556,7 @@ ERRORS: none new. 12 page types inspected: 6 indexed (home, concert, band, venue
 indexed (venue year, decade), 4 unknown (bootleg, songs, tour, news). Concert pages show VideoObject (Videos) and
 MusicEvent warnings for recommended fields we do not hold (offers, organizer, eventStatus, endDate, description): not
 errors. Band pages crawled on 29 Nov still show the old VideoObjects (removed 3 Dec); they clear on Google's next crawl.
-Sitemaps: 0 errors, 0 warnings. Sample of 24 important pages: 19 indexed.
+Sitemaps: 0 errors, 0 warnings. Sample of 24 important pages (bands, concerts, best-of lists): 21 indexed.
 Band-page click rate after the 5 Dec snippet change: 1 click in 446 impressions (0.22%, position 19.6) 5-7 Dec; most
 band pages were last crawled on 29 Nov, before the change, so the measure waits for Google's recrawl.
 Demand first: 18 famous bands added to keyword_missing_bands; run 48040119287 (748 units) checked 7: Grateful Dead (11
