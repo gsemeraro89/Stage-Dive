@@ -527,3 +527,42 @@ Thieves, Taking Back Sunday, The Kooks, The War on Drugs, Two Door Cinema Club, 
 is already on an owner's list.
 Outreach: docs/outreach/2026-12-07.md (year-end data story "most watched rock concerts of 2026", press contact routes,
 festival notes).
+
+## 8 Dec 2026 (Tuesday, week 3 day 1)
+
+| | Before | Today |
+| --- | --- | --- |
+| Concerts live | 2,957 (+3 after the owner's yes: Polyphia, Lorna Shore, Thrice) | 2,974 (+16 from the backup run, 2 hidden) |
+| Google impressions / clicks / position (day) | 6 Dec 320 / 2 / 18.2 (incomplete) | 6 Dec final 400 / 2 / 19.1; 7 Dec 244 / 2 / 22.2 (incomplete). Since 18 Nov: 3,647 / 19 |
+| Bing | crawled 95, 159 in the index (6 Dec) | crawled 69, 182 in the index (7 Dec); 26 impressions, 1 click (6 Dec); 0 crawl issues |
+| AI crawlers (last 24 h) | Applebot 2,627, OAI-SearchBot 588 | Applebot 6,369, Meta 5,360, OAI-SearchBot 2,924, ClaudeBot 575, GPTBot 162, ChatGPT-User 105, Googlebot 30, Yandex 27, Bingbot 21, PerplexityBot 5 |
+| GA4 sessions | 6 Dec 7 (3 chatgpt.com) | 7 Dec 7 (3 chatgpt.com, 1 Google, 1 Reddit) |
+
+Server: hourly memory 436-526 MB; over 512 MB at 11:00-13:00 and 23:00 UTC 7 Dec and 01:00 UTC 8 Dec, no restart, no
+deploy. 7-8 Dec: 1 x 503, 397 x 404, 0 x 502. Deep health 200 (2.2 s, then 0.9 s).
+Scheduled GitHub runs: no Stage-Dive collector by 08:20 UTC; last Bing submission 7 Dec 16:11 UTC. opendecks and
+Changeover still fail at once on GitHub billing.
+Collection: backup run 48018873458 at 08:21 UTC, 16 accepted, 1,051 YouTube units, IndexNow "sent" 748 URLs status 200:
+Black Spiders (Bloodstock 2026), Within Temptation (Woodstock Poland 2015), Floor Jansen (AFAS Live 2021), Epica x2 (EXIT
+2023, Pol'and'Rock 2023), Satyricon (Hellfest 2015), HammerFall (Leyendas del Rock 2023), Brutus x2 (Ancienne Belgique
+2024, Rock in Bourlon 2023), Madrugada (Oslo Spektrum 2005), Brian Downey's Alive and Dangerous x2 (Le Forum 2017, The
+Academy Dublin 2024), Hatebreed (LDB Fest 2024), Life of Agony (Helldorado 2025). Hidden, not official sources:
+satyricon-klp-building-rooftop-2017 (channel "Arthur Cid (SATYR)") and satyricon-floyd-live-music-venue-2026 (channel
+"This Is Black Metal"); both channels set to not official.
+Venue merges (week-3 plan, run 48018670604): 14 Bloodstock records (stages, year-named and "Metal Festival" variants)
+into /venues/bloodstock-open-air (157 concerts), Summer Breeze main stage and Summer Breeze Open Air into
+/venues/summer-breeze (51); old addresses answer 308.
+ERRORS: none new. 12 page types inspected: 6 indexed (home, concert, band, venue, genre, stats), 2 discovered not
+indexed (venue year, decade), 4 unknown (bootleg, songs, tour, news). Concert pages show VideoObject (Videos) and
+MusicEvent warnings for recommended fields we do not hold (offers, organizer, eventStatus, endDate, description): not
+errors. Band pages crawled on 29 Nov still show the old VideoObjects (removed 3 Dec); they clear on Google's next crawl.
+Sitemaps: 0 errors, 0 warnings. Sample of 24 important pages: 19 indexed.
+Band-page click rate after the 5 Dec snippet change: 1 click in 446 impressions (0.22%, position 19.6) 5-7 Dec; most
+band pages were last crawled on 29 Nov, before the change, so the measure waits for Google's recrawl.
+Demand first: 18 famous bands added to keyword_missing_bands; run 48040119287 (748 units) checked 7: Grateful Dead (11
+official concerts), Phish (3: Raleigh 2018 full show; Saratoga 2025 81 min and 7/11/2026 46-min "Tweezer" segment are not
+complete shows), nothing for Bryan Adams, Gary Clark Jr., Panic! at the Disco, Tom Petty and the Heartbreakers, Underoath
+(no official channel). Skipped: The Doors, The Clash, Misfits, Marilyn Manson, Rob Zombie (LISTED); Hozier, Stevie Ray
+Vaughan (genre OTHER); The Allman Brothers Band, Midnight Oil, The 1975, Dance Gavin Dance (MusicBrainz 503, retry).
+Outreach: docs/outreach/2026-12-08.md (3 Reddit drafts: Polyphia, Thrice, Lorna Shore; Bloodstock line for the festival
+notes).
