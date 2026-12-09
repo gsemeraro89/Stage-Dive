@@ -566,3 +566,39 @@ complete shows), nothing for Bryan Adams, Gary Clark Jr., Panic! at the Disco, T
 Vaughan (genre OTHER); The Allman Brothers Band, Midnight Oil, The 1975, Dance Gavin Dance (MusicBrainz 503, retry).
 Outreach: docs/outreach/2026-12-08.md (3 Reddit drafts: Polyphia, Thrice, Lorna Shore; Bloodstock line for the festival
 notes).
+
+## 9 Dec 2026 (Wednesday, week 3 day 2)
+
+| | Before | Today |
+| --- | --- | --- |
+| Concerts live | 2,974 | 2,989 (+18 from the backup run, 3 hidden) |
+| Google impressions / clicks / position (day) | 7 Dec 244 / 2 / 22.2 (incomplete) | 7 Dec 269 / 2 / 22.1; 8 Dec 100 / 1 / 19.7 (incomplete). Since 18 Nov: 3,772 / 20 |
+| Bing | crawled 69, 182 in the index (7 Dec) | crawled 30, 197 in the index (8 Dec); 25 impressions, 0 clicks (7 Dec); 0 crawl issues |
+| AI crawlers (last 24 h) | Applebot 6,369, OAI-SearchBot 2,924 | Applebot 5,895, OAI-SearchBot 2,276, GPTBot 125, ChatGPT-User 122, Yandex 70, Bingbot 40, Meta 29, Googlebot 16, ClaudeBot 10 |
+| GA4 sessions | 7 Dec 7 (3 chatgpt.com) | 8 Dec 10 (6 chatgpt.com) |
+
+Server: hourly memory 444-527 MB, over 512 MB in 8 of the last 24 hours. OOM kill at 07:37:33 UTC 9 Dec (memory limit
+512Mi), back at 07:37:45; 502s for a few seconds around it. 8-9 Dec: 0 x 503, 82 x 404. Deep health: first call 503 in
+3.5 s, then 200 in 1.5 s. Standard plan recommendation repeated.
+Scheduled GitHub runs: no Stage-Dive collector by 08:01 UTC; last Bing submission 8 Dec 15:52 UTC. opendecks and
+Changeover still fail at once on GitHub billing.
+Collection: backup run 48256983797 at 08:01 UTC, IndexNow "sent" 837 URLs status 200: Converge (Outbreak 2026), Jinjer x5
+(Melbourne 2020, Gramercy 2019, Rock am Ring 2023, Leyendas del Rock 2024, Strandkorb 2020), Three Days Grace x2 (Rock am
+Ring 2023, Bluesfest 2011), Interpol (Mexico City 2005), The Tragically Hip (K-Rock Centre 2016), Larkin Poe (Levitt
+Pavilion 2018), Tito & Tarantula (Rockpalast 1998), Possessed x2 (Oakland 2019, Whisky a Go Go 2015). News: 3 articles
+published, 6 waiting in /admin/news.
+Hidden today: whitesnake-wembley-arena-1987 and larkin-poe-leaf-festival-2019 (channels "The Whitesnake and David
+Coverdale Archive" and "Iam AVL" are not the band's or the organiser's; both set to not official);
+tito-and-tarantula-loreley-open-air-1998 (MIG Music video titled "Rockpalast 2008" filed as Loreley 1998; the 2008
+Crossroads show is already on the site from WDR Rockpalast).
+ERRORS: none new. Inspected home, concert, band, songs, venue, venue year, genre, decade, tour, news, stats: indexed
+home, band, venue, stats; Radiohead concert, songs, venue year, tour and news "discovered, not indexed". Band pages still
+show old VideoObjects where last crawled before 3 Dec (AC/DC, Green Day, Foo Fighters, Journey, Nirvana, Queen); they
+clear on recrawl. Live JSON-LD: VideoObject only on concert pages. Sitemaps: 0 errors, 0 warnings.
+Average position moved from 9-15 to 19-22 because big-band pages (AC/DC, Green Day, Foo Fighters, Journey, David Bowie)
+now get impressions on pages 3-8 of the results; impressions stay at 270-460 a day.
+Demand first: 12 famous bands added to keyword_missing_bands; run 48257031085 checked 13: David Gilmour (3 official:
+Gdansk 2006, Meltdown 2001, Remember That Night RAH 2006), Sublime (Levitate 2024 with Jakob Nowell, 90 min), Dance Gavin
+Dance (2 Rock Hard Live club sets, 52 and 56 min); nothing complete and official for Roger Waters, The Kinks, No Doubt,
+Styx, Boston (no channel), REO Speedwagon, Poison, Skillet, Midnight Oil, The 1975. Not reached: Creedence Clearwater
+Revival, A Perfect Circle (LISTED), The Allman Brothers Band.
