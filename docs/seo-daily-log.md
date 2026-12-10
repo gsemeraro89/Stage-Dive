@@ -602,3 +602,37 @@ Gdansk 2006, Meltdown 2001, Remember That Night RAH 2006), Sublime (Levitate 202
 Dance (2 Rock Hard Live club sets, 52 and 56 min); nothing complete and official for Roger Waters, The Kinks, No Doubt,
 Styx, Boston (no channel), REO Speedwagon, Poison, Skillet, Midnight Oil, The 1975. Not reached: Creedence Clearwater
 Revival, A Perfect Circle (LISTED), The Allman Brothers Band.
+
+## 10 Dec 2026 (Thursday, week 3 day 3)
+
+| | Before | Today |
+| --- | --- | --- |
+| Concerts live | 2,989 | 3,006 (+21 from two backup runs, 4 hidden) |
+| Google impressions / clicks / position (day) | 7 Dec 269 / 2 / 22.1 | 8 Dec 123 / 2 / 18.4; 9 Dec 129 / 2 / 23.6 (both incomplete). Since 18 Nov: 3,924 / 23 |
+| Bing | crawled 30, 197 in the index (8 Dec) | crawled 21, 198 in the index (9 Dec); 18 impressions, 1 click (8 Dec); 0 crawl issues |
+| AI crawlers (last 24 h) | Applebot 5,895, OAI-SearchBot 2,276 | Applebot 2,849, Meta 1,269, OAI-SearchBot 940, ChatGPT-User 147, GPTBot 139, Bingbot 102, Googlebot 26 |
+| GA4 sessions | 8 Dec 10 (6 chatgpt.com) | 9 Dec 1 (chatgpt.com; day incomplete) |
+
+Server: hourly memory 334-530 MB, over 512 MB in 2 hourly samples (16:00 and 00:00 UTC); no OOM since 07:37 UTC 9 Dec
+(19 x 502 around it). 0 restarts today. Deep health 200 in 2.9 s, then 0.9 s. Standard plan recommendation repeated.
+GitHub: opendecks and Changeover run again since about 10:30 UTC 9 Dec (billing fixed); their Bing submissions ran on
+9 Dec (opendecks 19:02, Changeover 19:09 UTC). Stage-Dive Bing submission 9 Dec 18:22 UTC.
+Collection: no scheduled run by 08:18 UTC. Backup run 48503363263 published 8 then failed on one concert
+(concert_genres_pkey: a genre named twice), so bios, news and IndexNow were skipped. Fixed in 5e4b99a (siteGenreNames,
+tests/collector-genres.test.ts; 1,222 tests pass, tsc clean). Second backup run 48508221218 succeeded: 13 more, IndexNow
+"sent" 347 URLs status 200.
+Hidden today: the-devil-wears-prada-empire-2009 (BVTV Music, a media channel, set to not official; its #2 video was
+already NOT_OFFICIAL), stoner-live-in-the-mojave-desert-2021 (online stream series), rival-sons-catalina-island-2021 and
+its Pt. 2 (Pair of Aces, 2021 performance film with no audience). Open question for the owner: 7 Wolfmother festival
+sets from the channel "WolfmotherLive" (may be a fan channel of TV broadcasts).
+ERRORS: none new. Live JSON-LD: VideoObject only on concert pages. AC/DC page still shows old VideoObjects from its
+crawl at 16:55 UTC 3 Dec, 4 minutes before the fix went live; clears on recrawl. Sitemaps: 0 errors, 0 warnings.
+Week-3 Thursday item: the three answer-gap pages (Slipknot Download 2019, Van Halen Montreal 1984, Twenty One Pilots
+Pinkpop 2026) answer in their first sentence (band, date, place, length, song count, opener, source); sent to Bing
+by hand (3 URLs). They were in the owner's 7 Dec Search Console list.
+Demand first: 17 famous bands added to keyword_missing_bands; run 48503678618 (1,589 units) checked 18: Falling in
+Reverse (Rock am Ring 2025, 65 min, 3.0M views), Morrissey (Shoreline 1991, Dallas 1991), Joe Satriani (North Sea Jazz
+1996, 78 min); Motionless in White's only find is "Deadstream II" (online stream: not proposed). Nothing for Bob Dylan,
+Joy Division, Lou Reed, Mark Knopfler, Patti Smith, Pierce the Veil, Sleeping with Sirens, Steve Vai, Sting, The Allman
+Brothers Band, Yngwie Malmsteen (no channel). Genre OTHER: Kate Bush, Fatboy Slim. Jeff Beck: MusicBrainz 503, retry.
+Plan doc: no comment threads.
