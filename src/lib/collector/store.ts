@@ -86,6 +86,23 @@ async function uniqueSlug(db: PrismaClient, base: string, youtubeId: string): Pr
  * Bootlegs (owner, 20 Nov 2026): a bootleg never replaces anything; a concert of the official path hides every
  * bootleg of the same concert (status HIDDEN, officialTwinId set: shown again by the refresh if it goes).
  */
+/**
+ * The site's genres in a classification, each once. A genre named twice by the classifier made the
+ * concert's genre rows collide (`concert_genres_pkey`) and failed the whole run on 10 Dec 2026.
+ */
+export function siteGenreNames(genres: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const name of genres) {
+    if (!(SITE_GENRES as readonly string[]).includes(name)) continue;
+    const key = slugify(name);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(name);
+  }
+  return out;
+}
+
 export async function saveConcert(db: PrismaClient, n: NewConcert): Promise<SaveResult> {
   const identity = identityOfNew(n);
   const existing = await candidatesForDuplicate(db, identity.artistSlugs);
@@ -135,7 +152,7 @@ export async function saveConcert(db: PrismaClient, n: NewConcert): Promise<Save
 
     // Genre rows are created on first use (the artist-only genres were added after the seed import).
     const genreRows = [];
-    for (const name of c.genres.filter((g) => (SITE_GENRES as readonly string[]).includes(g))) {
+    for (const name of siteGenreNames(c.genres)) {
       const genreSlug = slugify(name);
       genreRows.push(
         await tx.genre.upsert({
