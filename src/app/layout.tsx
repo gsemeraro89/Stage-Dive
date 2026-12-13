@@ -85,6 +85,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/news" data-od="footer-news">
               NEWS &gt;&gt;
             </Link>
+            {/* Unstyled for now (designer): the filming guide (src/lib/filming-guide.ts). */}
+            <Link href="/guides/film-a-concert-on-your-phone" data-od="footer-filming">
+              FILM A SHOW &gt;&gt;
+            </Link>
             {/* Required by the YouTube API Services terms: how the site uses them, and Google's privacy policy. */}
             <Link href="/privacy" data-od="footer-privacy">
               Privacy

@@ -24,6 +24,8 @@ const nextConfig = {
       { source: "/hd.md", destination: "/md/hd" },
       // "STAGEDIVE in numbers" (src/lib/stats.ts).
       { source: "/stats.md", destination: "/md/stats" },
+      // Guides (src/lib/filming-guide.ts).
+      { source: "/guides/film-a-concert-on-your-phone.md", destination: "/md/guides/film-a-concert-on-your-phone" },
       // Songs played live (src/lib/songs.ts): a band's songs and one song.
       { source: "/songs/:band([a-z0-9-]+)\\.md", destination: "/md/songs/:band" },
       { source: "/songs/:band([a-z0-9-]+)/:song([a-z0-9-]+)\\.md", destination: "/md/songs/:band/:song" },
