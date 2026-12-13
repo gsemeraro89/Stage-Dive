@@ -43,6 +43,7 @@ import {
   statsQuestions,
   type SiteStats,
 } from "./stats";
+import { FILMING_PATH } from "./filming-guide";
 import { BOOTLEG_EXPLAINED, bootlegCredit, bootlegNote, FAN_SECTION_TITLE, type BootlegMark } from "./bootlegs";
 
 export const SITE_SUMMARY =
@@ -107,6 +108,7 @@ export function llmsTxt(data: LlmsData): string {
     `- [Genres](${abs("/genres")}): concerts by genre`,
     `- [Tours](${abs("/tours")}): concerts by tour`,
     `- [Find your next band](${abs("/map")}): bands similar to one you like`,
+    `- [How to film a concert on your phone](${abs(FILMING_PATH)}): no-phone shows, phone settings for concert light and sound, editing clips with AI, and posting them (Markdown copy at ${abs(`${FILMING_PATH}.md`)})`,
     ...(data.best?.some((b) => bestListIsStrong(b.count))
       ? [`- [Most watched](${abs("/best")}): rankings of the most watched concerts, overall, by decade, by genre and by kind of place, by views on YouTube`]
       : []),

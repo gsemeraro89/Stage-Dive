@@ -16,6 +16,7 @@ import { bandSongsPath, songPath } from "./songs";
 import { bestIsStrong, bestPath, bestSlugsFor } from "./best";
 import { HD_PATH, hdIsStrong } from "./hd";
 import { STATS_PATH, statsIsStrong } from "./stats";
+import { FILMING_PATH } from "./filming-guide";
 import { newsIsStrong } from "./news/seo";
 import { bandNewsIsStrong, bandNewsPath, NEWS_HUBS, newsHubIsStrong, newsHubPath } from "./news/hubs";
 import { SITEMAP_DEMAND } from "./sitemap-demand";
@@ -85,6 +86,8 @@ export const FIXED_PAGES: SitemapEntry[] = [
   { path: "/genres", priority: 0.7, changeFrequency: "weekly" },
   { path: "/decades", priority: 0.7, changeFrequency: "weekly" },
   { path: "/tours", priority: 0.6, changeFrequency: "weekly" },
+  // Written guides (src/lib/filming-guide.ts).
+  { path: FILMING_PATH, priority: 0.5, changeFrequency: "monthly" },
 ];
 
 const later = (a: Date | undefined, b: Date) => (!a || b > a ? b : a);
