@@ -10,7 +10,7 @@ import { getDb } from "./db";
 import { OFFICIAL_ONLY, VISIBLE } from "./filters";
 import { HD_PATH, HD_WHERE, hdIsStrong } from "./hd";
 import { liveAlbumViews, type LiveAlbumView } from "./live-albums";
-import { cached } from "./memo";
+import { cached, oneAtATime } from "./memo";
 import type { FestivalPhotoView } from "./news/festival-photos";
 import { newsCoverSources } from "./news/covers";
 import { listNews, type NewsListItem } from "./news/queries";
@@ -854,4 +854,4 @@ async function homepageDataUncached(now: Date = new Date()): Promise<HomepageDat
 }
 
 /** Everything the new homepage shows, in one call; cached (src/lib/memo.ts) on top of the page's revalidate = 600. */
-export const homepageData = cached("homepageData", homepageDataUncached);
+export const homepageData = cached("homepageData", oneAtATime(homepageDataUncached));

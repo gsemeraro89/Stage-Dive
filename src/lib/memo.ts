@@ -63,3 +63,27 @@ export function cacheSize(): number {
 export function clearCache() {
   store.clear();
 }
+
+/**
+ * Builds that read the whole catalogue (home page, /stats, the sitemaps, /llms-full.txt) each take up to
+ * about 100 MB of memory while they run (measured 15 Dec 2026, scripts/memory-probe.ts). Started together
+ * by crawlers after a restart they passed the server's 256 MB heap and crashed it every few minutes from
+ * 11 to 15 Dec. They now run one at a time. None of them calls another, so they cannot wait on each other;
+ * after `maxWaitMs` a waiting build runs anyway rather than hold its page up.
+ */
+let heavyQueue: Promise<unknown> = Promise.resolve();
+export function oneAtATime<A extends unknown[], R>(fn: (...args: A) => Promise<R>, maxWaitMs = 60_000): (...args: A) => Promise<R> {
+  return (...args: A) => {
+    const turn = heavyQueue.then(
+      () => undefined,
+      () => undefined,
+    );
+    const waited = Promise.race([turn, new Promise<void>((resolve) => setTimeout(resolve, maxWaitMs).unref?.())]);
+    const run = waited.then(() => fn(...args));
+    heavyQueue = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
+  };
+}

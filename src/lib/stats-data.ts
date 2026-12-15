@@ -6,7 +6,7 @@ import { Prisma } from "../generated/prisma/client";
 import { parseDecade } from "./catalogue";
 import { getDb } from "./db";
 import { OFFICIAL_ONLY, VISIBLE } from "./filters";
-import { cached } from "./memo";
+import { cached, oneAtATime } from "./memo";
 import { bestCatalogue, bestConcerts, decadeIndex, findConcertViews, PAGE_ARTIST, songCatalogue } from "./queries";
 import { countCountries, STATS_RANK_SIZE, topCounts, topSongsPerBand, type CountRow, type SiteStats } from "./stats";
 
@@ -99,4 +99,4 @@ async function siteStatsUncached(): Promise<SiteStats> {
 }
 
 /** Shared by /stats and /stats.md. */
-export const siteStats = cached("siteStats", siteStatsUncached);
+export const siteStats = cached("siteStats", oneAtATime(siteStatsUncached));

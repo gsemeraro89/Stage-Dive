@@ -8,7 +8,7 @@
 // Every URL comes from the strong-page list, so it is indexable and its own canonical. Each list is built
 // once an hour and shared by all the files (src/lib/memo.ts), so bots reading every file do not rebuild it.
 // The pure parts are tested in tests/sitemap-files.test.ts.
-import { cached } from "./memo";
+import { cached, oneAtATime } from "./memo";
 import { abs } from "./seo";
 import {
   buildSitemap,
@@ -125,24 +125,24 @@ const HOUR_MS = SITEMAP_FILE_LIMITS.cacheSeconds * 1000;
 /** The Google list and its priority file. Lighter: only the write-ups of much searched concerts are read. */
 export const googleSitemapFiles = cached(
   "sitemap-google",
-  async () => {
+  oneAtATime(async () => {
     const writeUps = SITEMAP_LIMITS.preferredOnly.includes("concerts") ? googleWriteUpSlugs(SITEMAP_DEMAND) : undefined;
     const { concerts, bands, songBands, news } = await readSitemapData(writeUps);
     const signals = googleSignals(concerts, songBands, SITEMAP_DEMAND);
     const google = selectForGoogle(buildSitemap(concerts, bands, songBands, news), SITEMAP_DEMAND, signals);
     return { google, priority: selectPriority(google, SITEMAP_DEMAND, signals), byType: splitByType(google) };
-  },
+  }),
   HOUR_MS,
 );
 
 /** Every strong page, ranked strongest first (Bing: /sitemap-full.xml and the daily URL submission). */
 export const fullSitemapRanked = cached(
   "sitemap-full",
-  async () => {
+  oneAtATime(async () => {
     const { concerts, bands, songBands, news } = await readSitemapData();
     const full = buildSitemap(concerts, bands, songBands, news);
     return { full, ranked: rankEntries(full, SITEMAP_DEMAND, googleSignals(concerts, songBands, SITEMAP_DEMAND)) };
-  },
+  }),
   HOUR_MS,
 );
 
