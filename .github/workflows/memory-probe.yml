@@ -1,0 +1,27 @@
+# One-off diagnosis (15 Dec 2026): measures the memory each whole-catalogue data set takes
+# (scripts/memory-probe.ts). Reads the database only. Delete after the fix.
+name: Memory probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SITE_INDEXABLE: "true"
+      PAGE_CACHE_SECONDS: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: node --expose-gc --max-old-space-size=2048 --import tsx scripts/memory-probe.ts
