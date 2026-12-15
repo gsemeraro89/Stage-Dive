@@ -26,6 +26,22 @@ function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
+/**
+ * Diagnosis of the Dec 2026 out-of-memory crashes: when the heap is high, log which page was asked for and by
+ * whom, so the server logs show what fills memory before a crash. At most one line per second.
+ */
+const HIGH_HEAP_MB = 170;
+let lastMemLog = 0;
+function logHighMemory(path: string, userAgent: string | null) {
+  if (typeof process === "undefined" || typeof process.memoryUsage !== "function") return;
+  const now = Date.now();
+  if (now - lastMemLog < 1000) return;
+  const heap = Math.round(process.memoryUsage().heapUsed / 1e6);
+  if (heap < HIGH_HEAP_MB) return;
+  lastMemLog = now;
+  console.warn(`[mem] heap=${heap}MB path=${path} bot=${crawlerOf(userAgent) ?? "-"}`);
+}
+
 /** Old links to the list with filters on the home page ("/?genre=metal") now live at /concerts. */
 const LIST_PARAMS = ["q", "genre", "artist", "venue", "venueKind", "source", "sort", "page"];
 /** Band page orders other than the default (src/app/artists/[slug]/band-page.tsx). */
@@ -34,6 +50,7 @@ const BAND_SORTS = ["length", "watched"];
 export function proxy(request: NextRequest, event?: NextFetchEvent) {
   const url = request.nextUrl;
   const userAgent = request.headers.get("user-agent");
+  logHighMemory(url.pathname, userAgent);
   // Rate limit first: a request over the limit costs the server nothing more.
   const ip = clientIp(request.headers);
   if (ip && !exempt(url.pathname, userAgent)) {
