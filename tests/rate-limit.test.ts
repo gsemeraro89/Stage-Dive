@@ -79,3 +79,20 @@ describe("hit", () => {
     expect(RATE_LIMITS.windowMs).toBe(60_000);
   });
 });
+
+describe("map budget", () => {
+  it("is shared by every visitor and resets each window", async () => {
+    const { isMapPath, mapHit } = await import("@/lib/rate-limit");
+    const rl = newRateLimiter();
+    const small = { ...limits, map: 2 };
+    expect(isMapPath("/map")).toBe(true);
+    expect(isMapPath("/mapping")).toBe(false);
+    expect(mapHit(rl, 0, small)).toBeNull();
+    expect(mapHit(rl, 1, small)).toBeNull();
+    expect(mapHit(rl, 2, small)).toBeGreaterThanOrEqual(1);
+    expect(mapHit(rl, small.windowMs + 5, small)).toBeNull();
+  });
+  it("is much smaller than the per-address limit", () => {
+    expect(RATE_LIMITS.map).toBeLessThan(RATE_LIMITS.perIp);
+  });
+});

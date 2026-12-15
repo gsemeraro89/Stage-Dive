@@ -8,7 +8,7 @@
 // Pure and tested (tests/rate-limit.test.ts).
 
 /** Every limit in one place. */
-export type RateLimits = { windowMs: number; perIp: number; meta: number; maxIps: number };
+export type RateLimits = { windowMs: number; perIp: number; meta: number; map: number; maxIps: number };
 
 export const RATE_LIMITS: Readonly<RateLimits> = {
   /** Length of a window. */
@@ -17,6 +17,12 @@ export const RATE_LIMITS: Readonly<RateLimits> = {
   perIp: 300,
   /** Requests per window for ALL of Meta's ranges together. 53k a week is ~5 a minute on average. */
   meta: 60,
+  /**
+   * Requests per window to /map for EVERYONE together (15 Dec 2026). The map is built for each request and is
+   * heavy; an unnamed crawler ignoring robots.txt hit it every second and crashed the 512 MB server. People
+   * use it a few times a day.
+   */
+  map: 30,
   /** Addresses held in memory at most (~100 bytes each: ~1 MB). */
   maxIps: 10_000,
 };
@@ -122,5 +128,27 @@ export function hit(rl: RateLimiter, ip: string, userAgent: string | null, now: 
   }
   w.count++;
   if (w.count <= max) return null;
+  return Math.max(1, Math.ceil((w.start + limits.windowMs - now) / 1000));
+}
+
+/** Whether the address is the map, which has one shared budget (RATE_LIMITS.map). */
+export function isMapPath(pathname: string): boolean {
+  return pathname === "/map" || pathname.startsWith("/map/");
+}
+
+/**
+ * Counts one request to the map against the budget shared by every visitor. Null when allowed, or the
+ * seconds to wait.
+ */
+export function mapHit(rl: RateLimiter, now: number, limits: Readonly<RateLimits> = RATE_LIMITS): number | null {
+  const key = "map";
+  let w = rl.windows.get(key);
+  if (!w || now - w.start >= limits.windowMs) {
+    if (w) rl.windows.delete(key);
+    w = { start: now, count: 0 };
+    rl.windows.set(key, w);
+  }
+  w.count++;
+  if (w.count <= limits.map) return null;
   return Math.max(1, Math.ceil((w.start + limits.windowMs - now) / 1000));
 }

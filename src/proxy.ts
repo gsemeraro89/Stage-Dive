@@ -6,12 +6,12 @@
 // - Versioned band and festival photos (/photos/bands/<slug>?v=...) are sent with a one-year immutable cache.
 // - AI and search crawlers are counted (src/lib/crawler-hits.ts): in memory, written at most every 5 minutes.
 // - Too many requests from one address (or from Meta's crawler as a whole) get 429 + Retry-After
-//   (src/lib/rate-limit.ts, limits in RATE_LIMITS).
+//   (src/lib/rate-limit.ts, limits in RATE_LIMITS). The map (/map) has one small budget for everyone.
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { countCrawlerHit } from "@/lib/crawler-hits";
 import { crawlerOf } from "@/lib/crawlers";
 import { photoCacheControl } from "@/lib/photos/cache";
-import { clientIp, exempt, hit, newRateLimiter, type RateLimiter } from "@/lib/rate-limit";
+import { clientIp, exempt, hit, isMapPath, mapHit, newRateLimiter, type RateLimiter } from "@/lib/rate-limit";
 
 // One limiter per server process (kept on globalThis so dev reloads do not reset it).
 const g = globalThis as unknown as { sdRateLimiter?: RateLimiter };
@@ -39,7 +39,7 @@ function logHighMemory(path: string, userAgent: string | null) {
   const heap = Math.round(process.memoryUsage().heapUsed / 1e6);
   if (heap < HIGH_HEAP_MB) return;
   lastMemLog = now;
-  console.warn(`[mem] heap=${heap}MB path=${path} bot=${crawlerOf(userAgent) ?? "-"}`);
+  console.warn(`[mem] heap=${heap}MB path=${path} bot=${crawlerOf(userAgent) ?? "-"} ua=${(userAgent ?? "-").slice(0, 80)}`);
 }
 
 /** Old links to the list with filters on the home page ("/?genre=metal") now live at /concerts. */
@@ -50,11 +50,12 @@ const BAND_SORTS = ["length", "watched"];
 export function proxy(request: NextRequest, event?: NextFetchEvent) {
   const url = request.nextUrl;
   const userAgent = request.headers.get("user-agent");
-  logHighMemory(url.pathname, userAgent);
+  logHighMemory(url.pathname + url.search.slice(0, 60), userAgent);
   // Rate limit first: a request over the limit costs the server nothing more.
   const ip = clientIp(request.headers);
   if (ip && !exempt(url.pathname, userAgent)) {
-    const wait = hit(limiter, ip, userAgent, Date.now());
+    const now = Date.now();
+    const wait = hit(limiter, ip, userAgent, now) ?? (isMapPath(url.pathname) ? mapHit(limiter, now) : null);
     if (wait !== null) {
       return new NextResponse("Too many requests. Please slow down.", {
         status: 429,
