@@ -636,3 +636,13 @@ Reverse (Rock am Ring 2025, 65 min, 3.0M views), Morrissey (Shoreline 1991, Dall
 Joy Division, Lou Reed, Mark Knopfler, Patti Smith, Pierce the Veil, Sleeping with Sirens, Steve Vai, Sting, The Allman
 Brothers Band, Yngwie Malmsteen (no channel). Genre OTHER: Kate Bush, Fatboy Slim. Jeff Beck: MusicBrainz 503, retry.
 Plan doc: no comment threads.
+
+## 2026-12-16 (Wednesday)
+
+Gap: no entries for 11–15 Dec (reviews lost in container restarts during the outage; not rebuilt).
+
+- **Server:** OOM crash loop 11–15 Dec, caused by a scraper with a browser user agent walking /map?artist=…&genres=… combinations (≈1.4M requests answered 429 on 15 Dec, between 09:15 and 21:15 UTC). Fixes: 4238165, 9af0934, 8c2a49e, ff4a2ec (/map budget 20/min, 5/min with genres; live 16 Dec 06:14). Since 8c2a49e (15 Dec 07:08): 2 failures, a container OOM kill at 13:17 (RSS 512 MB, heap under its cap) and a health-check timeout at 16:34 (~50 s). None since 16:34. Scraper silent since ~21:15 UTC: no 429 and no [mem] lines overnight. Peak RSS 502 MB (13:15), still 494 MB at 03:15 → recommend Render Standard. Deep health: 503 once after the deploy (home 3.0 s, cold), then 200 in 0.4 s.
+- **Google:** impressions collapsed during the outage: 462 (5 Dec) → 118 (11) → 12 (13) → 1 (15, partial). Crawled – currently not indexed: /concerts, /venues, /genres, /news, /venues/pinkpop, Radiohead, Metallica, AC/DC, Green Day, Blackberry Smoke. Home is still indexed.
+- **Collection:** scheduled run 49685153421 (16 Dec 00:37 UTC), success; 14 new concerts, 11 setlists; IndexNow sent 5,477 URLs, status 200. Hidden: the-interrupters-kroq-dts-sound-space-2022 (KROQ radio studio session with an interview). MusicBrainz returned 503 several times (their side).
+- **Bing:** the nightly bing-submit run (00:42 UTC) succeeded.
+- **Cleanup:** memory-probe script and workflow removed.
