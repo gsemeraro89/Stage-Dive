@@ -92,7 +92,18 @@ describe("map budget", () => {
     expect(mapHit(rl, 2, small)).toBeGreaterThanOrEqual(1);
     expect(mapHit(rl, small.windowMs + 5, small)).toBeNull();
   });
+  it("has a smaller share for genre-filtered maps", async () => {
+    const { mapHit } = await import("@/lib/rate-limit");
+    const rl = newRateLimiter();
+    const small = { ...limits, map: 3, mapFiltered: 1 };
+    expect(mapHit(rl, 0, small, true)).toBeNull();
+    expect(mapHit(rl, 1, small, true)).toBeGreaterThanOrEqual(1);
+    expect(mapHit(rl, 2, small)).toBeNull();
+    expect(mapHit(rl, 3, small)).toBeNull();
+    expect(mapHit(rl, 4, small)).toBeGreaterThanOrEqual(1);
+  });
   it("is much smaller than the per-address limit", () => {
+    expect(RATE_LIMITS.mapFiltered).toBeLessThan(RATE_LIMITS.map);
     expect(RATE_LIMITS.map).toBeLessThan(RATE_LIMITS.perIp);
   });
 });

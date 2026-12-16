@@ -8,7 +8,7 @@
 // Pure and tested (tests/rate-limit.test.ts).
 
 /** Every limit in one place. */
-export type RateLimits = { windowMs: number; perIp: number; meta: number; map: number; maxIps: number };
+export type RateLimits = { windowMs: number; perIp: number; meta: number; map: number; mapFiltered: number; maxIps: number };
 
 export const RATE_LIMITS: Readonly<RateLimits> = {
   /** Length of a window. */
@@ -22,7 +22,12 @@ export const RATE_LIMITS: Readonly<RateLimits> = {
    * heavy; an unnamed crawler ignoring robots.txt hit it every second and crashed the 512 MB server. People
    * use it a few times a day.
    */
-  map: 30,
+  map: 20,
+  /**
+   * Of those, requests with a genre filter (?genres=): the same scraper walks every genre combination, which
+   * nobody does by hand. After it, the server was still killed for memory once in a day (15 Dec, 13:17).
+   */
+  mapFiltered: 5,
   /** Addresses held in memory at most (~100 bytes each: ~1 MB). */
   maxIps: 10_000,
 };
@@ -140,15 +145,22 @@ export function isMapPath(pathname: string): boolean {
  * Counts one request to the map against the budget shared by every visitor. Null when allowed, or the
  * seconds to wait.
  */
-export function mapHit(rl: RateLimiter, now: number, limits: Readonly<RateLimits> = RATE_LIMITS): number | null {
-  const key = "map";
+export function mapHit(rl: RateLimiter, now: number, limits: Readonly<RateLimits> = RATE_LIMITS, filtered = false): number | null {
+  if (filtered) {
+    const wait = windowHit(rl, "map-filtered", limits.mapFiltered, now, limits.windowMs);
+    if (wait !== null) return wait;
+  }
+  return windowHit(rl, "map", limits.map, now, limits.windowMs);
+}
+
+function windowHit(rl: RateLimiter, key: string, max: number, now: number, windowMs: number): number | null {
   let w = rl.windows.get(key);
-  if (!w || now - w.start >= limits.windowMs) {
+  if (!w || now - w.start >= windowMs) {
     if (w) rl.windows.delete(key);
     w = { start: now, count: 0 };
     rl.windows.set(key, w);
   }
   w.count++;
-  if (w.count <= limits.map) return null;
-  return Math.max(1, Math.ceil((w.start + limits.windowMs - now) / 1000));
+  if (w.count <= max) return null;
+  return Math.max(1, Math.ceil((w.start + windowMs - now) / 1000));
 }

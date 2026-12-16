@@ -55,7 +55,7 @@ export function proxy(request: NextRequest, event?: NextFetchEvent) {
   const ip = clientIp(request.headers);
   if (ip && !exempt(url.pathname, userAgent)) {
     const now = Date.now();
-    const wait = hit(limiter, ip, userAgent, now) ?? (isMapPath(url.pathname) ? mapHit(limiter, now) : null);
+    const wait = hit(limiter, ip, userAgent, now) ?? (isMapPath(url.pathname) ? mapHit(limiter, now, undefined, url.searchParams.has("genres")) : null);
     if (wait !== null) {
       return new NextResponse("Too many requests. Please slow down.", {
         status: 429,
