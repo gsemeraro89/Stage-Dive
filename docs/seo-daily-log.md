@@ -646,3 +646,7 @@ Gap: no entries for 11–15 Dec (reviews lost in container restarts during the o
 - **Collection:** scheduled run 49685153421 (16 Dec 00:37 UTC), success; 14 new concerts, 11 setlists; IndexNow sent 5,477 URLs, status 200. Hidden: the-interrupters-kroq-dts-sound-space-2022 (KROQ radio studio session with an interview). MusicBrainz returned 503 several times (their side).
 - **Bing:** the nightly bing-submit run (00:42 UTC) succeeded.
 - **Cleanup:** memory-probe script and workflow removed.
+
+## 17 Dec 2026 (Thursday)
+- SERVER: the Render service stagedive-test was SUSPENDED by the owner's account on 16 Dec at 11:55 UTC (event suspender_added, actor User). Every request since about 12:00 UTC returns 503 "Service Suspended", about 1,000–1,900 an hour. No server_failed events from 16 Dec 06:14 UTC until the suspension. Memory before it: 324 MB at 07:00 UTC after the morning deploy, rising to 439 MB at 11:00 UTC.
+- Not resumed: suspension is an owner action. Review paused: no backup collection, no URL list, no IndexNow while the site is down, so search engines don't get sent to 503 pages. Asked the owner whether the suspension was intended.
